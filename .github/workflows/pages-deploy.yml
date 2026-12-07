@@ -1,8 +1,9 @@
 name: 'Automatic build'
+
 on:
   push:
     branches:
-      - master
+      - main
     paths-ignore:
       - .gitignore
       - README.md
@@ -10,16 +11,21 @@ on:
 
 jobs:
   continuous-delivery:
-
     runs-on: ubuntu-latest
 
     env:
       GEMS_PATH: /tmp/bundle
 
     steps:
-      - uses: actions/setup-ruby@v1
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          ruby-version: 2.6.x
+          fetch-depth: 0
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '2.6'
 
       - name: Install tools
         run: |
@@ -27,11 +33,6 @@ jobs:
           sudo add-apt-repository ppa:rmescandon/yq
           sudo apt update
           sudo apt install yq -y
-
-      - name: Checkout
-        uses: actions/checkout@v2
-        with:
-          fetch-depth: 0
 
       - name: Bundle Caching
         id: bundle-cache
@@ -68,9 +69,8 @@ jobs:
           bash tools/build.sh
 
           if [[ -n $SPEC_TEST ]]; then
-            # Bypass the defects of htmlproofer
             bash tools/build.sh -b "" -d "$SPEC_TEST"
-          fi          
+          fi
 
       - name: Test Site
         run: |
