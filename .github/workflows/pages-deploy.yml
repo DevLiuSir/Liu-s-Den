@@ -25,41 +25,33 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '2.6'
+          ruby-version: '3.3'
 
       - name: Install tools
         run: |
           sudo apt-get update
           sudo apt-get install -y curl
-          sudo curl -L https://github.com/mikefarah/yq/releases/download/3.4.3/yq_linux_amd64 -o /usr/local/bin/yq
-          sudo chmod +x /usr/local/bin/yq
 
       - name: Bundle Caching
         id: bundle-cache
         uses: actions/cache@v6
         with:
           path: ${{ env.GEMS_PATH }}
-          key: ${{ runner.os }}-gems-${{ hashFiles('**/Gemfile') }}
+          key: ${{ runner.os }}-gems-v2-${{ hashFiles('**/Gemfile') }}
           restore-keys: |
-            ${{ runner.os }}-gems-
+            ${{ runner.os }}-gems-v2-
 
       - name: Bundle config
         run: |
           bundle config path ${{ env.GEMS_PATH }}
 
       - name: Bundle Install
-        if: steps.bundle-cache.outputs.cache-hit != 'true'
         run: |
-          bundle install
-
-      - name: Bundle Install locally
-        if: steps.bundle-cache.outputs.cache-hit == 'true'
-        run: |
-          bundle install --local
+          bundle install --jobs 4 --retry 3
 
       - name: Check baseurl
         run: |
-          baseurl="$(grep '^baseurl:' _config.yml | yq r - baseurl)"
+          baseurl="$(ruby -ryaml -e 'cfg = YAML.load_file("_config.yml") rescue {}; puts cfg["baseurl"].to_s.strip')"
           if [[ -n $baseurl ]]; then
             echo "SPEC_TEST=_site_no_baseurl" >> $GITHUB_ENV
           fi
