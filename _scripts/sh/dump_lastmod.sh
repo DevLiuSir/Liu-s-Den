@@ -20,7 +20,7 @@ OUTPUT_FILE=updates.yml
 _init() {
 
   if [[ ! -d "$OUTPUT_DIR" ]]; then
-    mkdir "$OUTPUT_DIR"
+    mkdir -p "$OUTPUT_DIR"
   fi
 
   if [[ -f "$OUTPUT_DIR/$OUTPUT_FILE" ]]; then
@@ -33,10 +33,10 @@ _init() {
 }
 
 _has_changed() {
-  local _log_count="$(git log --pretty=%ad "$1" | wc -l | sed 's/ *//')"
+  local _log_count="$(git log --pretty=%ad "$1" | wc -l | tr -d '[:space:]')"
   _log_count=$((_log_count + 0))
 
-  if [[ $_log_count > 1 ]]; then
+  if [[ $_log_count -gt 1 ]]; then
     return 0 # true
   fi
 
@@ -53,7 +53,7 @@ _has_changed() {
 #     the file '_data/updates.yml'
 ###################################
 _dump() {
-  local _lasmod="$(git log -1 --pretty=%ad --date=iso "$2")"
+  local _lasmod="$(git log -1 --pretty=%ad --date=iso "$2" | tr -d '\r')"
 
   if [[ ! -f "$OUTPUT_DIR/$OUTPUT_FILE" ]]; then
     touch "$OUTPUT_DIR/$OUTPUT_FILE"
@@ -70,19 +70,19 @@ main() {
 
   local _count=0
 
-  for _file in $(find ${POST_DIR} -type f \( -iname \*.md -o -iname \*.markdown \)); do
-    _filename="$(basename "$_file" | sed 's/-\-\+/-/;s/[[:digit:]]\([[:digit:]]*-\)//g;s/\..*//')" # remove date and extension
+  while IFS= read -r -d '' _file; do
+    _filename="$(basename "$_file" | sed 's/--*/-/;s/[[:digit:]]\([[:digit:]]*-\)//g;s/\..*//')"
 
     if _has_changed "$_file"; then
       _dump "$_filename" "$_file"
       ((_count = _count + 1))
     fi
+  done < <(find "${POST_DIR}" -type f \( -iname \*.md -o -iname \*.markdown \) -print0)
 
-  done
-
-  if [[ $_count > 0 ]]; then
+  if [[ $_count -gt 0 ]]; then
     echo "[INFO] Success to update lastmod for $_count post(s)."
   fi
 }
 
 main
+

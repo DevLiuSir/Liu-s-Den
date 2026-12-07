@@ -54,6 +54,12 @@ _init() {
   local _temp="$(mktemp -d)"
   cp -r ./* "$_temp"
   cp -r ./.git "$_temp"
+  if [[ -d ./.bundle ]]; then
+    cp -r ./.bundle "$_temp"
+  fi
+  if [[ -d ./vendor ]]; then
+    cp -r ./vendor "$_temp"
+  fi
   mv "$_temp" "$CONTAINER"
 }
 
