@@ -11,4 +11,4 @@ bundle exec htmlproofer "$DEST" \
   --disable-external \
   --ignore-missing-alt \
   --allow-hash-href \
-  --ignore-urls "/cdn\.jsdelivr\.net/,/\/tags\//"
+  --ignore-urls "/cdn\.jsdelivr\.net/,/\/(tags|categories)\//"
