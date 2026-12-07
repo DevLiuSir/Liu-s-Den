@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="en" ><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><title>Python错误和异常 | Liu's Den</title><meta name="generator" content="Jekyll v4.4.1" /><meta property="og:title" content="Python错误和异常" /><meta name="author" content="DevLiuSir" /><meta property="og:locale" content="en_US" /><meta name="description" content="«7.输入与输出–9.类和对象»" /><meta name="twitter:description" property="og:description" content="«7.输入与输出–9.类和对象»" /><link rel="canonical" href="https://devliusir.github.io/Liu-s-Den/2019/12/Errors_And_exceptions/" /><meta property="og:url" content="https://devliusir.github.io/Liu-s-Den/2019/12/Errors_And_exceptions/" /><meta property="og:site_name" content="Liu’s Den" /><meta property="og:type" content="article" /><meta property="article:published_time" content="2019-12-28T00:00:00+08:00" /><meta property="article:modified_time" content="2019-12-28T00:00:00+08:00" /><meta name="twitter:card" content="summary" /><meta name="twitter:title" content="Python错误和异常" /><meta name="twitter:site" content="@LiuChuan_" /><meta name="twitter:creator" content="@DevLiuSir" /><meta name="google-site-verification" content="google_meta_tag_verification" /> <script type="application/ld+json"> {"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"DevLiuSir"},"dateModified":"2019-12-28T00:00:00+08:00","datePublished":"2019-12-28T00:00:00+08:00","description":"«7.输入与输出–9.类和对象»","headline":"Python错误和异常","mainEntityOfPage":{"@type":"WebPage","@id":"https://devliusir.github.io/Liu-s-Den/2019/12/Errors_And_exceptions/"},"url":"https://devliusir.github.io/Liu-s-Den/2019/12/Errors_And_exceptions/"}</script><link rel="shortcut icon" href="/Liu-s-Den/assets/img/favicons/favicon.ico" type="image/x-icon"><link rel="icon" href="/Liu-s-Den/assets/img/favicons/favicon.ico" type="image/x-icon"><link rel="apple-touch-icon" href="/Liu-s-Den/assets/img/favicons/apple-icon.png"><link rel="apple-touch-icon" href="/Liu-s-Den/assets/img/favicons/apple-icon-precomposed.png"><link rel="apple-touch-icon" sizes="57x57" href="/Liu-s-Den/assets/img/favicons/apple-icon-57x57.png"><link rel="apple-touch-icon" sizes="60x60" href="/Liu-s-Den/assets/img/favicons/apple-icon-60x60.png"><link rel="apple-touch-icon" sizes="72x72" href="/Liu-s-Den/assets/img/favicons/apple-icon-72x72.png"><link rel="apple-touch-icon" sizes="76x76" href="/Liu-s-Den/assets/img/favicons/apple-icon-76x76.png"><link rel="apple-touch-icon" sizes="114x114" href="/Liu-s-Den/assets/img/favicons/apple-icon-114x114.png"><link rel="apple-touch-icon" sizes="120x120" href="/Liu-s-Den/assets/img/favicons/apple-icon-120x120.png"><link rel="apple-touch-icon" sizes="144x144" href="/Liu-s-Den/assets/img/favicons/apple-icon-144x144.png"><link rel="apple-touch-icon" sizes="152x152" href="/Liu-s-Den/assets/img/favicons/apple-icon-152x152.png"><link rel="apple-touch-icon" sizes="180x180" href="/Liu-s-Den/assets/img/favicons/apple-icon-180x180.png"><link rel="icon" type="image/png" sizes="192x192" href="/Liu-s-Den/assets/img/favicons/android-icon-192x192.png"><link rel="icon" type="image/png" sizes="32x32" href="/Liu-s-Den/assets/img/favicons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="96x96" href="/Liu-s-Den/assets/img/favicons/favicon-96x96.png"><link rel="icon" type="image/png" sizes="16x16" href="/Liu-s-Den/assets/img/favicons/favicon-16x16.png"><link rel="manifest" href="/Liu-s-Den/assets/img/favicons/manifest.json"><meta name='msapplication-config' content='/Liu-s-Den/assets/img/favicons/browserconfig.xml'><meta name="msapplication-TileColor" content="#ffffff"><meta name="msapplication-TileImage" content="/Liu-s-Den/assets/img/favicons/ms-icon-144x144.png"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://fonts.gstatic.com"><link rel="preconnect" href="https://www.google-analytics.com" crossorigin="use-credentials"><link rel="dns-prefetch" href="https://www.google-analytics.com"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="cdn.jsdelivr.net"><link rel="dns-prefetch" href="cdn.jsdelivr.net"><link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha256-LA89z+k9fjgMKQ/kq4OO2Mrf8VltYml/VES+Rg0fh20=" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha256-LA89z+k9fjgMKQ/kq4OO2Mrf8VltYml/VES+Rg0fh20=" crossorigin="anonymous"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.11.2/css/all.min.css" integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin="anonymous"><link rel="preload" as="style" href="/Liu-s-Den/assets/css/post.css"><link rel="stylesheet" href="/Liu-s-Den/assets/css/post.css"><link rel="preload" as="style" href="/Liu-s-Den/assets/css/lib/bootstrap-toc.min.css"><link rel="stylesheet" href="/Liu-s-Den/assets/css/lib/bootstrap-toc.min.css" /><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/jquery@3.4.1" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"> <script src="https://cdn.jsdelivr.net/npm/jquery@3.4.1" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script> <script src="https://cdn.jsdelivr.net/combine/npm/popper.js@1.15.0,npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" async></script> <script src="/Liu-s-Den/assets/js/post.min.js" async></script> <script async src="https://www.googletagmanager.com/gtag/js?id="></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', ''); </script> <script src="/Liu-s-Den/app.js" defer></script><body data-spy="scroll" data-target="#toc"><div id="sidebar" class="d-flex flex-column"><div id="nav-wrapper"><div id="profile-wrapper" class="d-flex flex-column"><div id="avatar" class="d-flex justify-content-center"> <a href="/Liu-s-Den/" alt="avatar"> <img src="/Liu-s-Den/assets/img/sample/avatar.jpg" alt="avatar" onerror="this.style.display='none'"> </a></div><div class="profile-text mt-3"><div class="site-title"> <a href="/Liu-s-Den/">Liu's Den</a></div><div class="site-subtitle font-italic">人格的完善是本, 财富的确立是末.</div></div></div><ul class="nav flex-column"><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-home ml-xl-3 mr-xl-3 unloaded"></i> <span>主页</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/categories/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-stream ml-xl-3 mr-xl-3 unloaded"></i> <span>分类</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/tags/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-tags ml-xl-3 mr-xl-3 unloaded"></i> <span>标签</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/archives/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-archive ml-xl-3 mr-xl-3 unloaded"></i> <span>归档</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/about/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-info ml-xl-3 mr-xl-3 unloaded"></i> <span>关于</span> </a></ul></div><div class="sidebar-bottom d-flex flex-wrap justify-content-around mt-4"> <span id="mode-toggle-wrapper"> <i class="mode-toggle fas fa-sun" dark-mode-invisible></i> <i class="mode-toggle fas fa-moon" light-mode-invisible></i> <script type="text/javascript"> class ModeToggle { static get MODE_KEY() { return "mode"; } static get DARK_MODE() { return "dark"; } static get LIGHT_MODE() { return "light"; } constructor() { if (this.mode != null) { if (this.mode == ModeToggle.DARK_MODE) { if (!this.isSysDarkPrefer) { this.setDark(); } } else { if (this.isSysDarkPrefer) { this.setLight(); } } } var self = this; /* always follow the system prefers */ this.sysDarkPrefers.addListener(function() { if (self.mode != null) { if (self.mode == ModeToggle.DARK_MODE) { if (!self.isSysDarkPrefer) { self.setDark(); } } else { if (self.isSysDarkPrefer) { self.setLight(); } } self.clearMode(); } }); } /* constructor() */ setDark() { $('html').attr(ModeToggle.MODE_KEY, ModeToggle.DARK_MODE); sessionStorage.setItem(ModeToggle.MODE_KEY, ModeToggle.DARK_MODE); } setLight() { $('html').attr(ModeToggle.MODE_KEY, ModeToggle.LIGHT_MODE); sessionStorage.setItem(ModeToggle.MODE_KEY, ModeToggle.LIGHT_MODE); } clearMode() { $('html').removeAttr(ModeToggle.MODE_KEY); sessionStorage.removeItem(ModeToggle.MODE_KEY); } get sysDarkPrefers() { return window.matchMedia("(prefers-color-scheme: dark)"); } get isSysDarkPrefer() { return this.sysDarkPrefers.matches; } get isDarkMode() { return this.mode == ModeToggle.DARK_MODE; } get isLightMode() { return this.mode == ModeToggle.LIGHT_MODE; } get hasMode() { return this.mode != null; } get mode() { return sessionStorage.getItem(ModeToggle.MODE_KEY); } get isResolvedDarkMode() { if (this.isLightMode) { return false; } return this.isSysDarkPrefer; } updateCommentStyle() { var theme = "github-light"; if (this.isResolvedDarkMode) { theme = "photon-dark"; } let comment = document.querySelector("iframe.utterances-frame"); if (comment == null) { return; } comment.contentWindow.postMessage( { type: "set-theme", theme: theme }, "https://utteranc.es/" ); } flipMode() { if (this.hasMode) { if (this.isSysDarkPrefer) { if (this.isLightMode) { this.clearMode(); } else { this.setLight(); } } else { if (this.isDarkMode) { this.clearMode(); } else { this.setDark(); } } } else { if (this.isSysDarkPrefer) { this.setLight(); } else { this.setDark(); } } this.updateCommentStyle(); } /* flipMode() */ } /* ModeToggle */ let toggle = new ModeToggle(); $(".mode-toggle").click(function() { toggle.flipMode(); }); </script> </span> <span class="icon-border"></span> <a href="https://github.com/DevLiuSir" target="_blank"> <i class="fab fa-github"></i> </a> <a href="https://twitter.com/LiuChuan_" target="_blank"> <i class="fab fa-twitter"></i> </a> <a href="https://www.weibo.com/LiuChuan77" target="_blank"> <i class="fab fa-weibo"></i> </a> <a href=" javascript:location.href = 'mailto:' + ['liuchuan910927','hotmail.com'].join('@')" > <i class="fas fa-envelope"></i> </a> <a href="/Liu-s-Den/feed.xml" > <i class="fas fa-rss"></i> </a></div></div><div id="topbar-wrapper" class="row justify-content-center topbar-down"><div id="topbar" class="col-11 d-flex h-100 align-items-center justify-content-between"> <span id="breadcrumb"> <span> <a href="/Liu-s-Den/"> 主页 </a> </span> <span>Python错误和异常</span> </span> <i id="sidebar-trigger" class="fas fa-bars fa-fw"></i><div id="topbar-title"> Post</div><i id="search-trigger" class="fas fa-search fa-fw"></i> <span id="search-wrapper" class="align-items-center"> <i class="fas fa-search fa-fw"></i> <input class="form-control" id="search-input" type="search" placeholder="搜索..."> <i class="fa fa-times-circle fa-fw" id="search-cleaner"></i> </span> <span id="search-cancel" >Cancel</span></div></div><div id="main-wrapper"><div id="main"><div class="row"><div id="post-wrapper" class="col-12 col-lg-11 col-xl-8"><div class="post pl-1 pr-1 pl-sm-2 pr-sm-2 pl-md-4 pr-md-4"><h1 data-toc-skip>Python错误和异常</h1><div class="post-meta text-muted d-flex flex-column"><div> 　由 <span class="author"> DevLiuSir </span> 发布于 <span class="timeago " data-toggle="tooltip" data-placement="bottom" title="Sat, Dec 28, 2019, 12:00 AM +0800" > 2019-12-28 <i class="unloaded">2019-12-28T00:00:00+08:00</i> </span></div><div> 最后更新: <span class="timeago lastmod" data-toggle="tooltip" data-placement="bottom" title="Sat, Jul 19, 2025, 2:54 PM +0800" > 2025-07-19 <i class="unloaded">2025-07-19T14:54:16+08:00</i> </span></div></div><div class="post-content"><p><a href="../Python-input-and-output">«7.输入与输出</a>–<a href="../Python-class-and-object">9.类和对象»</a></p><h1 id="8错误和异常">8.错误和异常</h1><p>直到现在，还没提到过错误信息，但是如果你已经尝试一些例子，你会看到一些。有两种 (至少) 明显类型的错误：语法错误和异常。</p><h2 id="81语法错误">8.1.语法错误</h2><p>语法错误，也称为解析错误，可能是你在学习Python时遇到的最常见的抱怨：</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre><td class="rouge-code"><pre><span class="o">&gt;&gt;&gt;</span> <span class="k">while</span> <span class="bp">True</span> <span class="nf">print</span><span class="p">(</span><span class="sh">'</span><span class="s">Hello world</span><span class="sh">'</span><span class="p">)</span>
+  <span class="n">File</span> <span class="sh">"</span><span class="s">&lt;stdin&gt;</span><span class="sh">"</span><span class="p">,</span> <span class="n">line</span> <span class="mi">1</span>
+  	<span class="k">while</span> <span class="bp">True</span> <span class="nf">print</span><span class="p">(</span><span class="sh">'</span><span class="s">Hello world</span><span class="sh">'</span><span class="p">)</span>
+  				  <span class="o">^</span>
+<span class="nb">SyntaxError</span><span class="p">:</span> <span class="n">invalid</span> <span class="n">syntax</span>  
+</pre></table></code></div></div><p>解析器重复出错的行，并显示一个小箭头，指向该行中检测到距离错误最近点。这个错误是由箭头之前的标记 (或至少在该标记处检测到) 引起的: 在本例中，错误是在 <a href="https://docs.python.org/3.8/library/functions.html#print"><code class="language-plaintext highlighter-rouge">print()</code></a>函数处检测到的，因为在它之前缺少一个冒号(<code class="language-plaintext highlighter-rouge">':'</code>)。文件名和行号将被打印出来，这样您就知道在输入来自脚本的情况下应该查找哪里。</p><h2 id="82异常">8.2.异常</h2><p>即使语句或表达式在语法上是正确的，在试图执行它时也可能导致错误。在<strong>执行过程</strong>中检测到的错误称为<strong>异常</strong>，并且不是无条件致命 (unconditionally fatal) 的: 您将很快了解如何在Python程序中处理它们。但是，大多数异常都不是由程序处理的，并且会导致如下所示的错误消息:</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+</pre><td class="rouge-code"><pre><span class="o">&gt;&gt;&gt;</span> <span class="mi">10</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">0</span><span class="p">)</span>
+<span class="nc">Traceback </span><span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+  <span class="n">File</span> <span class="sh">"</span><span class="s">&lt;stdin&gt;</span><span class="sh">"</span><span class="p">,</span> <span class="n">line</span> <span class="mi">1</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
+<span class="nb">ZeroDivisionError</span><span class="p">:</span> <span class="n">division</span> <span class="n">by</span> <span class="n">zero</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="mi">4</span> <span class="o">+</span> <span class="n">spam</span><span class="o">*</span><span class="mi">3</span>
+<span class="nc">Traceback </span><span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+  <span class="n">File</span> <span class="sh">"</span><span class="s">&lt;stdin&gt;</span><span class="sh">"</span><span class="p">,</span> <span class="n">line</span> <span class="mi">1</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
+<span class="nb">NameError</span><span class="p">:</span> <span class="n">name</span> <span class="sh">'</span><span class="s">spam</span><span class="sh">'</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">defined</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="sh">'</span><span class="s">2</span><span class="sh">'</span> <span class="o">+</span> <span class="mi">2</span>
+<span class="nc">Traceback </span><span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+  <span class="n">File</span> <span class="sh">"</span><span class="s">&lt;stdin&gt;</span><span class="sh">"</span><span class="p">,</span> <span class="n">line</span> <span class="mi">1</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
+<span class="nb">TypeError</span><span class="p">:</span> <span class="n">Can</span><span class="sh">'</span><span class="s">t convert </span><span class="sh">'</span><span class="nb">int</span><span class="sh">'</span><span class="s"> object to str implicitly  
+</span></pre></table></code></div></div><p>错误消息的最后一行指示发生了什么。异常有不同的类型，并且类型作为消息的一部分打印: 示例中的类型有<a href="https://docs.python.org/3.8/library/exceptions.html#ZeroDivisionError"><code class="language-plaintext highlighter-rouge">ZeroDivisionError</code></a>、<a href="https://docs.python.org/3.8/library/exceptions.html#NameError"><code class="language-plaintext highlighter-rouge">NameError</code></a> 和 <a href="https://docs.python.org/3.8/library/exceptions.html#TypeError"><code class="language-plaintext highlighter-rouge">TypeError</code></a>。打印为异常类型的字符串是发生的内置异常的名称，对于所有的内置异常都是这样，但是对于用户定义的异常不一定是这样 (尽管这是一个有用的约定)。标准异常名是内置的标识符 (而不是保留关键字)。这一行的其余部分提供了基于异常类型及其原因的详细信息。</p><p>错误消息的前一部分以堆栈回溯的形式显示了异常发生的上下文。通常它包含一个堆栈回溯清单源代码行，但是，它不会显示从标准输入读取的行。</p><p><a href="https://docs.python.org/3.8/library/exceptions.html#bltin-exceptions">内置异常 (Built-in Exceptions</a> 列出了内置异常及其含义。</p><h2 id="83异常处理">8.3.异常处理</h2><p>可以对选定的异常编写程序来处理。请看下面的例子，它要求用户输入直到输入了一个有效的整数，但是允许用户中断程序 (使用Ctrl-C或操作系统支持的任何方法)；请注意，用户生成的中断是通过引发 <a href="https://docs.python.org/3.8/library/exceptions.html#KeyboardInterrupt"><code class="language-plaintext highlighter-rouge">KeyboardInterrupt</code></a> 异常来发出信号的。</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre><td class="rouge-code"><pre><span class="o">&gt;&gt;&gt;</span> <span class="k">while</span> <span class="bp">True</span><span class="p">:</span>
+<span class="p">...</span>		<span class="k">try</span><span class="p">:</span>
+<span class="p">...</span>			<span class="n">x</span> <span class="o">=</span> <span class="nf">int</span><span class="p">(</span><span class="nf">input</span><span class="p">(</span><span class="sh">"</span><span class="s">Please enter a number: </span><span class="sh">"</span><span class="p">))</span>
+<span class="p">...</span>			<span class="k">break</span>
+<span class="p">...</span>		<span class="k">except</span> <span class="n">valueError</span><span class="p">:</span>
+<span class="p">...</span>			<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Oops! That was no valid number. Try again...</span><span class="sh">"</span><span class="p">)</span>
+<span class="p">...</span>			
+</pre></table></code></div></div><p><a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 语句的工作流程如下：</p><ul><li>第一，<em>try分支</em> (<a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 和 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#except"><code class="language-plaintext highlighter-rouge">except</code></a> 关键词之间的语句) 被执行。<li>如果没有异常发生，<em>except分支</em>被跳过以及 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 语句的执行完成。<li>如果在执行try分支过程中发生异常，那么该分支的剩余部分则被跳过。接着，如果异常的类型与 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#except"><code class="language-plaintext highlighter-rouge">except</code></a> 关键字后命名的异常匹配，则执行except分支，然后继续执行 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 语句 (and then execution continues after the try statement)。<li>如果所发生的异常与 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#except"><code class="language-plaintext highlighter-rouge">except</code></a> 关键字后命名的异常不匹配，那么就跳出 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 语句。如果没有找到处理程序，它是一个<em>未处理的异常</em>，执行将停止，并显示一条如上所示的消息。</ul><p><a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 语句可以有多个 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#except"><code class="language-plaintext highlighter-rouge">except</code></a> 分支，用于为不同的异常指定处理程序，而最多执行其中的一个处理程序。处理程序只处理发生在相应 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 语句中的异常，而不会处理同一 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 语句中不同分支的异常。一个 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#except"><code class="language-plaintext highlighter-rouge">except</code></a> 分支可以将多个异常用括号括起来命名为元组，比如：</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre><td class="rouge-code"><pre><span class="p">...</span> <span class="nf">except </span><span class="p">(</span><span class="n">RuntimrError</span><span class="p">,</span> <span class="nb">TypeError</span><span class="p">,</span> <span class="nb">NameError</span><span class="p">):</span>
+<span class="p">...</span> 	<span class="k">pass</span>
+</pre></table></code></div></div><p>如果 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#except"><code class="language-plaintext highlighter-rouge">except</code></a> 分支中列出的类是同一个类或基类，那么该类与抛出的异常类兼容 (如果 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#except"><code class="language-plaintext highlighter-rouge">except</code></a> 分支列出的派生类与基类不兼容，则与抛出的异常类不兼容)。比如，下面的代码依次打印B、C、D:</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+</pre><td class="rouge-code"><pre><span class="k">class</span> <span class="nc">B</span><span class="p">(</span><span class="nb">Exception</span><span class="p">):</span>
+	<span class="k">pass</span>
+	
+<span class="k">class</span> <span class="nc">C</span><span class="p">(</span><span class="n">B</span><span class="p">):</span>
+	<span class="k">pass</span>
+
+<span class="k">class</span> <span class="nc">D</span><span class="p">(</span><span class="n">C</span><span class="p">):</span>
+	<span class="k">pass</span>
+
+<span class="k">for</span> <span class="n">cls</span> <span class="ow">in</span> <span class="p">[</span><span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">D</span><span class="p">]:</span>
+	<span class="k">try</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="nf">cls</span><span class="p">()</span>
+	<span class="k">except</span> <span class="n">D</span><span class="p">:</span>
+		<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">D</span><span class="sh">"</span><span class="p">)</span>
+	<span class="k">except</span> <span class="n">C</span><span class="p">:</span>
+		<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">C</span><span class="sh">"</span><span class="p">)</span>
+	<span class="k">except</span> <span class="n">B</span><span class="p">:</span>
+		<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">B</span><span class="sh">"</span><span class="p">)</span>
+</pre></table></code></div></div><p>注意，如果except分支的顺序相反 (<code class="language-plaintext highlighter-rouge">except B</code> 在第一)，它将会打印出: B、B、B — 第一个匹配的except分支会被触发。</p><p><strong>最后一个 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#except"><code class="language-plaintext highlighter-rouge">except</code></a> 分支</strong>可以省略异常名，以作为通配符。使用这种方式要特别小心，因为它很容易掩盖程序的真实错误！它也可以打印一个错误信息并重新抛出异常 (也允许一个调用者来处理异常)。</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+</pre><td class="rouge-code"><pre><span class="kn">import</span> <span class="n">sys</span>
+
+<span class="n">tri</span><span class="p">:</span>
+	<span class="n">f</span> <span class="o">=</span> <span class="nf">open</span><span class="p">(</span><span class="sh">'</span><span class="s">myfile.txt</span><span class="sh">'</span><span class="p">)</span>
+	<span class="n">s</span> <span class="o">=</span> <span class="n">f</span><span class="p">.</span><span class="nf">readline</span><span class="p">()</span>
+	<span class="n">i</span> <span class="o">=</span> <span class="nf">int</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="nf">strip</span><span class="p">())</span>
+<span class="k">except</span> <span class="nb">OSError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+	<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">OS errorL {0}</span><span class="sh">"</span><span class="p">.</span><span class="nf">format</span><span class="p">(</span><span class="n">err</span><span class="p">))</span>
+<span class="k">except</span> <span class="nb">ValueError</span><span class="p">:</span>
+	<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Could not convert data to an integer.</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">except</span><span class="p">:</span>
+	<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Unexpected error:</span><span class="sh">"</span><span class="p">,</span> <span class="n">sys</span><span class="p">.</span><span class="nf">exc_info</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+	<span class="k">raise</span>
+</pre></table></code></div></div><p><a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> … <a href="https://docs.python.org/3.8/reference/compound_stmts.html#except"><code class="language-plaintext highlighter-rouge">except</code></a> 语句存在一个可选的else分支，当它出现的时候，必须是跟在所有的except分支之后。它对try分支不会抛出异常而一些代码又必须执行时非常有用。比如：</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre><td class="rouge-code"><pre><span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">sys</span><span class="p">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+	<span class="k">try</span><span class="p">:</span>
+		<span class="n">f</span> <span class="o">=</span> <span class="nf">open</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="sh">'</span><span class="s">r</span><span class="sh">'</span><span class="p">)</span>
+	<span class="k">except</span> <span class="nb">OSError</span><span class="p">:</span>
+		<span class="nf">print</span><span class="p">(</span><span class="sh">'</span><span class="s">cannot open</span><span class="sh">'</span><span class="p">,</span> <span class="n">arg</span><span class="p">)</span>
+	<span class="k">else</span><span class="p">:</span>
+		<span class="nf">print</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="sh">'</span><span class="s">has</span><span class="sh">'</span><span class="p">,</span> <span class="nf">len</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="nf">readlines</span><span class="p">()),</span> <span class="sh">'</span><span class="s">lines</span><span class="sh">'</span><span class="p">)</span>
+		<span class="n">f</span><span class="p">.</span><span class="nf">close</span><span class="p">()</span>
+</pre></table></code></div></div><p>使用<code class="language-plaintext highlighter-rouge">else</code>分支要比在 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 分支中添加额外的代码要好，因为它可以避免意外捕获由<code class="language-plaintext highlighter-rouge">try</code> … <code class="language-plaintext highlighter-rouge">except</code>语句保护的代码没有引发的异常。</p><p>当一个异常发生时，它会有一个相关的值，也就是异常的参数，参数的出现和类型取决于异常类型。</p><p>异常分支可以在异常名之后定义一个变量，这个变量通过存储在<code class="language-plaintext highlighter-rouge">instance.args</code>中的参数绑定在一个异常实例。为了方便，异常实例定义了 <a href="https://docs.python.org/3.8/reference/datamodel.html#object.__str__"><code class="language-plaintext highlighter-rouge">__str__()</code></a> 来直接打印参数而无需引用<code class="language-plaintext highlighter-rouge">.args</code>。在异常抛出之前也可以实例化一个异常，并向它添加任意想要的属性。</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+</pre><td class="rouge-code"><pre><span class="o">&gt;&gt;&gt;</span> <span class="k">try</span><span class="p">:</span>
+<span class="p">...</span>		<span class="k">raise</span> <span class="nc">Exception</span><span class="p">(</span><span class="sh">'</span><span class="s">spam</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">eggs</span><span class="sh">'</span><span class="p">)</span>
+<span class="p">...</span>	<span class="k">except</span> <span class="nb">Exception</span> <span class="k">as</span> <span class="n">inst</span><span class="p">:</span>
+<span class="p">...</span>		<span class="nf">print</span><span class="p">(</span><span class="nf">type</span><span class="p">(</span><span class="n">inst</span><span class="p">))</span>		<span class="c1"># 异常的实例
+</span><span class="p">...</span>		<span class="nf">print</span><span class="p">(</span><span class="n">inst</span><span class="p">.</span><span class="n">args</span><span class="p">)</span>		<span class="c1"># 存储在 .args 中的参数
+</span><span class="p">...</span> 	<span class="nf">print</span><span class="p">(</span><span class="n">inst</span><span class="p">)</span>				<span class="c1"># __str__ 允许直接打印 args
+</span><span class="p">...</span>								<span class="c1"># 但是在异常子类中可能会被覆盖
+</span><span class="p">...</span>		<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">inst</span><span class="p">.</span><span class="n">args</span>		<span class="c1"># 对 args 进行解包
+</span><span class="p">...</span>		<span class="nf">print</span><span class="p">(</span><span class="sh">'</span><span class="s">x = </span><span class="sh">'</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="p">...</span>		<span class="nf">print</span><span class="p">(</span><span class="sh">'</span><span class="s">y = </span><span class="sh">'</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="bp">...</span>
+<span class="o">&lt;</span><span class="k">class</span> <span class="err">'</span><span class="nc">Exception</span><span class="sh">'</span><span class="s">&gt;
+(</span><span class="sh">'</span><span class="n">spam</span><span class="sh">'</span><span class="s">, </span><span class="sh">'</span><span class="n">eggs</span><span class="sh">'</span><span class="s">)
+(</span><span class="sh">'</span><span class="n">spam</span><span class="sh">'</span><span class="s">, </span><span class="sh">'</span><span class="n">eggs</span><span class="sh">'</span><span class="s">)
+x = spam
+y = eggs
+</span></pre></table></code></div></div><p>如果异常有参数，它们作为为处理异常的最后部分 (详细信息) 被打印出来。</p><p>异常处理程序不仅仅处理直接发生在 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 分支的异常，还会处理在 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 分支中调用的函数 (甚至是间接调用) 内部发生的异常。比如：</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre><td class="rouge-code"><pre><span class="o">&gt;&gt;&gt;</span> <span class="k">def</span> <span class="nf">this_fails</span><span class="p">():</span>
+<span class="p">...</span> 	<span class="n">x</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mi">0</span>
+<span class="bp">...</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="k">try</span><span class="p">:</span>
+<span class="p">...</span>		<span class="nf">this_fails</span><span class="p">()</span>
+<span class="p">...</span>	<span class="k">except</span> <span class="nb">ZeroDivisionError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<span class="p">...</span>		<span class="nf">print</span><span class="p">(</span><span class="sh">'</span><span class="s">Handling run-time error:</span><span class="sh">'</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
+<span class="bp">...</span>
+<span class="n">Handling</span> <span class="n">run</span><span class="o">-</span><span class="n">time</span> <span class="n">error</span><span class="p">:</span> <span class="n">division</span> <span class="n">by</span> <span class="n">zero</span>
+</pre></table></code></div></div><h2 id="84抛出异常">8.4.抛出异常</h2><p><a href="https://docs.python.org/3.8/reference/simple_stmts.html#raise"><code class="language-plaintext highlighter-rouge">raise</code></a> 语句允许程序员强制引发 (或抛出) 特定的异常。比如：</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre><td class="rouge-code"><pre><span class="o">&gt;&gt;&gt;</span> <span class="k">raise</span> <span class="nc">NameError</span><span class="p">(</span><span class="sh">'</span><span class="s">HiThere</span><span class="sh">'</span><span class="p">)</span>
+<span class="nc">Traceback </span><span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+  <span class="n">File</span> <span class="sh">"</span><span class="s">&lt;stdin&gt;</span><span class="sh">"</span><span class="p">,</span> <span class="n">line</span> <span class="mi">1</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
+<span class="nb">NameError</span><span class="p">:</span> <span class="n">HiThere</span>
+</pre></table></code></div></div><p><a href="https://docs.python.org/3.8/reference/simple_stmts.html#raise"><code class="language-plaintext highlighter-rouge">raise</code></a> 唯一的参数是所要抛出的异常，这必须是一个异常实例或一个异常类 (由 <a href="https://docs.python.org/3.8/library/exceptions.html#Exception"><code class="language-plaintext highlighter-rouge">Exception</code></a> 派生的类)。如果一个异常类被传递，它隐式调用其不带参数的构造函数进行实例化。</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre><td class="rouge-code"><pre>raise ValueError		# 'raise ValueError()' 的简短写法
+</pre></table></code></div></div><p>如果你需要决定一个异常是否被抛出但不想处理它，一种更简单的 <a href="https://docs.python.org/3.8/reference/simple_stmts.html#raise"><code class="language-plaintext highlighter-rouge">raise</code></a> 语句允许你重新抛出这个异常：</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre><td class="rouge-code"><pre><span class="o">&gt;&gt;&gt;</span> <span class="k">try</span><span class="p">:</span>
+<span class="p">...</span>		<span class="k">raise</span> <span class="nc">NameError</span><span class="p">(</span><span class="sh">'</span><span class="s">HiThere</span><span class="sh">'</span><span class="p">)</span>
+<span class="p">...</span>	<span class="k">except</span> <span class="nb">NameError</span><span class="p">:</span>
+<span class="p">...</span>		<span class="nf">print</span><span class="p">(</span><span class="sh">'</span><span class="s">An exception flew by!</span><span class="sh">'</span><span class="p">)</span>
+<span class="p">...</span>		<span class="k">raise</span>
+<span class="bp">...</span>
+<span class="n">An</span> <span class="n">exception</span> <span class="n">flew</span> <span class="n">by</span><span class="err">!</span>
+<span class="nc">Traceback </span><span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+  <span class="n">File</span> <span class="sh">"</span><span class="s">&lt;stdin&gt;</span><span class="sh">"</span><span class="p">,</span> <span class="n">line</span> <span class="mi">2</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
+<span class="nb">NameError</span><span class="p">:</span> <span class="n">HiThere</span>
+</pre></table></code></div></div><h2 id="85用户自定义异常">8.5.用户自定义异常</h2><p>程序可以通过创建一个异常类 (参见<a href="https://docs.python.org/3.8/tutorial/classes.html#tut-classes">类 (Classes)</a> 来了解更多的Python类) 来命名自己的异常。异常通常直接或间接地派生于 <a href="https://docs.python.org/3.8/library/exceptions.html#Exception"><code class="language-plaintext highlighter-rouge">Exception</code></a> 类。</p><p>异常类可以被定义成其他任意类可做的事情，但是通常保持简单，仅提供几个属性供处理程序提取异常的错误信息。当定义一个模块可以抛出多个不同的错误时，一个常用的实践是为这个模块定义的异常创建一个基类，然后对应不同的错误条件来创建特定的子类：</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+</pre><td class="rouge-code"><pre><span class="k">class</span> <span class="nc">Error</span><span class="p">(</span><span class="nb">Exception</span><span class="p">):</span>
+	<span class="sh">"""</span><span class="s">这个模块异常的基类</span><span class="sh">"""</span>
+	<span class="k">pass</span>
+
+<span class="k">class</span> <span class="nc">InputError</span><span class="p">(</span><span class="n">Error</span><span class="p">):</span>
+	<span class="sh">"""</span><span class="s">输入错误所抛出的异常
+	
+	Attributes:
+		expression -- 错误发生时的表达式input expression in which the error occurred
+		message -- 对错误的解释expanation of the error
+	</span><span class="sh">"""</span>
+	
+	<span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">expression</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
+		<span class="n">self</span><span class="p">.</span><span class="n">expression</span> <span class="o">=</span> <span class="n">expression</span>
+		<span class="n">self</span><span class="p">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span>
+	
+<span class="k">class</span> <span class="nc">TransitionError</span><span class="p">(</span><span class="n">Error</span><span class="p">):</span>
+	<span class="sh">"""</span><span class="s">操作符试图进行不允许的状态转换引起的异常
+	
+	Attributes:
+		previous -- 转换前的状态
+		next -- 试图转换的新状态
+		message -- 解释为什么特定的转换不允许
+	</span><span class="sh">"""</span>
+	
+	<span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">previous</span><span class="p">,</span> <span class="nb">next</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
+		<span class="n">self</span><span class="p">.</span><span class="n">previous</span> <span class="o">=</span> <span class="n">previous</span>
+		<span class="n">self</span><span class="p">.</span><span class="nb">next</span> <span class="o">=</span> <span class="nb">next</span>
+		<span class="n">self</span><span class="p">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span>
+</pre></table></code></div></div><p>大多数的异常使用以”Error”结尾的名字命名，与标准异常命名类似。</p><p>很多标准模块都定义了自己的异常来对其中定义的函数可能引起的错误进行报告。与类有关的更多详细信息在<a href="https://docs.python.org/3.8/tutorial/classes.html#tut-classes">类 (Classes)</a>这一章进行描述。</p><h2 id="86定义清除动作-defining-clean-up-actions">8.6.定义清除动作 (Defining Clean-up Actions)</h2><p><a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 语句还有另一个可选分支，用来定义在所有情况下都必须执行的清除动作，比如：</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre><td class="rouge-code"><pre><span class="o">&gt;&gt;&gt;</span> <span class="k">try</span><span class="p">:</span>
+<span class="p">...</span>     <span class="k">raise</span> <span class="nb">KeyboardInterrupt</span>
+<span class="p">...</span> <span class="k">finally</span><span class="p">:</span>
+<span class="p">...</span>     <span class="nf">print</span><span class="p">(</span><span class="sh">'</span><span class="s">Goodbye, world!</span><span class="sh">'</span><span class="p">)</span>
+<span class="bp">...</span>
+<span class="n">Goodbye</span><span class="p">,</span> <span class="n">world</span><span class="err">!</span>
+<span class="nc">Traceback </span><span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+  <span class="n">File</span> <span class="sh">"</span><span class="s">&lt;stdin&gt;</span><span class="sh">"</span><span class="p">,</span> <span class="n">line</span> <span class="mi">2</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
+<span class="nb">KeyboardInterrupt</span>
+</pre></table></code></div></div><p>如果存在 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#finally"><code class="language-plaintext highlighter-rouge">finally</code></a> 分支，它会作为 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 语句完成前的最后任务来执行。无论 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 语句是否产生异常，<a href="https://docs.python.org/3.8/reference/compound_stmts.html#finally"><code class="language-plaintext highlighter-rouge">finally</code></a> 分支都会执行。下面的几点讨论当异常发生时更复杂的情况：</p><ul><li><p>如果异常在 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 分支执行过程中发生，那么它会被一个 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#except"><code class="language-plaintext highlighter-rouge">except</code></a> 分支处理；如果异常没有被其中一个 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#except"><code class="language-plaintext highlighter-rouge">except</code></a> 分支处理，那么它会在 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#finally"><code class="language-plaintext highlighter-rouge">finally</code></a> 分支执行完成后重新被抛出。</p><li><p>在执行<code class="language-plaintext highlighter-rouge">except</code>或<code class="language-plaintext highlighter-rouge">else</code>分支过程中发生异常，同样，异常会在 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#finally"><code class="language-plaintext highlighter-rouge">finally</code></a> 分支执行完成后重新被抛出。</p><li><p>如果 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 语句执行到 <a href="https://docs.python.org/3.8/reference/simple_stmts.html#break"><code class="language-plaintext highlighter-rouge">break</code></a>、 <a href="https://docs.python.org/3.8/reference/simple_stmts.html#continue"><code class="language-plaintext highlighter-rouge">continue</code></a> 或 <a href="https://docs.python.org/3.8/reference/simple_stmts.html#return"><code class="language-plaintext highlighter-rouge">return</code></a>语句，那么 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#finally"><code class="language-plaintext highlighter-rouge">finally</code></a> 分支会先于 <a href="https://docs.python.org/3.8/reference/simple_stmts.html#break"><code class="language-plaintext highlighter-rouge">break</code></a>、 <a href="https://docs.python.org/3.8/reference/simple_stmts.html#continue"><code class="language-plaintext highlighter-rouge">continue</code></a> 或 <a href="https://docs.python.org/3.8/reference/simple_stmts.html#return"><code class="language-plaintext highlighter-rouge">return</code></a> 语句执行。</p><li><p>如果 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#finally"><code class="language-plaintext highlighter-rouge">finally</code></a> 分支包含一个 <a href="https://docs.python.org/3.8/reference/simple_stmts.html#return"><code class="language-plaintext highlighter-rouge">return</code></a> 语句，<a href="https://docs.python.org/3.8/reference/compound_stmts.html#finally"><code class="language-plaintext highlighter-rouge">finally</code></a> 分支的 <a href="https://docs.python.org/3.8/reference/simple_stmts.html#return"><code class="language-plaintext highlighter-rouge">return</code></a> 语句会先于 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#try"><code class="language-plaintext highlighter-rouge">try</code></a> 分支中的 <a href="https://docs.python.org/3.8/reference/simple_stmts.html#return"><code class="language-plaintext highlighter-rouge">return</code></a> 语句执行。</p></ul><p>比如：</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre><td class="rouge-code"><pre><span class="o">&gt;&gt;&gt;</span> <span class="k">def</span> <span class="nf">bool_return</span><span class="p">():</span>
+<span class="p">...</span>		<span class="k">try</span><span class="p">:</span>
+<span class="p">...</span>			<span class="k">return</span> <span class="bp">True</span>
+<span class="p">...</span>		<span class="k">finally</span><span class="p">:</span>
+<span class="p">...</span>			<span class="k">return</span> <span class="bp">False</span>
+<span class="bp">...</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="nf">bool_return</span><span class="p">()</span>
+<span class="bp">False</span>
+</pre></table></code></div></div><p>一个更复杂的实例：</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+</pre><td class="rouge-code"><pre><span class="o">&gt;&gt;&gt;</span> <span class="k">def</span> <span class="nf">divide</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="p">...</span>		<span class="k">try</span><span class="p">:</span>
+<span class="p">...</span>			<span class="n">result</span> <span class="o">=</span> <span class="n">x</span> <span class="o">/</span> <span class="n">y</span>
+<span class="p">...</span>		<span class="k">except</span> <span class="nb">ZeroDivisionError</span><span class="p">:</span>
+<span class="p">...</span>			<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">division by zero!</span><span class="sh">"</span><span class="p">)</span>
+<span class="p">...</span>		<span class="k">else</span><span class="p">:</span>
+<span class="p">...</span>			<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">results is</span><span class="sh">"</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+<span class="p">...</span>		<span class="k">finally</span><span class="p">:</span>
+<span class="p">...</span>			<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">executing finally clause</span><span class="sh">"</span><span class="p">)</span>
+<span class="bp">...</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="nf">divide</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">result</span> <span class="ow">is</span> <span class="mf">2.0</span>
+<span class="n">executing</span> <span class="k">finally</span> <span class="n">clause</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="nf">divide</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">division</span> <span class="n">by</span> <span class="n">zero</span><span class="err">!</span>
+<span class="n">executing</span> <span class="k">finally</span> <span class="n">clause</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="nf">divide</span><span class="p">(</span><span class="sh">"</span><span class="s">2</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">1</span><span class="sh">"</span><span class="p">)</span>
+<span class="n">executing</span> <span class="k">finally</span> <span class="n">clause</span>
+<span class="nc">Traceback </span><span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+  <span class="n">File</span> <span class="sh">"</span><span class="s">&lt;stdin&gt;</span><span class="sh">"</span><span class="p">,</span> <span class="n">line</span> <span class="mi">1</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
+  <span class="n">File</span> <span class="sh">"</span><span class="s">&lt;stdin&gt;</span><span class="sh">"</span><span class="p">,</span> <span class="n">line</span> <span class="mi">3</span><span class="p">,</span> <span class="ow">in</span> <span class="n">divide</span>
+<span class="nb">TypeError</span><span class="p">:</span> <span class="n">unsupported</span> <span class="n">operand</span> <span class="nf">type</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="o">/</span><span class="p">:</span> <span class="sh">'</span><span class="s">str</span><span class="sh">'</span> <span class="ow">and</span> <span class="sh">'</span><span class="s">str</span><span class="sh">'</span>
+</pre></table></code></div></div><p>正如你所见，<a href="https://docs.python.org/3.8/reference/compound_stmts.html#finally"><code class="language-plaintext highlighter-rouge">finally</code></a> 分支在任何的事件下都会被执行。由两个字符串相除引起的 <a href="https://docs.python.org/3.8/library/exceptions.html#TypeError"><code class="language-plaintext highlighter-rouge">TypeError</code></a> 没有被 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#except"><code class="language-plaintext highlighter-rouge">except</code></a> 语句处理，因此在 <a href="https://docs.python.org/3.8/reference/compound_stmts.html#finally"><code class="language-plaintext highlighter-rouge">finally</code></a> 执行后重新被抛出。</p><p>在实际的应用程序中，无论资源的使用成功与否，<a href="https://docs.python.org/3.8/reference/compound_stmts.html#finally"><code class="language-plaintext highlighter-rouge">finally</code></a> 分支对于释放外部资源 (如文件或网络连接) 都很有用。</p><h2 id="87预定义的清理动作-predefined-clean-up-actions">8.7.预定义的清理动作 (Predefined Clean-up Actions)</h2><p>有些对象定义了再不再需要对象时执行的标准清理操作，无论使用该对象的操作是否成功。请看下面的例子，它尝试打开一个文件并将文件的内容打印到屏幕上：</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre><td class="rouge-code"><pre><span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="nf">open</span><span class="p">(</span><span class="sh">"</span><span class="s">myfile.txt</span><span class="sh">"</span><span class="p">):</span>
+	<span class="nf">print</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="sh">""</span><span class="p">)</span>
+</pre></table></code></div></div><p>这段代码存在的问题是，在代码执行完成后，文件依然会被打开一段不确定的时间，这对于简单的脚本不是什么问题，但是对于更大型的应用可能存在问题。<a href="https://docs.python.org/3.8/reference/compound_stmts.html#with"><code class="language-plaintext highlighter-rouge">with</code></a> 语句允许像文件这样的对象以一种确保它们总是被及时正确地清理干净的方式所使用。</p><div class="language-python highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre><td class="rouge-code"><pre><span class="k">with</span> <span class="nf">open</span><span class="p">(</span><span class="sh">"</span><span class="s">myfile.txt</span><span class="sh">"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+	<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+		<span class="nf">print</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="sh">""</span><span class="p">)</span>
+</pre></table></code></div></div><p>在语句执行之后，文件<code class="language-plaintext highlighter-rouge">f</code>通常会被关闭，即使在处理这些行的过程中会遇到问题。与文件一样，提供预定义清理动作的对象会在它们的文档中说明这一点。</p></div><div class="post-tail-wrapper text-muted"><div class="post-meta mb-3"> <i class="far fa-folder-open fa-fw mr-1"></i> <a href='/Liu-s-Den/categories/%E8%83%BD%E5%B7%A5%E5%B7%A7%E5%8C%A0%E9%9B%86/'>能工巧匠集</a>, <a href='/Liu-s-Den/categories/python/'>Python</a></div><div class="post-tags"> <i class="fa fa-tags fa-fw mr-1"></i> <a href="/Liu-s-Den/tags/errors/" class="post-tag no-text-decoration" >errors</a> <a href="/Liu-s-Den/tags/python/" class="post-tag no-text-decoration" >python</a> <a href="/Liu-s-Den/tags/function/" class="post-tag no-text-decoration" >function</a> <a href="/Liu-s-Den/tags/exceptions/" class="post-tag no-text-decoration" >exceptions</a></div><div class="post-tail-bottom d-flex justify-content-between align-items-center mt-3 pt-5 pb-2"><div class="license-wrapper"> 该博客文章由作者通过 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 进行授权。</div><div class="share-wrapper"> <span class="share-label text-muted mr-1">分享</span> <span class="share-icons"> <a href="https://twitter.com/intent/tweet?text=Python错误和异常 - Liu's Den&url=https://devliusir.github.io/Liu-s-Den/2019/12/Errors_And_exceptions/" data-toggle="tooltip" data-placement="top" title="Twitter" target="_blank"> <i class="fa-fw fab fa-twitter"></i> </a> <a href="https://www.facebook.com/sharer/sharer.php?title=Python错误和异常 - Liu's Den&u=https://devliusir.github.io/Liu-s-Den/2019/12/Errors_And_exceptions/" data-toggle="tooltip" data-placement="top" title="Facebook" target="_blank"> <i class="fa-fw fab fa-facebook-square"></i> </a> <a href="https://telegram.me/share?text=Python错误和异常 - Liu's Den&url=https://devliusir.github.io/Liu-s-Den/2019/12/Errors_And_exceptions/" data-toggle="tooltip" data-placement="top" title="Telegram" target="_blank"> <i class="fa-fw fab fa-telegram"></i> </a> <i class="fa-fw fas fa-link small" onclick="copyLink()" data-toggle="tooltip" data-placement="top" title="Copy link"></i> </span></div></div></div></div></div><div id="panel-wrapper" class="col-xl-3 pl-2 text-muted topbar-down"><div class="access"><div id="access-lastmod" class="post"><h3 data-toc-skip>最近更新</h3><ul class="post-content pl-0 pb-1 ml-1 mt-2"></ul></div><div id="access-tags"><h3 data-toc-skip>热门标签</h3><div class="d-flex flex-wrap mt-3 mb-1 mr-3"> <a class="post-tag" href="/Liu-s-Den/tags/python/">python</a> <a class="post-tag" href="/Liu-s-Den/tags/macos%E5%BC%80%E5%8F%91/">macOS开发</a> <a class="post-tag" href="/Liu-s-Den/tags/xcode/">Xcode</a> <a class="post-tag" href="/Liu-s-Den/tags/objective-c/">Objective C</a> <a class="post-tag" href="/Liu-s-Den/tags/ios/">iOS</a> <a class="post-tag" href="/Liu-s-Den/tags/wwdc/">wwdc</a> <a class="post-tag" href="/Liu-s-Den/tags/ruby/">Ruby</a> <a class="post-tag" href="/Liu-s-Den/tags/cocoapods/">CocoaPods</a> <a class="post-tag" href="/Liu-s-Den/tags/%E6%9C%AC%E5%9C%B0%E5%8C%96/">本地化</a> <a class="post-tag" href="/Liu-s-Den/tags/sys/">sys</a></div></div></div><div id="toc-wrapper" class="pl-0 pr-4 mb-5"><h3 data-toc-skip class="pl-3 pt-2 mb-2">文章目录</h3><nav id="toc" data-toggle="toc"></nav></div></div></div><div class="row"><div class="col-12 col-lg-11 col-xl-8"><div id="post-extend-wrapper" class="pl-1 pr-1 pl-sm-2 pr-sm-2 pl-md-4 pr-md-4"><div id="related-posts" class="mt-5 mb-2 mb-sm-4"><h3 class="pt-2 mt-1 mb-4 ml-1" data-toc-skip>接下来阅读</h3><div class="card-deck mb-4"><div class="card"> <a href="/Liu-s-Den/2019/12/Python-class-and-object/"><div class="card-body"> <span class="timeago small" > 2019-12-28 <i class="unloaded">2019-12-28T13:00:00+08:00</i> </span><h3 class="pt-0 mt-1 mb-3" data-toc-skip>Python类和对象</h3><div class="text-muted small"><p> «8.错误和异常—10.标准库简介» 9.类和对象 类提供一种将数据和功能绑定的方式，创建一个新类就可以创建一种新的对象类型，从而允许创建这种类型的新实例。每个类实例都可以附加属性来维护其状态。类实例还可以拥有用于修改其状态的方法 (由它的类定义)。 与其他编程语言相比，Python类的机制增加了最少新语法和语义的类，它是C++和Modula-3类机制的混合。Python类提供面向对象...</p></div></div></a></div><div class="card"> <a href="/Liu-s-Den/2019/12/Python-input-and-output/"><div class="card-body"> <span class="timeago small" > 2019-12-27 <i class="unloaded">2019-12-27T13:00:00+08:00</i> </span><h3 class="pt-0 mt-1 mb-3" data-toc-skip>Python输入和输出</h3><div class="text-muted small"><p> 7.输入和输出 有几种方式来展示程序的输出。数据可以以人们可读的形式打印出来或者写到一个文件中供后续使用。这一章节将会讨论一些可能性。（This chapter will discuss some of the possibilities） 7.1.更精彩的输出格式 (Fancier Output Formatting) 到目前为止我们已经遇到两种写值的方式：表达式语句和 print(...</p></div></div></a></div><div class="card"> <a href="/Liu-s-Den/2019/12/Python-Brief-Tour-of-the-Standard-Library-1/"><div class="card-body"> <span class="timeago small" > 2019-12-29 <i class="unloaded">2019-12-29T13:00:00+08:00</i> </span><h3 class="pt-0 mt-1 mb-3" data-toc-skip>Python标准库简介-第一部分</h3><div class="text-muted small"><p> 标准库简介-第二部分» 10.1.操作系统接口 (Operating System Interface) os 模块提供了几十种与操作系统交互的函数： 1 2 3 4 5 6 &gt;&gt;&gt; import os &gt;&gt;&gt; os.getcwd() # 返回当前工作路径 'D:\\Study\\ProgramStudy\\GitHub_Local\\Python...</p></div></div></a></div></div></div><div class="post-navigation d-flex justify-content-between"> <a href="/Liu-s-Den/2019/12/Python-input-and-output/" class="btn btn-outline-primary"><p>Python输入和输出</p></a> <a href="/Liu-s-Den/2019/12/Python-class-and-object/" class="btn btn-outline-primary"><p>Python类和对象</p></a></div><div class="utterances-container"> <script src="https://utteranc.es/client.js" repo="DevLiuSir/Liu-s-Den-Comments" issue-term="pathname" theme="photon-dark" crossorigin="anonymous" async> </script></div><script type="text/javascript"> $(function() { window.onmessage = evt => { if (evt.origin === 'https://utteranc.es') { toggle.updateCommentStyle(); window.onmessage = null; } } }); </script></div></div></div><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script> <script type="text/javascript"> const imgs = document.querySelectorAll('#post-wrapper img'); const observer = lozad(imgs); observer.observe(); </script><footer class="d-flex w-100 justify-content-center"><div class="d-flex justify-content-between align-items-center"><div class="footer-left"><p class="mb-0"> © 2026 <a href="https://twitter.com/LiuChuan_">DevLiuSir</a>. <span data-toggle="tooltip" data-placement="top" title="除非另有说明，否则本网站上的博客文章均由作者根据知识共享署名国际 4.0（CC BY 4.0）进行授权许可。">保留部分权利。</span></p></div><div class="footer-right"><p class="mb-0"> 本博客由 <a href="https://jekyllrb.com" target="_blank">Jekyll</a> 生成.</p></div></div></footer></div><div id="search-result-wrapper" class="d-flex justify-content-center unloaded"><div class="col-12 col-xl-11 post-content"><div id="search-hints"><h4 class="text-muted mb-4">热门标签</h4><a class="post-tag" href="/Liu-s-Den/tags/python/">python</a> <a class="post-tag" href="/Liu-s-Den/tags/macos%E5%BC%80%E5%8F%91/">macOS开发</a> <a class="post-tag" href="/Liu-s-Den/tags/xcode/">Xcode</a> <a class="post-tag" href="/Liu-s-Den/tags/objective-c/">Objective C</a> <a class="post-tag" href="/Liu-s-Den/tags/ios/">iOS</a> <a class="post-tag" href="/Liu-s-Den/tags/wwdc/">wwdc</a> <a class="post-tag" href="/Liu-s-Den/tags/ruby/">Ruby</a> <a class="post-tag" href="/Liu-s-Den/tags/cocoapods/">CocoaPods</a> <a class="post-tag" href="/Liu-s-Den/tags/%E6%9C%AC%E5%9C%B0%E5%8C%96/">本地化</a> <a class="post-tag" href="/Liu-s-Den/tags/sys/">sys</a></div><div id="search-results" class="d-flex flex-wrap justify-content-center text-muted mt-3"></div></div></div></div><div id="mask"></div><a id="back-to-top" href="#" class="btn btn-lg btn-box-shadow" role="button"> <i class="fas fa-angle-up"></i> </a> <script src="https://cdn.jsdelivr.net/npm/simple-jekyll-search@1.7.3/dest/simple-jekyll-search.min.js"></script> <script> SimpleJekyllSearch({ searchInput: document.getElementById('search-input'), resultsContainer: document.getElementById('search-results'), json: '/Liu-s-Den/assets/js/data/search.json', searchResultTemplate: '<div class="pl-1 pr-1 pl-sm-2 pr-sm-2 pl-lg-4 pr-lg-4 pl-xl-0 pr-xl-0"> <a href="https://devliusir.github.io{url}">{title}</a><div class="post-meta d-flex flex-column flex-sm-row text-muted mt-1 mb-1"><div class="mr-sm-4"><i class="far fa-folder fa-fw"></i>{categories}</div><div><i class="fa fa-tag fa-fw"></i>{tags}</div></div><p>{snippet}</p></div>', noResultsText: '<p class="mt-5">Oops! No result founds.</p>' }); </script>

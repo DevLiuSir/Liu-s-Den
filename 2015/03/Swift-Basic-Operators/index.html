@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en" ><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><title>Swift语言基础之基本运算符 | Liu's Den</title><meta name="generator" content="Jekyll v4.4.1" /><meta property="og:title" content="Swift语言基础之基本运算符" /><meta name="author" content="DevLiuSir" /><meta property="og:locale" content="en_US" /><meta name="description" content="基本运算符(Basic Operators)" /><meta name="twitter:description" property="og:description" content="基本运算符(Basic Operators)" /><link rel="canonical" href="https://devliusir.github.io/Liu-s-Den/2015/03/Swift-Basic-Operators/" /><meta property="og:url" content="https://devliusir.github.io/Liu-s-Den/2015/03/Swift-Basic-Operators/" /><meta property="og:site_name" content="Liu’s Den" /><meta property="og:type" content="article" /><meta property="article:published_time" content="2015-03-08T21:28:49+08:00" /><meta property="article:modified_time" content="2015-03-08T21:28:49+08:00" /><meta name="twitter:card" content="summary" /><meta name="twitter:title" content="Swift语言基础之基本运算符" /><meta name="twitter:site" content="@LiuChuan_" /><meta name="twitter:creator" content="@DevLiuSir" /><meta name="google-site-verification" content="google_meta_tag_verification" /> <script type="application/ld+json"> {"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"DevLiuSir"},"dateModified":"2015-03-08T21:28:49+08:00","datePublished":"2015-03-08T21:28:49+08:00","description":"基本运算符(Basic Operators)","headline":"Swift语言基础之基本运算符","mainEntityOfPage":{"@type":"WebPage","@id":"https://devliusir.github.io/Liu-s-Den/2015/03/Swift-Basic-Operators/"},"url":"https://devliusir.github.io/Liu-s-Den/2015/03/Swift-Basic-Operators/"}</script><link rel="shortcut icon" href="/Liu-s-Den/assets/img/favicons/favicon.ico" type="image/x-icon"><link rel="icon" href="/Liu-s-Den/assets/img/favicons/favicon.ico" type="image/x-icon"><link rel="apple-touch-icon" href="/Liu-s-Den/assets/img/favicons/apple-icon.png"><link rel="apple-touch-icon" href="/Liu-s-Den/assets/img/favicons/apple-icon-precomposed.png"><link rel="apple-touch-icon" sizes="57x57" href="/Liu-s-Den/assets/img/favicons/apple-icon-57x57.png"><link rel="apple-touch-icon" sizes="60x60" href="/Liu-s-Den/assets/img/favicons/apple-icon-60x60.png"><link rel="apple-touch-icon" sizes="72x72" href="/Liu-s-Den/assets/img/favicons/apple-icon-72x72.png"><link rel="apple-touch-icon" sizes="76x76" href="/Liu-s-Den/assets/img/favicons/apple-icon-76x76.png"><link rel="apple-touch-icon" sizes="114x114" href="/Liu-s-Den/assets/img/favicons/apple-icon-114x114.png"><link rel="apple-touch-icon" sizes="120x120" href="/Liu-s-Den/assets/img/favicons/apple-icon-120x120.png"><link rel="apple-touch-icon" sizes="144x144" href="/Liu-s-Den/assets/img/favicons/apple-icon-144x144.png"><link rel="apple-touch-icon" sizes="152x152" href="/Liu-s-Den/assets/img/favicons/apple-icon-152x152.png"><link rel="apple-touch-icon" sizes="180x180" href="/Liu-s-Den/assets/img/favicons/apple-icon-180x180.png"><link rel="icon" type="image/png" sizes="192x192" href="/Liu-s-Den/assets/img/favicons/android-icon-192x192.png"><link rel="icon" type="image/png" sizes="32x32" href="/Liu-s-Den/assets/img/favicons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="96x96" href="/Liu-s-Den/assets/img/favicons/favicon-96x96.png"><link rel="icon" type="image/png" sizes="16x16" href="/Liu-s-Den/assets/img/favicons/favicon-16x16.png"><link rel="manifest" href="/Liu-s-Den/assets/img/favicons/manifest.json"><meta name='msapplication-config' content='/Liu-s-Den/assets/img/favicons/browserconfig.xml'><meta name="msapplication-TileColor" content="#ffffff"><meta name="msapplication-TileImage" content="/Liu-s-Den/assets/img/favicons/ms-icon-144x144.png"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://fonts.gstatic.com"><link rel="preconnect" href="https://www.google-analytics.com" crossorigin="use-credentials"><link rel="dns-prefetch" href="https://www.google-analytics.com"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="cdn.jsdelivr.net"><link rel="dns-prefetch" href="cdn.jsdelivr.net"><link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha256-LA89z+k9fjgMKQ/kq4OO2Mrf8VltYml/VES+Rg0fh20=" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha256-LA89z+k9fjgMKQ/kq4OO2Mrf8VltYml/VES+Rg0fh20=" crossorigin="anonymous"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.11.2/css/all.min.css" integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin="anonymous"><link rel="preload" as="style" href="/Liu-s-Den/assets/css/post.css"><link rel="stylesheet" href="/Liu-s-Den/assets/css/post.css"><link rel="preload" as="style" href="/Liu-s-Den/assets/css/lib/bootstrap-toc.min.css"><link rel="stylesheet" href="/Liu-s-Den/assets/css/lib/bootstrap-toc.min.css" /><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/jquery@3.4.1" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"> <script src="https://cdn.jsdelivr.net/npm/jquery@3.4.1" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script> <script src="https://cdn.jsdelivr.net/combine/npm/popper.js@1.15.0,npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" async></script> <script src="/Liu-s-Den/assets/js/post.min.js" async></script> <script async src="https://www.googletagmanager.com/gtag/js?id="></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', ''); </script> <script src="/Liu-s-Den/app.js" defer></script><body data-spy="scroll" data-target="#toc"><div id="sidebar" class="d-flex flex-column"><div id="nav-wrapper"><div id="profile-wrapper" class="d-flex flex-column"><div id="avatar" class="d-flex justify-content-center"> <a href="/Liu-s-Den/" alt="avatar"> <img src="/Liu-s-Den/assets/img/sample/avatar.jpg" alt="avatar" onerror="this.style.display='none'"> </a></div><div class="profile-text mt-3"><div class="site-title"> <a href="/Liu-s-Den/">Liu's Den</a></div><div class="site-subtitle font-italic">人格的完善是本, 财富的确立是末.</div></div></div><ul class="nav flex-column"><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-home ml-xl-3 mr-xl-3 unloaded"></i> <span>主页</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/categories/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-stream ml-xl-3 mr-xl-3 unloaded"></i> <span>分类</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/tags/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-tags ml-xl-3 mr-xl-3 unloaded"></i> <span>标签</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/archives/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-archive ml-xl-3 mr-xl-3 unloaded"></i> <span>归档</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/about/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-info ml-xl-3 mr-xl-3 unloaded"></i> <span>关于</span> </a></ul></div><div class="sidebar-bottom d-flex flex-wrap justify-content-around mt-4"> <span id="mode-toggle-wrapper"> <i class="mode-toggle fas fa-sun" dark-mode-invisible></i> <i class="mode-toggle fas fa-moon" light-mode-invisible></i> <script type="text/javascript"> class ModeToggle { static get MODE_KEY() { return "mode"; } static get DARK_MODE() { return "dark"; } static get LIGHT_MODE() { return "light"; } constructor() { if (this.mode != null) { if (this.mode == ModeToggle.DARK_MODE) { if (!this.isSysDarkPrefer) { this.setDark(); } } else { if (this.isSysDarkPrefer) { this.setLight(); } } } var self = this; /* always follow the system prefers */ this.sysDarkPrefers.addListener(function() { if (self.mode != null) { if (self.mode == ModeToggle.DARK_MODE) { if (!self.isSysDarkPrefer) { self.setDark(); } } else { if (self.isSysDarkPrefer) { self.setLight(); } } self.clearMode(); } }); } /* constructor() */ setDark() { $('html').attr(ModeToggle.MODE_KEY, ModeToggle.DARK_MODE); sessionStorage.setItem(ModeToggle.MODE_KEY, ModeToggle.DARK_MODE); } setLight() { $('html').attr(ModeToggle.MODE_KEY, ModeToggle.LIGHT_MODE); sessionStorage.setItem(ModeToggle.MODE_KEY, ModeToggle.LIGHT_MODE); } clearMode() { $('html').removeAttr(ModeToggle.MODE_KEY); sessionStorage.removeItem(ModeToggle.MODE_KEY); } get sysDarkPrefers() { return window.matchMedia("(prefers-color-scheme: dark)"); } get isSysDarkPrefer() { return this.sysDarkPrefers.matches; } get isDarkMode() { return this.mode == ModeToggle.DARK_MODE; } get isLightMode() { return this.mode == ModeToggle.LIGHT_MODE; } get hasMode() { return this.mode != null; } get mode() { return sessionStorage.getItem(ModeToggle.MODE_KEY); } get isResolvedDarkMode() { if (this.isLightMode) { return false; } return this.isSysDarkPrefer; } updateCommentStyle() { var theme = "github-light"; if (this.isResolvedDarkMode) { theme = "photon-dark"; } let comment = document.querySelector("iframe.utterances-frame"); if (comment == null) { return; } comment.contentWindow.postMessage( { type: "set-theme", theme: theme }, "https://utteranc.es/" ); } flipMode() { if (this.hasMode) { if (this.isSysDarkPrefer) { if (this.isLightMode) { this.clearMode(); } else { this.setLight(); } } else { if (this.isDarkMode) { this.clearMode(); } else { this.setDark(); } } } else { if (this.isSysDarkPrefer) { this.setLight(); } else { this.setDark(); } } this.updateCommentStyle(); } /* flipMode() */ } /* ModeToggle */ let toggle = new ModeToggle(); $(".mode-toggle").click(function() { toggle.flipMode(); }); </script> </span> <span class="icon-border"></span> <a href="https://github.com/DevLiuSir" target="_blank"> <i class="fab fa-github"></i> </a> <a href="https://twitter.com/LiuChuan_" target="_blank"> <i class="fab fa-twitter"></i> </a> <a href="https://www.weibo.com/LiuChuan77" target="_blank"> <i class="fab fa-weibo"></i> </a> <a href=" javascript:location.href = 'mailto:' + ['liuchuan910927','hotmail.com'].join('@')" > <i class="fas fa-envelope"></i> </a> <a href="/Liu-s-Den/feed.xml" > <i class="fas fa-rss"></i> </a></div></div><div id="topbar-wrapper" class="row justify-content-center topbar-down"><div id="topbar" class="col-11 d-flex h-100 align-items-center justify-content-between"> <span id="breadcrumb"> <span> <a href="/Liu-s-Den/"> 主页 </a> </span> <span>Swift语言基础之基本运算符</span> </span> <i id="sidebar-trigger" class="fas fa-bars fa-fw"></i><div id="topbar-title"> Post</div><i id="search-trigger" class="fas fa-search fa-fw"></i> <span id="search-wrapper" class="align-items-center"> <i class="fas fa-search fa-fw"></i> <input class="form-control" id="search-input" type="search" placeholder="搜索..."> <i class="fa fa-times-circle fa-fw" id="search-cleaner"></i> </span> <span id="search-cancel" >Cancel</span></div></div><div id="main-wrapper"><div id="main"><div class="row"><div id="post-wrapper" class="col-12 col-lg-11 col-xl-8"><div class="post pl-1 pr-1 pl-sm-2 pr-sm-2 pl-md-4 pr-md-4"><h1 data-toc-skip>Swift语言基础之基本运算符</h1><div class="post-meta text-muted d-flex flex-column"><div> 　由 <span class="author"> DevLiuSir </span> 发布于 <span class="timeago " data-toggle="tooltip" data-placement="bottom" title="Sun, Mar 8, 2015, 9:28 PM +0800" > 2015-03-08 <i class="unloaded">2015-03-08T21:28:49+08:00</i> </span></div><div> 最后更新: <span class="timeago lastmod" data-toggle="tooltip" data-placement="bottom" title="Sat, Jul 19, 2025, 2:54 PM +0800" > 2025-07-19 <i class="unloaded">2025-07-19T14:54:16+08:00</i> </span></div></div><div class="post-content"><h2 id="基本运算符basic-operators">基本运算符(Basic Operators)</h2><h3 id="1基本运算符">1、基本运算符</h3><blockquote><ul><li>1、Swift支持C标准库中的大多数运算符并提升了各自的兼容性，从而可以排除常见的编码错误<li>2、分配符 (=)不会返回一个值，这样可以防止你因粗心将 等于(==)写成 赋值运算符(=) 而引起的错误<li>3、算术符(+、 -、 *、 /、 % 等)会检查与驳回值溢出，这样可以避免值类型的数据在超过值类型所允许的存储范围时， 出现意想不到的数据。你可以选择使用Swift所提供的值溢出运算符进行量化溢出的行为，详细见溢出操作符。<li>4、与C语言不同，Swift允许你对浮点数执行取余运算<li>5、Swift提供两个范围的运算符 (<code class="language-plaintext highlighter-rouge">a..b</code> 和 <code class="language-plaintext highlighter-rouge">a...b</code>)，作为表示一个数值范围的简写方式，这点C不支持</ul></blockquote><hr /><h3 id="术语">术语</h3><blockquote><p>操作符都是一元、二元或三元:</p></blockquote><ul><li><p>一元操作符操作单个对象 (如 -a)。一元前缀操作符出现在对象前(如 !b)，一元后缀操作符在对象后出现 (如 i++)。</p><li><p>二元操作符操作两个对象(如 2 + 3)，并且操作符位于两个元素中间。</p><li><p>三元操作符对两个对象进行操作。与C一样，Swift仅支持一个三元操作符：三元条件操作符 (a ? b : c)。(?前面一定需要至少一个空格)</p></ul><p>操作符所影响的值被称为操作数。</p><p>表达式<code class="language-plaintext highlighter-rouge">1 + 2</code>中，符号<code class="language-plaintext highlighter-rouge"> + </code>是一个二元运算符并且两个操作数分别为<code class="language-plaintext highlighter-rouge"> 1 </code>和 <code class="language-plaintext highlighter-rouge">2</code>。</p><h3 id="2赋值运算符">2、赋值运算符</h3><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre><td class="rouge-code"><pre> let b = 10
+ var a = 5
+ a = b      //用b的值去初始化或更新a 的值
+ 
+ let (x, y) = (1, 2) // x等于1, 并且y等于2
+</pre></table></code></div></div><blockquote><p>与C及Objective-C不同，Swift中赋值运算符并不将自身作为一个值进行返回。所以以下的代码是不合法的：</p></blockquote><ul><li><p>此特性帮助你避免因粗心将 等于<code class="language-plaintext highlighter-rouge">(==)</code>写成 赋值运算符<code class="language-plaintext highlighter-rouge"> (=)</code> 而引起的错误。因为 <code class="language-plaintext highlighter-rouge">if a = b</code> 这样写是无效的</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre><td class="rouge-code"><pre>  if a = b {
+  // 错误, 因为a = b并不会返回一个值
+  }
+</pre></table></code></div></div></ul><h3 id="3算术运算符">3、算术运算符</h3><blockquote><ul><li>Swift支持所有数字类型的四个标注运算符:</ul></blockquote><ul><li><p>加法(+)</p><li><p>减法(-)</p><li><p>乘法(*)</p><li><p>除法(/)</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre><td class="rouge-code"><pre>  1 + 2 // equals 3
+  5 - 3 // equals 2
+  2 * 3 // equals 6
+  10.0 / 2.5 // equals 4.0
+</pre></table></code></div></div><li>不同于C和Objective-C，默认情况下Swift的算术运算符不允许值溢出。<li>你可以通过Swift的溢出运算符来选择值的溢出情况(例如 a &amp; + b)。详见<code class="language-plaintext highlighter-rouge"> 溢出运算符</code><li><p>两个字符，或者一个字符一个字符串，能组合成一个新的字符串：</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre><td class="rouge-code"><pre>  let dog: Character = "🐶"
+  let cow: Character = "🐮"
+  //let dogCow = dog + cow  // dogCow is equal to "🐶🐮"
+  var dogCow: String = ""
+  dogCow.append(dog)
+  dogCow.append(cow)
+  print(dogCow)
+</pre></table></code></div></div></ul><h4 id="31求余运算符">3.1、求余运算符</h4><ul><li><p>求余运算符<code class="language-plaintext highlighter-rouge">(a % b)</code>，a是b的几倍并且返回被留下的值(叫作余数)</p><p><code class="language-plaintext highlighter-rouge">9 % 4 // 等于 1</code></p><li>浮点数求余数计算<li>不同于C和Objective-C，Swift的余数运算符也能运用于浮点数：</ul><p><code class="language-plaintext highlighter-rouge">8 % 2.5 // 等于 0.5</code></p><blockquote><p>swift自增 ++ 和自减运算符 – 将被取消. Swift 2.2 正式将 ++ 和 – 否决掉了，意味着虽然在 Swift 2.2 版本还能工作，但编译器会给你一个警告。但在 3.0 版本会被完全移除。</p></blockquote><ul><li><p>你可以使用<code class="language-plaintext highlighter-rouge"> += 1</code> 和<code class="language-plaintext highlighter-rouge"> -= 1</code> 来替代，至于为什么要将其移除，有这么几个解释：</p><li><p>写<code class="language-plaintext highlighter-rouge"> ++</code> 并不比 <code class="language-plaintext highlighter-rouge">+=1 </code>能节省多少时间, <code class="language-plaintext highlighter-rouge">++ </code>对学 Swift 没有任何帮助，<code class="language-plaintext highlighter-rouge">+= </code>至少可读性更好</p></ul><blockquote><p>传统 C styel for 循环中的 – 也被否决掉了</p></blockquote><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre><td class="rouge-code"><pre> var a1 = 0
+</pre></table></code></div></div><blockquote><p>要注意的是，复合赋值操作符不返回值。例如，你不能写让成<code class="language-plaintext highlighter-rouge">"let b1 = a1 += 1"</code></p></blockquote><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre><td class="rouge-code"><pre> let b1 = a1 += 1 // `a`和`b`是现在都等于1
+ let c1 = a1 += 1 // 现在等于2,但`c1`前增量值被设置为1
+</pre></table></code></div></div><blockquote><p>一元负号运算符（一个数值前加了符号-，叫作一元减运算符）</p></blockquote><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre><td class="rouge-code"><pre>let three = 3
+let minusThree = -three     // minusThree 等于 -3
+let plusThree = -minusThree // plusThree 等于 3, or "minus minus three"
+</pre></table></code></div></div><p>//一元正号算符（一元加运算符(+)返回的值，不做任何变动）</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre><td class="rouge-code"><pre>let minusSix = -6
+let alsoMinusSix = +minusSix // alsoMinusSix 等于 -6
+</pre></table></code></div></div><h3 id="4复合赋值操作符">4、复合赋值操作符</h3><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre><td class="rouge-code"><pre>var e = 1
+
+//要注意的是，复合赋值操作符不返回值。例如，你不能写让成"let b = e += 2"
+//let b = e += 2  
+</pre></table></code></div></div><h3 id="5比较运算符">5、比较运算符</h3><ul><li>通常用在条件语句</ul><blockquote><p>Swift支持所有标准c的比较运算符</p></blockquote><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre><td class="rouge-code"><pre> 	 等于 (a == b)	 
+	 不等于(a != b)
+	 大于 (a &gt; b)
+	 小于 (a &lt; b)
+	 大于等于 (a &gt;= b)
+	 小于等于(a &lt;= b)
+</pre></table></code></div></div><blockquote><p>Swift 提供两个<code class="language-plaintext highlighter-rouge">恒等运算符</code>(<code class="language-plaintext highlighter-rouge">=== </code>and<code class="language-plaintext highlighter-rouge"> !==</code>)，用它来测试两个对象引用是否来自于同一个对象实例</p></blockquote><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre><td class="rouge-code"><pre>1 == 1 	 // true, 因为1等于1
+2 != 1 	// true, 因为2不等于1
+2 &gt; 1 		// true, 因为 2 &gt; 1成立
+1 &lt; 2 		// true, 因为1 &lt; 2 成立
+1 &gt;= 1		 // true, 因为1是大于或等于1
+2 &lt;= 1		 // false, 因为2是小于或等于1
+</pre></table></code></div></div><h3 id="6三元条件运算符">6、三元条件运算符</h3><blockquote><p>三元条件运算符是一种特殊的运算符 有三个部分，其形式为<code class="language-plaintext highlighter-rouge">question? answer1：answer2</code></p></blockquote><ul><li><p>特别注意：因为Swift语言(?)有特殊的意义（可选量），所以三目运算符里面的(?)前面一定要有至少一个空格，否则就当成了可选量</p><li><p>三元条件运算符是下面的代码的简化</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre><td class="rouge-code"><pre>  if question {
+      answer1
+   } else {
+      answer2
+   }
+  let contentHeight = 40
+  let hasHeader = true
+  let rowHeight = contentHeight + (hasHeader ? 50 : 20)
+</pre></table></code></div></div></ul><h3 id="空合运算符nil-coalescing-operator">空合运算符(Nil Coalescing Operator)</h3><blockquote><p>空合运算符<code class="language-plaintext highlighter-rouge">( a ?? b )</code>将对可选类型 <code class="language-plaintext highlighter-rouge">a </code>进行空判断,如果 <code class="language-plaintext highlighter-rouge">a </code>包含一个值就进行解封,否则就返回一个默认值 b .</p></blockquote><ul><li><p>这个运算符有两个条件:</p><li><p>表达式 a 必须是Optional类型</p><li><p>默认值 b 的类型必须要和 a 存储值的类型保持一致</p></ul><p>空合并运算符是对以下代码的简短表达方法</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre><td class="rouge-code"><pre>a != nil ? a! : b
+</pre></table></code></div></div><blockquote><p>上述代码使用了三目运算符。当可选类型 a 的值不为空时,进行强制解封( a! )访问 a 中值,反之当 a 中值为空时,返回默认值b。</p></blockquote><blockquote><p>无疑空合运算符<code class="language-plaintext highlighter-rouge">( ?? )</code>提供了一种更为优雅的方式去封装条件判断和解封两种行为,显得简洁以及更具可读性。</p></blockquote><p>注意: 如果<code class="language-plaintext highlighter-rouge"> a </code>为非空值( non-nil ),那么值 b 将不会被估值。这也就是所谓的短路求值。</p><ul><li><p>下文例子采用空合并运算符,实现了在默认颜色名和可选自定义颜色名之间抉择:</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre><td class="rouge-code"><pre>  let defaultColorName = "red"
+  var userDefinedColorName:String?    //默认值为nil
+  var colorNameToUse = userDefinedColorName ?? defaultColorName
+  //userDefinedColorName的值为空 ,所以colorNameToUse的值为`red`
+</pre></table></code></div></div><li>详解：<li><code class="language-plaintext highlighter-rouge">userDefinedColorName</code> 的值被定义为一个可选String类型，默认值为nil.<li>由于 <code class="language-plaintext highlighter-rouge">userDefinedColorName</code> 是一个可选类型，我们可以使用空合运算符去判断其值。<li><p>在上一个例子中,通过空合运算符为一个名为 <code class="language-plaintext highlighter-rouge">colorNameToUse</code> 的的变量赋予一个字符串类型初始值。 由于 <code class="language-plaintext highlighter-rouge">userDefinedColorName</code> 值为空, 因此表达式 <code class="language-plaintext highlighter-rouge">userDefinedColorName?? defaultColorName </code>返回 <code class="language-plaintext highlighter-rouge">DefinedColorName</code> 的值，即<code class="language-plaintext highlighter-rouge">red</code></p><li><p>另一种情况,分配一个非空值（non-nil）给 <code class="language-plaintext highlighter-rouge">userDefinedColorName</code> ,再次执行空合运算,运算结果为封包在 <code class="language-plaintext highlighter-rouge">userDefinedColorName</code>中的值。 而非默认值</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre><td class="rouge-code"><pre>  userDefinedColorName = "green"
+  colorNameToUse = userDefinedColorName ?? defaultColorName
+  //userDefinedColorName非空,因此colorNameToUsede的值为绿色
+</pre></table></code></div></div></ul><h3 id="区间也叫范围运算符">区间（也叫范围）运算符</h3><ul><li>Swift 提供了两个方便表达一个区间的值的运算符。</ul><h4>闭区间运算符:</h4><blockquote><p>闭区间运算符(<code class="language-plaintext highlighter-rouge"> a...b</code> )定义一个包含从 a 到 b (包括 a 和 b )的所有值的区间, b 必须大于等于 a 。</p></blockquote><ul><li><p>闭区间运算符在迭代一个区间的所有值时是非常有用的,如在<code class="language-plaintext highlighter-rouge"> for-in </code>循环中:</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre><td class="rouge-code"><pre> for index in 1...5 {
+     print("\(index) * 5 = \(index * 5)")
+ }
+ // 1 * 5 = 5
+ // 2 * 5 = 10
+ // 3 * 5 = 15
+ // 4 * 5 = 20
+ // 5 * 5 = 25
+</pre></table></code></div></div></ul><h4 id="半开区间运算符">半开区间运算符</h4><blockquote><p>半开区间(<code class="language-plaintext highlighter-rouge"> a..&lt;b </code>)定义一个从 a 到 b 但不包括 b 的区间。 之所以称为半开区间,是因为该区间包含第一个值而不包括最后的值。</p></blockquote><ul><li><p>半开区间的实用性在于当你使用一个0始的列表(如数组)时,非常方便地从0数到列表的长度。</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre><td class="rouge-code"><pre> let names = ["Anna", "Alex", "Brian", "Jack"]
+ let count = names.count
+ for i in 0..&lt;count {
+     print("第 \(i + 1) 个人叫 \(names[i])")    
+ }
+ // 第 1 个人叫 Anna
+ // 第 2 个人叫 Alex
+ // 第 3 个人叫 Brian
+ // 第 4 个人叫 Jack
+</pre></table></code></div></div><ul><li>数组有4个元素,但 <code class="language-plaintext highlighter-rouge">0..&lt;count </code>只数到3(最后一个元素的下标),因为它是半开区间。</ul></ul><h3 id="8逻辑运算符">8、逻辑运算符</h3><blockquote><p>逻辑运算符修改或结合布尔逻辑值<code class="language-plaintext highlighter-rouge">true</code>和<code class="language-plaintext highlighter-rouge">false</code>。</p></blockquote><p>Swift支持这三个标准逻辑运算符基于c语言:</p><ul><li>Logical NOT (<code class="language-plaintext highlighter-rouge">!</code>a) //逻辑非<li>Logical AND (a <code class="language-plaintext highlighter-rouge">&amp;&amp;</code> b) //逻辑与<li>Logical OR (a <code class="language-plaintext highlighter-rouge">||</code> b) //逻辑或</ul><blockquote><p>以下列出了 Swift 语言支持的逻辑运算符，其中<code class="language-plaintext highlighter-rouge">变量A</code>为 <code class="language-plaintext highlighter-rouge">true</code>，<code class="language-plaintext highlighter-rouge">变量B</code> 为 <code class="language-plaintext highlighter-rouge">false：</code></p></blockquote><div class="table-wrapper"><table><thead><tr><th style="text-align: left">运算符<th style="text-align: left">描述<th style="text-align: left">实例<tbody><tr><td style="text-align: left">&amp;&amp;<td style="text-align: left">逻辑与。如果运算符两侧都为 TRUE 则为 TRUE。<td style="text-align: left">(A &amp;&amp; B) 为 false。<tr><td style="text-align: left"><code class="language-plaintext highlighter-rouge">|| </code><td style="text-align: left">逻辑或。 如果运算符两侧至少有一个为 TRUE 则为 TRUE<td style="text-align: left">(A <code class="language-plaintext highlighter-rouge">||</code> B)为true。<tr><td style="text-align: left">!<td style="text-align: left">逻辑非。布尔值取反，使得true变false，false变true。<td style="text-align: left">!(A &amp;&amp; B) 为 true。</table></div><blockquote><p>以下为逻辑运算的简单实例：</p></blockquote><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre><td class="rouge-code"><pre> var A = true
+ var B = false
+ print("A &amp;&amp; B 结果为：\(A &amp;&amp; B)")
+ print("A || B 结果为：\(A || B)")
+ print("!A 结果为：\(!A)")
+ print("!B 结果为：\(!B)")
+</pre></table></code></div></div><p>以上程序执行结果为：</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre><td class="rouge-code"><pre> A &amp;&amp; B 结果为：false
+ A || B 结果为：true
+ !A 结果为：false
+ !B 结果为：true
+</pre></table></code></div></div><h4 id="81逻辑非运算符">8.1逻辑非运算符</h4><ul><li><p>逻辑非运算符<code class="language-plaintext highlighter-rouge">(!a)</code>转化一个<code class="language-plaintext highlighter-rouge">Bollean</code>值，以便<code class="language-plaintext highlighter-rouge">true</code>成为<code class="language-plaintext highlighter-rouge">false</code>，<code class="language-plaintext highlighter-rouge">false</code>变成<code class="language-plaintext highlighter-rouge">true</code></p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre><td class="rouge-code"><pre>  let allowedEntry = false
+
+  if !allowedEntry {
+	    
+      print("ACCESS DENIED")
+  }
+</pre></table></code></div></div></ul><h4 id="82逻辑与运算符">8.2逻辑与运算符</h4><blockquote><ul><li>对于逻辑与运算，如果第一个操作数被判定为“false”，系统不再判定或求解第二个操作数。结果就为“ false”。</ul></blockquote><ul><li><p>逻辑与运算符：<code class="language-plaintext highlighter-rouge">（A &amp;&amp; B）</code>，其中A和B两个值必须同时为true时表达式才正确。</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre><td class="rouge-code"><pre>  let enteredDoorCode = true
+  let passedRetinaScan = false
+
+  if enteredDoorCode &amp;&amp; passedRetinaScan {
+      print("Welcome!")
+  } else {
+      print("ACCESS DENIED")
+  }
+</pre></table></code></div></div></ul><h4 id="83逻辑或运算符">8.3逻辑或运算符</h4><ul><li><p>表达式<code class="language-plaintext highlighter-rouge">（a || b）</code>运算符中、只要a或者b有一个为true、则表达式正确。</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre><td class="rouge-code"><pre>  let hasDoorKey = false
+  let knowsOverridePassword = true
+  if hasDoorKey || knowsOverridePassword {
+      print("Welcome!")
+  } else {
+      print("ACCESS DENIED")
+  }
+</pre></table></code></div></div></ul><h4 id="84复合逻辑表达式--逻辑运算符组合计算-">8.4复合逻辑表达式 （ 逻辑运算符组合计算 )</h4><ul><li><p>你可以将多个逻辑运算符复合来创建更长的复合表达式</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre><td class="rouge-code"><pre>  if enteredDoorCode &amp;&amp; passedRetinaScan || hasDoorKey || knowsOverridePassword {
+	    
+      print("Welcome!")
+  } else {
+      print("ACCESS DENIED")
+  }
+</pre></table></code></div></div></ul><blockquote><ul><li>说明：<li>这个例子使用了含多个<code class="language-plaintext highlighter-rouge"> &amp;&amp; </code>和 <code class="language-plaintext highlighter-rouge">||</code> 的复合逻辑。但无论怎样,<code class="language-plaintext highlighter-rouge"> &amp;&amp;</code> 和 <code class="language-plaintext highlighter-rouge">||</code> 始终只能操作两个值。<li>所以这实际是三个 简单逻辑连续操作的结果。 所以整个复杂表达式的值还是 <code class="language-plaintext highlighter-rouge">true </code>。</ul></blockquote><hr /><blockquote><ul><li>注意: Swift 逻辑操作符 <code class="language-plaintext highlighter-rouge">&amp;&amp;</code> 和 <code class="language-plaintext highlighter-rouge">||</code> 是左结合的,这意味着拥有多元逻辑操作符的复合表达式优先计算 最左边 的子表达式。</ul></blockquote><h3 id="使用括号来明确优先级">使用括号（）来明确优先级</h3><ul><li><p>可以添加(), 明确意图</p><li><p>为了一个复杂表达式更容易读懂,在合适的地方使用括号来明确优先级是很有效的,虽然它并非必要的。</p></ul><p>在上个关于门的权限的例子中,我们给第一个部分加个括号,使用它看起来逻辑更明确:</p><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre><td class="rouge-code"><pre>if (enteredDoorCode &amp;&amp; passedRetinaScan) || hasDoorKey || knowsOverridePassword {
+    print("Welcome!")
+} else {
+    print("ACCESS DENIED")
+}
+</pre></table></code></div></div><ul><li><p>这括号使得前两个值被看成整个逻辑表达中独立的一个部分。虽然有括号和没括号的输出结果是一样的,</p><li><p>但对于读代码的人来说有括号的代码更清晰。可读性比简洁性更重要,请在可以让你代码变清晰地地方加个括号吧!</p></ul></div><div class="post-tail-wrapper text-muted"><div class="post-meta mb-3"> <i class="far fa-folder-open fa-fw mr-1"></i> <a href='/Liu-s-Den/categories/%E8%83%BD%E5%B7%A5%E5%B7%A7%E5%8C%A0%E9%9B%86/'>能工巧匠集</a>, <a href='/Liu-s-Den/categories/swift/'>Swift</a></div><div class="post-tags"> <i class="fa fa-tags fa-fw mr-1"></i> <a href="/Liu-s-Den/tags/ios/" class="post-tag no-text-decoration" >iOS</a> <a href="/Liu-s-Den/tags/swift/" class="post-tag no-text-decoration" >Swift</a></div><div class="post-tail-bottom d-flex justify-content-between align-items-center mt-3 pt-5 pb-2"><div class="license-wrapper"> 该博客文章由作者通过 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 进行授权。</div><div class="share-wrapper"> <span class="share-label text-muted mr-1">分享</span> <span class="share-icons"> <a href="https://twitter.com/intent/tweet?text=Swift语言基础之基本运算符 - Liu's Den&url=https://devliusir.github.io/Liu-s-Den/2015/03/Swift-Basic-Operators/" data-toggle="tooltip" data-placement="top" title="Twitter" target="_blank"> <i class="fa-fw fab fa-twitter"></i> </a> <a href="https://www.facebook.com/sharer/sharer.php?title=Swift语言基础之基本运算符 - Liu's Den&u=https://devliusir.github.io/Liu-s-Den/2015/03/Swift-Basic-Operators/" data-toggle="tooltip" data-placement="top" title="Facebook" target="_blank"> <i class="fa-fw fab fa-facebook-square"></i> </a> <a href="https://telegram.me/share?text=Swift语言基础之基本运算符 - Liu's Den&url=https://devliusir.github.io/Liu-s-Den/2015/03/Swift-Basic-Operators/" data-toggle="tooltip" data-placement="top" title="Telegram" target="_blank"> <i class="fa-fw fab fa-telegram"></i> </a> <i class="fa-fw fas fa-link small" onclick="copyLink()" data-toggle="tooltip" data-placement="top" title="Copy link"></i> </span></div></div></div></div></div><div id="panel-wrapper" class="col-xl-3 pl-2 text-muted topbar-down"><div class="access"><div id="access-lastmod" class="post"><h3 data-toc-skip>最近更新</h3><ul class="post-content pl-0 pb-1 ml-1 mt-2"></ul></div><div id="access-tags"><h3 data-toc-skip>热门标签</h3><div class="d-flex flex-wrap mt-3 mb-1 mr-3"> <a class="post-tag" href="/Liu-s-Den/tags/python/">python</a> <a class="post-tag" href="/Liu-s-Den/tags/macos%E5%BC%80%E5%8F%91/">macOS开发</a> <a class="post-tag" href="/Liu-s-Den/tags/xcode/">Xcode</a> <a class="post-tag" href="/Liu-s-Den/tags/objective-c/">Objective C</a> <a class="post-tag" href="/Liu-s-Den/tags/ios/">iOS</a> <a class="post-tag" href="/Liu-s-Den/tags/wwdc/">wwdc</a> <a class="post-tag" href="/Liu-s-Den/tags/ruby/">Ruby</a> <a class="post-tag" href="/Liu-s-Den/tags/cocoapods/">CocoaPods</a> <a class="post-tag" href="/Liu-s-Den/tags/%E6%9C%AC%E5%9C%B0%E5%8C%96/">本地化</a> <a class="post-tag" href="/Liu-s-Den/tags/sys/">sys</a></div></div></div><div id="toc-wrapper" class="pl-0 pr-4 mb-5"><h3 data-toc-skip class="pl-3 pt-2 mb-2">文章目录</h3><nav id="toc" data-toggle="toc"></nav></div></div></div><div class="row"><div class="col-12 col-lg-11 col-xl-8"><div id="post-extend-wrapper" class="pl-1 pr-1 pl-sm-2 pr-sm-2 pl-md-4 pr-md-4"><div id="related-posts" class="mt-5 mb-2 mb-sm-4"><h3 class="pt-2 mt-1 mb-4 ml-1" data-toc-skip>接下来阅读</h3><div class="card-deck mb-4"><div class="card"> <a href="/Liu-s-Den/2015/03/Swift-constant/"><div class="card-body"> <span class="timeago small" > 2015-03-08 <i class="unloaded">2015-03-08T21:26:49+08:00</i> </span><h3 class="pt-0 mt-1 mb-3" data-toc-skip>Swift语言基础之常量</h3><div class="text-muted small"><p> 常量一旦设定，在程序运行时就无法改变其值。 常量可以是任何的数据类型如：整型常量，浮点型常量，字符常量或字符串常量。同样也有枚举类型的常量： 常量类似于变量，区别在于常量的值一旦设定就不能改变，而变量的值可以随意更改。 常量声明 常量使用关键字 let 来声明，语法如下： let constantName = &lt;initial value&...</p></div></div></a></div><div class="card"> <a href="/Liu-s-Den/2015/03/swift-data-type/"><div class="card-body"> <span class="timeago small" > 2015-03-09 <i class="unloaded">2015-03-09T21:28:49+08:00</i> </span><h3 class="pt-0 mt-1 mb-3" data-toc-skip>Swift语言基础之数据类型</h3><div class="text-muted small"><p> 在我们使用任何程序语言编程时，需要使用各种数据类似来存储不同的信息。 变量的数据类型决定了如何将代表这些值的位存储到计算机的内存中。在声明变量时也可指定它的数据类型。 所有变量都具有数据类型，以决定能够存储哪种数据。 内置数据类型 Swift 提供了非常丰富的数据类型，以下列出了常用了集中数据类型： Int 一般来说，你不需要专门指定整数的长度。Swift 提供了一个特殊的整数...</p></div></div></a></div><div class="card"> <a href="/Liu-s-Den/2020/01/How-to-use-available-attribute-in-Swift/"><div class="card-body"> <span class="timeago small" > 2020-01-01 <i class="unloaded">2020-01-01T21:21:49+08:00</i> </span><h3 class="pt-0 mt-1 mb-3" data-toc-skip>如何在Swift中使用(#available属性)</h3><div class="text-muted small"><p> 在不断变化的应用程序开发环境中，需要将代码段标记为每个平台或版本可用。当新的Swift版本或平台版本到来时，我们希望尽快采用它。在不放弃对旧版本的支持的情况下，我们可以利用Swift中的available属性。 这篇文章不会帮助您确定确定应该支持的最低iOS版本的策略，但是对于那些需要使用较新API的情况，这将是一个有用的参考。 检查操作系统版本...</p></div></div></a></div></div></div><div class="post-navigation d-flex justify-content-between"> <a href="/Liu-s-Den/2015/03/Swift-constant/" class="btn btn-outline-primary"><p>Swift语言基础之常量</p></a> <a href="/Liu-s-Den/2015/03/swift-data-type/" class="btn btn-outline-primary"><p>Swift语言基础之数据类型</p></a></div><div class="utterances-container"> <script src="https://utteranc.es/client.js" repo="DevLiuSir/Liu-s-Den-Comments" issue-term="pathname" theme="photon-dark" crossorigin="anonymous" async> </script></div><script type="text/javascript"> $(function() { window.onmessage = evt => { if (evt.origin === 'https://utteranc.es') { toggle.updateCommentStyle(); window.onmessage = null; } } }); </script></div></div></div><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script> <script type="text/javascript"> const imgs = document.querySelectorAll('#post-wrapper img'); const observer = lozad(imgs); observer.observe(); </script><footer class="d-flex w-100 justify-content-center"><div class="d-flex justify-content-between align-items-center"><div class="footer-left"><p class="mb-0"> © 2026 <a href="https://twitter.com/LiuChuan_">DevLiuSir</a>. <span data-toggle="tooltip" data-placement="top" title="除非另有说明，否则本网站上的博客文章均由作者根据知识共享署名国际 4.0（CC BY 4.0）进行授权许可。">保留部分权利。</span></p></div><div class="footer-right"><p class="mb-0"> 本博客由 <a href="https://jekyllrb.com" target="_blank">Jekyll</a> 生成.</p></div></div></footer></div><div id="search-result-wrapper" class="d-flex justify-content-center unloaded"><div class="col-12 col-xl-11 post-content"><div id="search-hints"><h4 class="text-muted mb-4">热门标签</h4><a class="post-tag" href="/Liu-s-Den/tags/python/">python</a> <a class="post-tag" href="/Liu-s-Den/tags/macos%E5%BC%80%E5%8F%91/">macOS开发</a> <a class="post-tag" href="/Liu-s-Den/tags/xcode/">Xcode</a> <a class="post-tag" href="/Liu-s-Den/tags/objective-c/">Objective C</a> <a class="post-tag" href="/Liu-s-Den/tags/ios/">iOS</a> <a class="post-tag" href="/Liu-s-Den/tags/wwdc/">wwdc</a> <a class="post-tag" href="/Liu-s-Den/tags/ruby/">Ruby</a> <a class="post-tag" href="/Liu-s-Den/tags/cocoapods/">CocoaPods</a> <a class="post-tag" href="/Liu-s-Den/tags/%E6%9C%AC%E5%9C%B0%E5%8C%96/">本地化</a> <a class="post-tag" href="/Liu-s-Den/tags/sys/">sys</a></div><div id="search-results" class="d-flex flex-wrap justify-content-center text-muted mt-3"></div></div></div></div><div id="mask"></div><a id="back-to-top" href="#" class="btn btn-lg btn-box-shadow" role="button"> <i class="fas fa-angle-up"></i> </a> <script src="https://cdn.jsdelivr.net/npm/simple-jekyll-search@1.7.3/dest/simple-jekyll-search.min.js"></script> <script> SimpleJekyllSearch({ searchInput: document.getElementById('search-input'), resultsContainer: document.getElementById('search-results'), json: '/Liu-s-Den/assets/js/data/search.json', searchResultTemplate: '<div class="pl-1 pr-1 pl-sm-2 pr-sm-2 pl-lg-4 pr-lg-4 pl-xl-0 pr-xl-0"> <a href="https://devliusir.github.io{url}">{title}</a><div class="post-meta d-flex flex-column flex-sm-row text-muted mt-1 mb-1"><div class="mr-sm-4"><i class="far fa-folder fa-fw"></i>{categories}</div><div><i class="fa fa-tag fa-fw"></i>{tags}</div></div><p>{snippet}</p></div>', noResultsText: '<p class="mt-5">Oops! No result founds.</p>' }); </script>

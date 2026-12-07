@@ -1,0 +1,573 @@
+<!DOCTYPE html><html lang="en" ><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><title>macOS 开发之 Core Graphics入门教程 | Liu's Den</title><meta name="generator" content="Jekyll v4.4.1" /><meta property="og:title" content="macOS 开发之 Core Graphics入门教程" /><meta name="author" content="DevLiuSir" /><meta property="og:locale" content="en_US" /><meta name="description" content="本文翻译自 raywenderlich.com 的 Core Graphics on macOS Tutorial，已咨询对方网站，可至多翻译 10 篇文章。 希望各位有英语阅读能力的话，还是先打赏然后去阅读英文原吧，毕竟无论是 Xcode，抑或是官方的文档，还是各种最前沿的资讯都只有英文版本。 综上，此翻译版本仅供参考，谢绝转载。 也欢迎你点击我的头像查看我翻译的其他 macOS 开发教程💋" /><meta name="twitter:description" property="og:description" content="本文翻译自 raywenderlich.com 的 Core Graphics on macOS Tutorial，已咨询对方网站，可至多翻译 10 篇文章。 希望各位有英语阅读能力的话，还是先打赏然后去阅读英文原吧，毕竟无论是 Xcode，抑或是官方的文档，还是各种最前沿的资讯都只有英文版本。 综上，此翻译版本仅供参考，谢绝转载。 也欢迎你点击我的头像查看我翻译的其他 macOS 开发教程💋" /><link rel="canonical" href="https://devliusir.github.io/Liu-s-Den/2018/01/Core-Graphics-on-macOS-Tutorial/" /><meta property="og:url" content="https://devliusir.github.io/Liu-s-Den/2018/01/Core-Graphics-on-macOS-Tutorial/" /><meta property="og:site_name" content="Liu’s Den" /><meta property="og:type" content="article" /><meta property="article:published_time" content="2018-01-01T17:21:49+08:00" /><meta property="article:modified_time" content="2018-01-01T17:21:49+08:00" /><meta name="twitter:card" content="summary" /><meta name="twitter:title" content="macOS 开发之 Core Graphics入门教程" /><meta name="twitter:site" content="@LiuChuan_" /><meta name="twitter:creator" content="@DevLiuSir" /><meta name="google-site-verification" content="google_meta_tag_verification" /> <script type="application/ld+json"> {"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"DevLiuSir"},"dateModified":"2018-01-01T17:21:49+08:00","datePublished":"2018-01-01T17:21:49+08:00","description":"本文翻译自 raywenderlich.com 的 Core Graphics on macOS Tutorial，已咨询对方网站，可至多翻译 10 篇文章。 希望各位有英语阅读能力的话，还是先打赏然后去阅读英文原吧，毕竟无论是 Xcode，抑或是官方的文档，还是各种最前沿的资讯都只有英文版本。 综上，此翻译版本仅供参考，谢绝转载。 也欢迎你点击我的头像查看我翻译的其他 macOS 开发教程💋","headline":"macOS 开发之 Core Graphics入门教程","mainEntityOfPage":{"@type":"WebPage","@id":"https://devliusir.github.io/Liu-s-Den/2018/01/Core-Graphics-on-macOS-Tutorial/"},"url":"https://devliusir.github.io/Liu-s-Den/2018/01/Core-Graphics-on-macOS-Tutorial/"}</script><link rel="shortcut icon" href="/Liu-s-Den/assets/img/favicons/favicon.ico" type="image/x-icon"><link rel="icon" href="/Liu-s-Den/assets/img/favicons/favicon.ico" type="image/x-icon"><link rel="apple-touch-icon" href="/Liu-s-Den/assets/img/favicons/apple-icon.png"><link rel="apple-touch-icon" href="/Liu-s-Den/assets/img/favicons/apple-icon-precomposed.png"><link rel="apple-touch-icon" sizes="57x57" href="/Liu-s-Den/assets/img/favicons/apple-icon-57x57.png"><link rel="apple-touch-icon" sizes="60x60" href="/Liu-s-Den/assets/img/favicons/apple-icon-60x60.png"><link rel="apple-touch-icon" sizes="72x72" href="/Liu-s-Den/assets/img/favicons/apple-icon-72x72.png"><link rel="apple-touch-icon" sizes="76x76" href="/Liu-s-Den/assets/img/favicons/apple-icon-76x76.png"><link rel="apple-touch-icon" sizes="114x114" href="/Liu-s-Den/assets/img/favicons/apple-icon-114x114.png"><link rel="apple-touch-icon" sizes="120x120" href="/Liu-s-Den/assets/img/favicons/apple-icon-120x120.png"><link rel="apple-touch-icon" sizes="144x144" href="/Liu-s-Den/assets/img/favicons/apple-icon-144x144.png"><link rel="apple-touch-icon" sizes="152x152" href="/Liu-s-Den/assets/img/favicons/apple-icon-152x152.png"><link rel="apple-touch-icon" sizes="180x180" href="/Liu-s-Den/assets/img/favicons/apple-icon-180x180.png"><link rel="icon" type="image/png" sizes="192x192" href="/Liu-s-Den/assets/img/favicons/android-icon-192x192.png"><link rel="icon" type="image/png" sizes="32x32" href="/Liu-s-Den/assets/img/favicons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="96x96" href="/Liu-s-Den/assets/img/favicons/favicon-96x96.png"><link rel="icon" type="image/png" sizes="16x16" href="/Liu-s-Den/assets/img/favicons/favicon-16x16.png"><link rel="manifest" href="/Liu-s-Den/assets/img/favicons/manifest.json"><meta name='msapplication-config' content='/Liu-s-Den/assets/img/favicons/browserconfig.xml'><meta name="msapplication-TileColor" content="#ffffff"><meta name="msapplication-TileImage" content="/Liu-s-Den/assets/img/favicons/ms-icon-144x144.png"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://fonts.gstatic.com"><link rel="preconnect" href="https://www.google-analytics.com" crossorigin="use-credentials"><link rel="dns-prefetch" href="https://www.google-analytics.com"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="cdn.jsdelivr.net"><link rel="dns-prefetch" href="cdn.jsdelivr.net"><link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha256-LA89z+k9fjgMKQ/kq4OO2Mrf8VltYml/VES+Rg0fh20=" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha256-LA89z+k9fjgMKQ/kq4OO2Mrf8VltYml/VES+Rg0fh20=" crossorigin="anonymous"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.11.2/css/all.min.css" integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin="anonymous"><link rel="preload" as="style" href="/Liu-s-Den/assets/css/post.css"><link rel="stylesheet" href="/Liu-s-Den/assets/css/post.css"><link rel="preload" as="style" href="/Liu-s-Den/assets/css/lib/bootstrap-toc.min.css"><link rel="stylesheet" href="/Liu-s-Den/assets/css/lib/bootstrap-toc.min.css" /><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/jquery@3.4.1" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"> <script src="https://cdn.jsdelivr.net/npm/jquery@3.4.1" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script> <script src="https://cdn.jsdelivr.net/combine/npm/popper.js@1.15.0,npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" async></script> <script src="/Liu-s-Den/assets/js/post.min.js" async></script> <script async src="https://www.googletagmanager.com/gtag/js?id="></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', ''); </script> <script src="/Liu-s-Den/app.js" defer></script><body data-spy="scroll" data-target="#toc"><div id="sidebar" class="d-flex flex-column"><div id="nav-wrapper"><div id="profile-wrapper" class="d-flex flex-column"><div id="avatar" class="d-flex justify-content-center"> <a href="/Liu-s-Den/" alt="avatar"> <img src="/Liu-s-Den/assets/img/sample/avatar.jpg" alt="avatar" onerror="this.style.display='none'"> </a></div><div class="profile-text mt-3"><div class="site-title"> <a href="/Liu-s-Den/">Liu's Den</a></div><div class="site-subtitle font-italic">人格的完善是本, 财富的确立是末.</div></div></div><ul class="nav flex-column"><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-home ml-xl-3 mr-xl-3 unloaded"></i> <span>主页</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/categories/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-stream ml-xl-3 mr-xl-3 unloaded"></i> <span>分类</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/tags/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-tags ml-xl-3 mr-xl-3 unloaded"></i> <span>标签</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/archives/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-archive ml-xl-3 mr-xl-3 unloaded"></i> <span>归档</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/about/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-info ml-xl-3 mr-xl-3 unloaded"></i> <span>关于</span> </a></ul></div><div class="sidebar-bottom d-flex flex-wrap justify-content-around mt-4"> <span id="mode-toggle-wrapper"> <i class="mode-toggle fas fa-sun" dark-mode-invisible></i> <i class="mode-toggle fas fa-moon" light-mode-invisible></i> <script type="text/javascript"> class ModeToggle { static get MODE_KEY() { return "mode"; } static get DARK_MODE() { return "dark"; } static get LIGHT_MODE() { return "light"; } constructor() { if (this.mode != null) { if (this.mode == ModeToggle.DARK_MODE) { if (!this.isSysDarkPrefer) { this.setDark(); } } else { if (this.isSysDarkPrefer) { this.setLight(); } } } var self = this; /* always follow the system prefers */ this.sysDarkPrefers.addListener(function() { if (self.mode != null) { if (self.mode == ModeToggle.DARK_MODE) { if (!self.isSysDarkPrefer) { self.setDark(); } } else { if (self.isSysDarkPrefer) { self.setLight(); } } self.clearMode(); } }); } /* constructor() */ setDark() { $('html').attr(ModeToggle.MODE_KEY, ModeToggle.DARK_MODE); sessionStorage.setItem(ModeToggle.MODE_KEY, ModeToggle.DARK_MODE); } setLight() { $('html').attr(ModeToggle.MODE_KEY, ModeToggle.LIGHT_MODE); sessionStorage.setItem(ModeToggle.MODE_KEY, ModeToggle.LIGHT_MODE); } clearMode() { $('html').removeAttr(ModeToggle.MODE_KEY); sessionStorage.removeItem(ModeToggle.MODE_KEY); } get sysDarkPrefers() { return window.matchMedia("(prefers-color-scheme: dark)"); } get isSysDarkPrefer() { return this.sysDarkPrefers.matches; } get isDarkMode() { return this.mode == ModeToggle.DARK_MODE; } get isLightMode() { return this.mode == ModeToggle.LIGHT_MODE; } get hasMode() { return this.mode != null; } get mode() { return sessionStorage.getItem(ModeToggle.MODE_KEY); } get isResolvedDarkMode() { if (this.isLightMode) { return false; } return this.isSysDarkPrefer; } updateCommentStyle() { var theme = "github-light"; if (this.isResolvedDarkMode) { theme = "photon-dark"; } let comment = document.querySelector("iframe.utterances-frame"); if (comment == null) { return; } comment.contentWindow.postMessage( { type: "set-theme", theme: theme }, "https://utteranc.es/" ); } flipMode() { if (this.hasMode) { if (this.isSysDarkPrefer) { if (this.isLightMode) { this.clearMode(); } else { this.setLight(); } } else { if (this.isDarkMode) { this.clearMode(); } else { this.setDark(); } } } else { if (this.isSysDarkPrefer) { this.setLight(); } else { this.setDark(); } } this.updateCommentStyle(); } /* flipMode() */ } /* ModeToggle */ let toggle = new ModeToggle(); $(".mode-toggle").click(function() { toggle.flipMode(); }); </script> </span> <span class="icon-border"></span> <a href="https://github.com/DevLiuSir" target="_blank"> <i class="fab fa-github"></i> </a> <a href="https://twitter.com/LiuChuan_" target="_blank"> <i class="fab fa-twitter"></i> </a> <a href="https://www.weibo.com/LiuChuan77" target="_blank"> <i class="fab fa-weibo"></i> </a> <a href=" javascript:location.href = 'mailto:' + ['liuchuan910927','hotmail.com'].join('@')" > <i class="fas fa-envelope"></i> </a> <a href="/Liu-s-Den/feed.xml" > <i class="fas fa-rss"></i> </a></div></div><div id="topbar-wrapper" class="row justify-content-center topbar-down"><div id="topbar" class="col-11 d-flex h-100 align-items-center justify-content-between"> <span id="breadcrumb"> <span> <a href="/Liu-s-Den/"> 主页 </a> </span> <span>macOS 开发之 Core Graphics入门教程</span> </span> <i id="sidebar-trigger" class="fas fa-bars fa-fw"></i><div id="topbar-title"> Post</div><i id="search-trigger" class="fas fa-search fa-fw"></i> <span id="search-wrapper" class="align-items-center"> <i class="fas fa-search fa-fw"></i> <input class="form-control" id="search-input" type="search" placeholder="搜索..."> <i class="fa fa-times-circle fa-fw" id="search-cleaner"></i> </span> <span id="search-cancel" >Cancel</span></div></div><div id="main-wrapper"><div id="main"><div class="row"><div id="post-wrapper" class="col-12 col-lg-11 col-xl-8"><div class="post pl-1 pr-1 pl-sm-2 pr-sm-2 pl-md-4 pr-md-4"><h1 data-toc-skip>macOS 开发之 Core Graphics入门教程</h1><div class="post-meta text-muted d-flex flex-column"><div> 　由 <span class="author"> DevLiuSir </span> 发布于 <span class="timeago " data-toggle="tooltip" data-placement="bottom" title="Mon, Jan 1, 2018, 5:21 PM +0800" > 2018-01-01 <i class="unloaded">2018-01-01T17:21:49+08:00</i> </span></div><div> 最后更新: <span class="timeago lastmod" data-toggle="tooltip" data-placement="bottom" title="Sat, Jul 19, 2025, 2:54 PM +0800" > 2025-07-19 <i class="unloaded">2025-07-19T14:54:16+08:00</i> </span></div></div><div class="post-content"><blockquote><p>本文翻译自 <a href="https://www.raywenderlich.com/">raywenderlich.com</a> 的 <a href="https://www.raywenderlich.com/128614/core-graphics-os-x-tutorial">Core Graphics on macOS Tutorial</a>，已咨询对方网站，可至多翻译 10 篇文章。 希望各位有英语阅读能力的话，还是<strong>先打赏</strong>然后去阅读英文原吧，毕竟无论是 Xcode，抑或是官方的文档，还是各种最前沿的资讯都只有英文版本。<br /> 综上，此翻译版本仅供参考，<strong>谢绝转载</strong>。</p><p>也欢迎你点击我的头像查看我翻译的其他 macOS 开发教程💋</p></blockquote><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-5204a02b7332fac7.png" alt="" /></p><blockquote><p><strong>更新于 2016-9-22：</strong>此教程已更新至 Xcode 8 和 Swift 3。</p></blockquote><p>你肯定见过许多拥有漂亮的界面和华丽的自定义视图的 app，它们肯定在你的心里留下了深刻的印象，因为它们是<strong>那！么！好！看！</strong></p><p><strong>Core Graphics</strong> 是 Apple 提供的 2D 绘图引擎，也几乎是 macOS 和 iOS 所有框架中最酷的了。它可以用来绘制你能想到的所有图形，从简单的几何形状到复杂的阴影和渐变等视觉效果。</p><p>在这个 macOS Core Graphics 教程中，你将会创造一个叫做 <strong>DiskInfo</strong> 的自定义视图，它能用一张饼图和一个条状图来显示出你 Mac 上的硬盘可用空间。这个教程将会让你拥有把平淡单调的 UI 变得精彩纷呈的能力：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-f0a35f95c87f254e.png" alt="" /></p><p>在这个教程中你将学会：</p><ul><li>创建并配置一个自定义视图，这是绘制图形元素的必要条件；<li>实现实时渲染预览功能，有了它你不需要编译和运行，就能在 Interface Builder 里看到你对图形的各种修改；<li>用代码绘制路径、填充图形、创建剪切蒙版剪辑和渲染文本；<li>使用 <strong>AppKit</strong> 里的 <strong>Cocoa Drawing</strong> 工具提供的高级类和方法。</ul><p>在第一部分中，你将会通过 Core Graphics 来实现绘制一个饼图，稍后你将会学习如何用 Cocoa Drawing 实现相同的效果。</p><p>所以拿起你的小画刷，我们要开始作画啦～</p><h1 id="准备开始">准备开始</h1><p><a href="https://koenig-media.raywenderlich.com/uploads/2016/06/DiskInfo-Starter.zip">点击这里</a>下载 DiskInfo 的起步工程，编译并运行它：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-6aed1359cd471275.png" alt="" /></p><p>这个 app 会罗列出你的所有硬盘，点击任何一个即可查看他的详细信息。</p><p>在操作之前，我们先来熟悉一下这个项目的结构：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-8f84eb5ad169695c.png" alt="" /></p><ul><li><strong>ViewController.swift</strong>：app 的主要 View Controller；<li><strong>VolumeInfo.swift</strong>：实现了用于处理硬盘信息的 <code class="language-plaintext highlighter-rouge">VolumeInfo</code> 类，以及用于分析不同文件类型所占空间的 <code class="language-plaintext highlighter-rouge">FilesDistribution</code> 结构体；<li><strong>NSColor+DiskInfo.swift</strong> 和 <strong>NSFont+DiskInfo.swift</strong>：扩展了 NSColor，定义了 app 中会用到的颜色和字体；<li><strong>CGFloat+Radians.swift</strong>：扩展了 CGFloat，提供了转换角度值和弧度制的 helper 方法；<li><strong>MountedVolumesDataSource.swift</strong> 和 <strong>MountedVolumesDelegate.swift</strong>：实现了显示硬盘信息所必需的各类方法。</ul><blockquote><p><strong>注意：</strong>这个 app 可以显示你真正的硬盘用量信息，但在这个教程中，它将会生成随机的数据。 每次启动 app 时都计算一次硬盘上所有文件的类型会很耗时，也会消磨完你所有的乐趣，没人愿意在这上面浪费时间，对吧😉？</p></blockquote><h1 id="创建一个自定义视图">创建一个自定义视图</h1><p>你要做的第一件事是创建一个名叫 <code class="language-plaintext highlighter-rouge">GraphView</code> 的自定义视图。这将会是你绘制饼状图和条形图的地方。这个部分中你需要做两件事：</p><ol><li>创建一个 <code class="language-plaintext highlighter-rouge">NSView</code> 的子类；<li>重写 <code class="language-plaintext highlighter-rouge">draw(_:)</code> 方法，加入一些用于绘制的代码。</ol><h2 id="创建-nsview-的子类">创建 NSView 的子类</h2><p>选中项目导航器的 <strong>Views</strong> 分组，点击去 Xcode 菜单上的 <strong>File</strong> → <strong>New</strong> → <strong>File…</strong>，然后点击 <strong>macOS</strong> → <strong>Source</strong> → <strong>Cocoa Class</strong> 模版。</p><p>点击 <strong>Next</strong>，把新的类命名为 <code class="language-plaintext highlighter-rouge">GraphView</code>，并让它继承自 <code class="language-plaintext highlighter-rouge">NSView</code>，把语言选择为 <strong>Swift</strong>。</p><p>点击 <strong>Next</strong> 和 <strong>Create</strong> 来保存你的文件。</p><p>打开 <strong>Main.storyboard</strong>，在 <strong>View Controller Scene</strong> 中，从<strong>控件库</strong>里拖入一个 <strong>Custom View</strong>。</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-4fc358f76ed26670.png" alt="" /></p><p>选中这个 Custom View，在<strong>身份检查器</strong>里，把它的类名设置为 <code class="language-plaintext highlighter-rouge">GraphView</code>。</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-3dd1e7d056a92c9e.png" alt="" /></p><p>你需要一些约束，所以保持 Graph View 的选中状态，点击 Auto Layout 工具栏上的 <strong>Pin</strong> 按钮，把它的 <strong>Top</strong>、<strong>Bottom</strong>、<strong>Leading</strong> 和 <strong>Trailing</strong> 约束设置为 0，然后点击 <strong>Add 4 Constrains</strong> 按钮。</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-80fe225f08e1c3f4.png" alt="" /></p><p>点击 Auto Layout 工具栏上的三角形的 <strong>Resolve Auto Layout Issues</strong> 按钮，然后在 <strong>Selected Views</strong> 部分中点击 <strong>Update Frames</strong>。如果这个选项不可用，你可能需要先点击空白处取消选中 Graph View，然后再次选中它。</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-8316bd45e283b331.png" alt="" /></p><h2 id="重写-draw_">重写 <code class="language-plaintext highlighter-rouge">draw(_:)</code></h2><p>打开 <strong>GraphView.swift</strong>，你能看到 Xcode 自动为我们创建了一个 <code class="language-plaintext highlighter-rouge">draw(_:)</code> 的实现。把那行注释替换成以下代码，并确保你别不小心删掉了它调用父类此方法的那一行哦。</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre><td class="rouge-code"><pre><span class="kt">NSColor</span><span class="o">.</span><span class="n">white</span><span class="o">.</span><span class="nf">setFill</span><span class="p">()</span> 
+<span class="kt">NSRectFill</span><span class="p">(</span><span class="n">bounds</span><span class="p">)</span>
+</pre></table></code></div></div><p>第一行代码把填充颜色设置为了白色，然后通过调用 <code class="language-plaintext highlighter-rouge">NSRectFill</code> 方法，你把整个视图的背景设成了白色。</p><p>编译并运行：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-3a9a9a76b687046c.png" alt="" /></p><p>你已经把自定义视图的背景从默认的灰色改成了白色。</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-e86ac3d6a8e288b0.png" alt="" /></p><p>哈哈，我们的画布已经就绪！就是这么简单～</p><h1 id="实时渲染预览ibdesignable-和-ibinspectable">实时渲染预览：<code class="language-plaintext highlighter-rouge">@IBDesignable</code> 和 <code class="language-plaintext highlighter-rouge">@IBInspectable</code></h1><p>Xcode 6 为我们带来了一个牛×的功能：实时渲染预览。它允许你在 Interface Builder 里查看你自定义的视图的样子，而不用每次都编译和运行。</p><p>要启用这个功能，你需要用 <code class="language-plaintext highlighter-rouge">@IBDesignable</code> 来修饰你的类；并实现 <code class="language-plaintext highlighter-rouge">prepareForInterfaceBuilder()</code> 方法来提供一些示例数据（实现这个方法不是必须的）。</p><p>打开 <strong>GraphView.swift</strong>，在类的定义之前加入：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre><td class="rouge-code"><pre><span class="kd">@IBDesignable</span>
+</pre></table></code></div></div><p>现在你需要提供一些示例数据，把这些代码添加到 <code class="language-plaintext highlighter-rouge">GraphView</code> 类中：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+</pre><td class="rouge-code"><pre><span class="k">var</span> <span class="nv">fileDistribution</span><span class="p">:</span> <span class="kt">FilesDistribution</span><span class="p">?</span> <span class="p">{</span>
+  <span class="k">didSet</span> <span class="p">{</span>
+    <span class="n">needsDisplay</span> <span class="o">=</span> <span class="kc">true</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">override</span> <span class="kd">func</span> <span class="nf">prepareForInterfaceBuilder</span><span class="p">()</span> <span class="p">{</span>
+  <span class="k">let</span> <span class="nv">used</span> <span class="o">=</span> <span class="kt">Int64</span><span class="p">(</span><span class="mi">100000000000</span><span class="p">)</span>
+  <span class="k">let</span> <span class="nv">available</span> <span class="o">=</span> <span class="n">used</span> <span class="o">/</span> <span class="mi">3</span>
+  <span class="k">let</span> <span class="nv">filesBytes</span> <span class="o">=</span> <span class="n">used</span> <span class="o">/</span> <span class="mi">5</span>
+  <span class="k">let</span> <span class="nv">distribution</span><span class="p">:</span> <span class="p">[</span><span class="kt">FileType</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="o">.</span><span class="nf">apps</span><span class="p">(</span><span class="nv">bytes</span><span class="p">:</span> <span class="n">filesBytes</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="nv">percent</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">),</span>
+    <span class="o">.</span><span class="nf">photos</span><span class="p">(</span><span class="nv">bytes</span><span class="p">:</span> <span class="n">filesBytes</span><span class="p">,</span> <span class="nv">percent</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">),</span>
+    <span class="o">.</span><span class="nf">movies</span><span class="p">(</span><span class="nv">bytes</span><span class="p">:</span> <span class="n">filesBytes</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="nv">percent</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">),</span>
+    <span class="o">.</span><span class="nf">audio</span><span class="p">(</span><span class="nv">bytes</span><span class="p">:</span> <span class="n">filesBytes</span><span class="p">,</span> <span class="nv">percent</span><span class="p">:</span> <span class="mf">0.18</span><span class="p">),</span>
+    <span class="o">.</span><span class="nf">other</span><span class="p">(</span><span class="nv">bytes</span><span class="p">:</span> <span class="n">filesBytes</span><span class="p">,</span> <span class="nv">percent</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">)</span>
+  <span class="p">]</span>
+  <span class="n">fileDistribution</span> <span class="o">=</span> <span class="kt">FilesDistribution</span><span class="p">(</span><span class="nv">capacity</span><span class="p">:</span> <span class="n">used</span> <span class="o">+</span> <span class="n">available</span><span class="p">,</span>
+                                       <span class="nv">available</span><span class="p">:</span> <span class="n">available</span><span class="p">,</span>
+                                       <span class="nv">distribution</span><span class="p">:</span> <span class="n">distribution</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>这将会定义一个 <code class="language-plaintext highlighter-rouge">fileDistribution</code> 属性用于存储硬盘的信息。当这个属性发生改变，它会设置这个视图的 <code class="language-plaintext highlighter-rouge">needsDisplay</code> 属性为 <code class="language-plaintext highlighter-rouge">true</code>，从而让视图重绘自己的内容。</p><p>然后，它实现了 <code class="language-plaintext highlighter-rouge">prepareForInterfaceBuilder()</code> 方法，以此创建了一个各种文件类型的例子，用于给 Xcode 预览这个视图。</p><blockquote><p><strong>注意：</strong>你甚至可以在 Interface Builder 里实时修改视觉属性。这要求你用 <code class="language-plaintext highlighter-rouge">@IBInspectable</code> 来修饰这个属性。</p></blockquote><p>下一步：用 <code class="language-plaintext highlighter-rouge">@IBInspectable</code> 修饰所有的视觉属性，把这些代码添加到 <code class="language-plaintext highlighter-rouge">GraphView</code> 的声明中：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+</pre><td class="rouge-code"><pre><span class="c1">// 1</span>
+<span class="kd">fileprivate</span> <span class="kd">struct</span> <span class="kt">Constants</span> <span class="p">{</span>
+  <span class="kd">static</span> <span class="k">let</span> <span class="nv">barHeight</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">30.0</span>
+  <span class="kd">static</span> <span class="k">let</span> <span class="nv">barMinHeight</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">20.0</span>
+  <span class="kd">static</span> <span class="k">let</span> <span class="nv">barMaxHeight</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">40.0</span>
+  <span class="kd">static</span> <span class="k">let</span> <span class="nv">marginSize</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">20.0</span>
+  <span class="kd">static</span> <span class="k">let</span> <span class="nv">pieChartWidthPercentage</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">3.0</span>
+  <span class="kd">static</span> <span class="k">let</span> <span class="nv">pieChartBorderWidth</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">1.0</span>
+  <span class="kd">static</span> <span class="k">let</span> <span class="nv">pieChartMinRadius</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">30.0</span>
+  <span class="kd">static</span> <span class="k">let</span> <span class="nv">pieChartGradientAngle</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">90.0</span>
+  <span class="kd">static</span> <span class="k">let</span> <span class="nv">barChartCornerRadius</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">4.0</span>
+  <span class="kd">static</span> <span class="k">let</span> <span class="nv">barChartLegendSquareSize</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">8.0</span>
+  <span class="kd">static</span> <span class="k">let</span> <span class="nv">legendTextMargin</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">5.0</span>
+<span class="p">}</span>
+
+<span class="c1">// 2</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barHeight</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">barHeight</span> <span class="p">{</span>
+  <span class="k">didSet</span> <span class="p">{</span>
+    <span class="n">barHeight</span> <span class="o">=</span> <span class="nf">max</span><span class="p">(</span><span class="nf">min</span><span class="p">(</span><span class="n">barHeight</span><span class="p">,</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">barMaxHeight</span><span class="p">),</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">barMinHeight</span><span class="p">)</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">pieChartUsedLineColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">pieChartUsedStrokeColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">pieChartAvailableLineColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">pieChartAvailableStrokeColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">pieChartAvailableFillColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">pieChartAvailableFillColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">pieChartGradientStartColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">pieChartGradientStartColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">pieChartGradientEndColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">pieChartGradientEndColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barChartAvailableLineColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">availableStrokeColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barChartAvailableFillColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">availableFillColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barChartAppsLineColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">appsStrokeColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barChartAppsFillColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">appsFillColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barChartMoviesLineColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">moviesStrokeColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barChartMoviesFillColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">moviesFillColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barChartPhotosLineColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">photosStrokeColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barChartPhotosFillColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">photosFillColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barChartAudioLineColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">audioStrokeColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barChartAudioFillColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">audioFillColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barChartOthersLineColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">othersStrokeColor</span>
+<span class="kd">@IBInspectable</span> <span class="k">var</span> <span class="nv">barChartOthersFillColor</span><span class="p">:</span> <span class="kt">NSColor</span> <span class="o">=</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">othersFillColor</span>
+
+<span class="c1">// 3</span>
+<span class="kd">func</span> <span class="nf">colorsForFileType</span><span class="p">(</span><span class="nv">fileType</span><span class="p">:</span> <span class="kt">FileType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="nv">strokeColor</span><span class="p">:</span> <span class="kt">NSColor</span><span class="p">,</span> <span class="nv">fillColor</span><span class="p">:</span> <span class="kt">NSColor</span><span class="p">)</span> <span class="p">{</span>
+  <span class="k">switch</span> <span class="n">fileType</span> <span class="p">{</span>
+  <span class="k">case</span> <span class="o">.</span><span class="nf">audio</span><span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">):</span>
+    <span class="nf">return</span> <span class="p">(</span><span class="nv">strokeColor</span><span class="p">:</span> <span class="n">barChartAudioLineColor</span><span class="p">,</span> <span class="nv">fillColor</span><span class="p">:</span> <span class="n">barChartAudioFillColor</span><span class="p">)</span>
+  <span class="k">case</span> <span class="o">.</span><span class="nf">movies</span><span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">):</span>
+    <span class="nf">return</span> <span class="p">(</span><span class="nv">strokeColor</span><span class="p">:</span> <span class="n">barChartMoviesLineColor</span><span class="p">,</span> <span class="nv">fillColor</span><span class="p">:</span> <span class="n">barChartMoviesFillColor</span><span class="p">)</span>
+  <span class="k">case</span> <span class="o">.</span><span class="nf">photos</span><span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">):</span>
+    <span class="nf">return</span> <span class="p">(</span><span class="nv">strokeColor</span><span class="p">:</span> <span class="n">barChartPhotosLineColor</span><span class="p">,</span> <span class="nv">fillColor</span><span class="p">:</span> <span class="n">barChartPhotosFillColor</span><span class="p">)</span>
+  <span class="k">case</span> <span class="o">.</span><span class="nf">apps</span><span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">):</span>
+    <span class="nf">return</span> <span class="p">(</span><span class="nv">strokeColor</span><span class="p">:</span> <span class="n">barChartAppsLineColor</span><span class="p">,</span> <span class="nv">fillColor</span><span class="p">:</span> <span class="n">barChartAppsFillColor</span><span class="p">)</span>
+  <span class="k">case</span> <span class="o">.</span><span class="nf">other</span><span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">):</span>
+    <span class="nf">return</span> <span class="p">(</span><span class="nv">strokeColor</span><span class="p">:</span> <span class="n">barChartOthersLineColor</span><span class="p">,</span> <span class="nv">fillColor</span><span class="p">:</span> <span class="n">barChartOthersFillColor</span><span class="p">)</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>这一大坨代码的作用是：</p><ol><li>声明了带有许多常量的结构体 —— 你得在这个 app 的各个地方用到它们；<li>用 <code class="language-plaintext highlighter-rouge">@IBInspectable</code> 修饰所有可配置的属性。并使用 <strong>NSColor+DiskInfo.swift</strong> 中的值为它们赋值。注意：要使一个属性「inspectable」（可以在 Interface Builder 里直接编辑），你必须声明它的类型，即使大多数情况下 Swift 会帮你做这件事儿；<li>定义一个 Helper 方法，为不同的文件类型返回它的笔触颜色和填充颜色。你在绘制「什么文件占了多大地儿」的图表的时候会用到它。</ol><p>打开 <strong>Main.stroyboard</strong>，你应该能注意到 Graph View 已经从默认的灰色变成了白色，这意味着实时渲染预览已经起作用了。</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-466bd5ddecfe519d.png" alt="" /></p><p>选中 Graph View，打开<strong>属性检查器</strong>，你会发现所有的「inspectable」属性已经出现在这里了。</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-ea983d52c0f02849.png" alt="" /></p><p>现在开始，要查看调整好的效果，你可以直接编译和运行，也可以直接在 Interface Builder 里查看。</p><p>万事俱备，是时候开始真正的绘制啦！</p><h1 id="graphics-context图形上下文">Graphics Context（图形上下文）</h1><p>在使用 Core Graphics 的时候，你并不是直接在视图中绘画，而是使用一个叫 <strong>Graphics Context（图形上下文）</strong>的东西，它是系统渲染图形与把图形显示在视图中的中间层。</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-077fb51fe0aae885.png" alt="" /></p><p>Core Graphics 使用一个叫「Painter’s Model（画家模式）」的模式，你可以想像成自己拿着笔，唰唰地在画布上绘图样子。你需要放置一个路径，然后去填充它，你没办法去改变已经布置好的像素们，但你可以在它们之上继续画图。</p><p>这个「上下文」非常重要，因为他决定了你最终得到的效果。</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-8be0aad94ef83a2e.png" alt="" /></p><h1 id="绘制路径">绘制路径</h1><p>要使用 Core Graphics 绘制一个路径，你需要定义一个 <strong>Path（路径）</strong>，也就是 <code class="language-plaintext highlighter-rouge">CGPathRef</code> 和可变的 <code class="language-plaintext highlighter-rouge">CGMutablePathRef</code>。</p><p>路径准备好以后，把它添加到图形上下文里，就可以根据路径和绘制属性渲染出你要的图形了。</p><h2 id="为饼图绘制一个路径">为饼图…绘制一个路径</h2><p>条形图的基本元素是圆角矩形，所以我们从这里开始入手。</p><p>打开 <strong>GraphView.swift</strong>，把这个扩展添加在文件底部类定义以外的地方：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+</pre><td class="rouge-code"><pre><span class="c1">// MARK: - 用于绘制的 extension</span>
+
+<span class="kd">extension</span> <span class="kt">GraphView</span> <span class="p">{</span>
+  <span class="kd">func</span> <span class="nf">drawRoundedRect</span><span class="p">(</span><span class="nv">rect</span><span class="p">:</span> <span class="kt">CGRect</span><span class="p">,</span> <span class="n">inContext</span> <span class="nv">context</span><span class="p">:</span> <span class="kt">CGContext</span><span class="p">?,</span>
+                       <span class="nv">radius</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">,</span> <span class="nv">borderColor</span><span class="p">:</span> <span class="kt">CGColor</span><span class="p">,</span> <span class="nv">fillColor</span><span class="p">:</span> <span class="kt">CGColor</span><span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// 1</span>
+    <span class="k">let</span> <span class="nv">path</span> <span class="o">=</span> <span class="kt">CGMutablePath</span><span class="p">()</span>
+    
+    <span class="c1">// 2</span>
+    <span class="n">path</span><span class="o">.</span><span class="nf">move</span><span class="p">(</span> <span class="nv">to</span><span class="p">:</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span>  <span class="n">rect</span><span class="o">.</span><span class="n">midX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span><span class="n">rect</span><span class="o">.</span><span class="n">minY</span> <span class="p">))</span>
+    <span class="n">path</span><span class="o">.</span><span class="nf">addArc</span><span class="p">(</span> <span class="nv">tangent1End</span><span class="p">:</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">maxX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">minY</span> <span class="p">),</span> 
+                 <span class="nv">tangent2End</span><span class="p">:</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">maxX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">maxY</span><span class="p">),</span> <span class="nv">radius</span><span class="p">:</span> <span class="n">radius</span><span class="p">)</span>
+    <span class="n">path</span><span class="o">.</span><span class="nf">addArc</span><span class="p">(</span> <span class="nv">tangent1End</span><span class="p">:</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">maxX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">maxY</span> <span class="p">),</span> 
+                 <span class="nv">tangent2End</span><span class="p">:</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">minX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">maxY</span><span class="p">),</span> <span class="nv">radius</span><span class="p">:</span> <span class="n">radius</span><span class="p">)</span>
+    <span class="n">path</span><span class="o">.</span><span class="nf">addArc</span><span class="p">(</span> <span class="nv">tangent1End</span><span class="p">:</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">minX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">maxY</span> <span class="p">),</span> 
+                 <span class="nv">tangent2End</span><span class="p">:</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">minX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">minY</span><span class="p">),</span> <span class="nv">radius</span><span class="p">:</span> <span class="n">radius</span><span class="p">)</span>
+    <span class="n">path</span><span class="o">.</span><span class="nf">addArc</span><span class="p">(</span> <span class="nv">tangent1End</span><span class="p">:</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">minX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">minY</span> <span class="p">),</span> 
+                 <span class="nv">tangent2End</span><span class="p">:</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">maxX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">minY</span><span class="p">),</span> <span class="nv">radius</span><span class="p">:</span> <span class="n">radius</span><span class="p">)</span>
+    <span class="n">path</span><span class="o">.</span><span class="nf">closeSubpath</span><span class="p">()</span>
+    
+    <span class="c1">// 3</span>
+    <span class="n">context</span><span class="p">?</span><span class="o">.</span><span class="nf">setLineWidth</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">context</span><span class="p">?</span><span class="o">.</span><span class="nf">setFillColor</span><span class="p">(</span><span class="n">fillColor</span><span class="p">)</span>
+    <span class="n">context</span><span class="p">?</span><span class="o">.</span><span class="nf">setStrokeColor</span><span class="p">(</span><span class="n">borderColor</span><span class="p">)</span>
+    
+    <span class="c1">// 4</span>
+    <span class="n">context</span><span class="p">?</span><span class="o">.</span><span class="nf">addPath</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">context</span><span class="p">?</span><span class="o">.</span><span class="nf">drawPath</span><span class="p">(</span><span class="nv">using</span><span class="p">:</span> <span class="o">.</span><span class="n">fillStroke</span><span class="p">)</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>太长不看🙄️：以上<strong>就</strong>是绘制一个圆角矩形的方法，用人类能理解的语言解释一遍就是：</p><ol><li>创建一个可以改变的路径；<li>一步一步勾勒出一个圆角矩形：<ul><li>移动到矩形底边的中点，这里将是我们的起点；<li>使用 <code class="language-plaintext highlighter-rouge">addArc(tangent1End:tangent2End:radius)</code> 方法绘制右下角的线段，这个方法会绘制出底部的水平线以及右下角的圆角；<li>添加右边的线段和右上角的圆角；<li>添加顶部的线段和左上角的圆角；<li>添加左边的线段和左下角的圆角；<li>闭合路径，也就是从上一步的重点连接到起点；</ul><li>设置绘制属性：线宽、填充颜色和边框颜色；<li>把路径添加到图形上下文，并使用 <code class="language-plaintext highlighter-rouge">.fillStroke</code> 参数绘制着个路径，这个参数将会告诉 Core Graphics 这条路径需要填充颜色并绘制边框。</ol><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-11f0c635e8e2e781.png" alt="" /></p><h2 id="计算位置">计算位置</h2><p>使用 Core Graphics 进行绘制的过程其实就是计算各个视觉元素在视图中位置的过程。所以我们需要关心的就是把不同的元素放置在哪，以及当视图的大小发生变化时它们该如何应对。</p><p>我们准备这样布局我们的视图：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-c03336233ad3ca43.png" alt="" /></p><p>打开 <strong>GraphView.swift</strong> 并添加这个扩展：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+</pre><td class="rouge-code"><pre><span class="c1">// MARK: - 用于计算的 extension</span>
+
+<span class="kd">extension</span> <span class="kt">GraphView</span> <span class="p">{</span>
+  <span class="c1">// 1</span>
+  <span class="kd">func</span> <span class="nf">pieChartRectangle</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kt">CGRect</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="nv">width</span> <span class="o">=</span> <span class="n">bounds</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">pieChartWidthPercentage</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">marginSize</span>
+    <span class="k">let</span> <span class="nv">height</span> <span class="o">=</span> <span class="n">bounds</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">height</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">marginSize</span>
+    <span class="k">let</span> <span class="nv">diameter</span> <span class="o">=</span> <span class="nf">max</span><span class="p">(</span><span class="nf">min</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">pieChartMinRadius</span><span class="p">)</span>
+    <span class="k">let</span> <span class="nv">rect</span> <span class="o">=</span> <span class="kt">CGRect</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">marginSize</span><span class="p">,</span>
+                      <span class="nv">y</span><span class="p">:</span> <span class="n">bounds</span><span class="o">.</span><span class="n">midY</span> <span class="o">-</span> <span class="n">diameter</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span>
+                      <span class="nv">width</span><span class="p">:</span> <span class="n">diameter</span><span class="p">,</span> <span class="nv">height</span><span class="p">:</span> <span class="n">diameter</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rect</span>
+  <span class="p">}</span>
+  
+  <span class="c1">// 2</span>
+  <span class="kd">func</span> <span class="nf">barChartRectangle</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kt">CGRect</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="nv">pieChartRect</span> <span class="o">=</span> <span class="nf">pieChartRectangle</span><span class="p">()</span>
+    <span class="k">let</span> <span class="nv">width</span> <span class="o">=</span> <span class="n">bounds</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">width</span> <span class="o">-</span> <span class="n">pieChartRect</span><span class="o">.</span><span class="n">maxX</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">marginSize</span>
+    <span class="k">let</span> <span class="nv">rect</span> <span class="o">=</span> <span class="kt">CGRect</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">pieChartRect</span><span class="o">.</span><span class="n">maxX</span> <span class="o">+</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">marginSize</span><span class="p">,</span>
+                      <span class="nv">y</span><span class="p">:</span> <span class="n">pieChartRect</span><span class="o">.</span><span class="n">midY</span> <span class="o">+</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">marginSize</span><span class="p">,</span>
+                      <span class="nv">width</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span> <span class="nv">height</span><span class="p">:</span> <span class="n">barHeight</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rect</span>
+  <span class="p">}</span>
+  
+  <span class="c1">// 3</span>
+  <span class="kd">func</span> <span class="nf">barChartLegendRectangle</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kt">CGRect</span> <span class="p">{</span>
+    <span class="k">let</span> <span class="nv">barchartRect</span> <span class="o">=</span> <span class="nf">barChartRectangle</span><span class="p">()</span>
+    <span class="k">let</span> <span class="nv">rect</span> <span class="o">=</span> <span class="n">barchartRect</span><span class="o">.</span><span class="nf">offsetBy</span><span class="p">(</span><span class="nv">dx</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="nv">dy</span><span class="p">:</span> <span class="o">-</span><span class="p">(</span><span class="n">barchartRect</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">height</span> <span class="o">+</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">marginSize</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">rect</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>以上代码做了这些必要的计算：</p><ol><li>从计算饼图的位置开始入手，它将会垂直居中，并占据视图 1/3 的宽度；<li>计算条形图的位置，它将会占据 2/3 的宽度，并处于视图中部偏上的位置；<li>根据饼图的最小 Y 值和边距来计算图例的位置。</ol><p>现在我们来把把它绘制到你的视图中去，在 <code class="language-plaintext highlighter-rouge">GraphView</code> 的用于绘制的扩展中加入：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre><td class="rouge-code"><pre><span class="kd">func</span> <span class="nf">drawBarGraphInContext</span><span class="p">(</span><span class="nv">context</span><span class="p">:</span> <span class="kt">CGContext</span><span class="p">?)</span> <span class="p">{</span>
+  <span class="k">let</span> <span class="nv">barChartRect</span> <span class="o">=</span> <span class="nf">barChartRectangle</span><span class="p">()</span>
+  <span class="nf">drawRoundedRect</span><span class="p">(</span><span class="nv">rect</span><span class="p">:</span> <span class="n">barChartRect</span><span class="p">,</span> <span class="nv">inContext</span><span class="p">:</span> <span class="n">context</span><span class="p">,</span>
+                  <span class="nv">radius</span><span class="p">:</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">barChartCornerRadius</span><span class="p">,</span>
+                  <span class="nv">borderColor</span><span class="p">:</span> <span class="n">barChartAvailableLineColor</span><span class="o">.</span><span class="n">cgColor</span><span class="p">,</span>
+                  <span class="nv">fillColor</span><span class="p">:</span> <span class="n">barChartAvailableFillColor</span><span class="o">.</span><span class="n">cgColor</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>你需要一个 Helper 方法来绘制条形图，它会绘制一个圆角矩形，并使用画笔颜色和填充颜色在空白处绘制图形，你可以在 <strong>NSColor+DiskInfo</strong> 扩展中找到这个些颜色。</p><p>把 <code class="language-plaintext highlighter-rouge">draw(_:)</code> 方法里的所有代码替换成：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre><td class="rouge-code"><pre><span class="k">super</span><span class="o">.</span><span class="nf">draw</span><span class="p">(</span><span class="n">dirtyRect</span><span class="p">)</span>
+      
+<span class="k">let</span> <span class="nv">context</span> <span class="o">=</span> <span class="kt">NSGraphicsContext</span><span class="o">.</span><span class="nf">current</span><span class="p">()?</span><span class="o">.</span><span class="n">cgContext</span>
+<span class="nf">drawBarGraphInContext</span><span class="p">(</span><span class="nv">context</span><span class="p">:</span> <span class="n">context</span><span class="p">)</span>
+</pre></table></code></div></div><p>这段代码会真正地把图形绘制到视图中去。首先，通过调用 <code class="language-plaintext highlighter-rouge">NSGraphicsContext.current()</code>，我们获取到了当前视图的图形上下文，然后我们调用刚刚编写的方法绘制出了条形图。</p><p>编译并运行，你可以看到条形图已经就位了：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-0d2de8a91a09b0bb.png" alt="" /></p><p>现在，打开 <strong>Main.storyboard</strong> 并选中 <strong>View Controller Scene</strong>， 你会看到这个：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-b066eae14cf2949c.png" alt="" /></p><p>Interface Builder 为你实时渲染了预览。你可以试着去修改一下颜色，它也会实时响应你的修改，是不是很棒棒呀😄～</p><h1 id="剪切一部分区域也就是蒙版">剪切一部分区域（也就是蒙版）</h1><p>现在我们来制作文件分布图，也就是这个家伙：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-81d4bc8182f1d863.png" alt="" /></p><p>先暂停一下下，我们来理理思路。显而易见的是，每种文件都有自己的专属颜色，我们的 app 只需要根据这种文件占硬盘空间大小的百分比来计算每个方块的宽度，然后用对应的颜色把它绘制出来。</p><p>你需要绘制一个不规则的图形，比如一个!@#¥%%。然而，我们可以通过一个叫 <strong>clipping areas（蒙板）</strong> 的技术来避免编写重复代码。</p><blockquote><p>👆这一段的第一句实在没看懂，求指正：You could create a special shape, such as a filled rectangle with two lines at bottom and top of the rectangle。</p></blockquote><p>你可以把蒙版想象成「在一张纸上剪了个窟窿」，你只能透过这个窟窿看到部分的图形。这个「窟窿」就叫做「Clipping Mask（剪切蒙版）」，你需要在 Core Graphics 里定义它。</p><p>在这个条形图的例子里，你需要为每种文件分类创建一个完整的圆角矩形，然后通过剪切蒙版来使它们只显示正确的部分：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-a87e7ca09027a440.png" alt="" /></p><p>理论说完了，我们来动手吧～</p><p>开支绘制之前，你需要为选中的硬盘设置 <code class="language-plaintext highlighter-rouge">fileDistribution</code>。打开 <strong>Main.storyboard</strong>，我们来创建一个 Outlet 连接。</p><p>在项目导航器里按住 <strong>Option⌥ 键</strong>的同时点击 <strong>ViewController.swift</strong>，使它显示在右半边的<strong>协助编辑器</strong>里，然后按住 <strong>Control⌃ 键</strong>的同时把 Graph View 拖动到 View Controller 的代码里。</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-bfc8259a9457f83f.png" alt="" /></p><p>在弹出的小气泡里，把这个 Outlet 命名为 <code class="language-plaintext highlighter-rouge">graphView</code>，并点击 <strong>Connect</strong>。</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-a1d8f29e9ccf8ff1.png" alt="" /></p><p>打开 <strong>ViewController.swift</strong> 并把这行代码添加到 <code class="language-plaintext highlighter-rouge">showVolumeInfo(_:)</code> 的末尾：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre><td class="rouge-code"><pre><span class="n">graphView</span><span class="o">.</span><span class="n">fileDistribution</span> <span class="o">=</span> <span class="n">volume</span><span class="o">.</span><span class="n">fileDistribution</span>
+</pre></table></code></div></div><p>这行代码设置了 <code class="language-plaintext highlighter-rouge">fileDistribution</code> 的值，从而让 Graph View 能获取各类文件占的百分比。</p><p>打开 <strong>GraphView.swift</strong>，把这些代码添加到 <code class="language-plaintext highlighter-rouge">drawBarGraphInContext(context:)</code> 的末尾来绘制条形图：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+</pre><td class="rouge-code"><pre><span class="c1">// 1</span>
+<span class="k">if</span> <span class="k">let</span> <span class="nv">fileTypes</span> <span class="o">=</span> <span class="n">fileDistribution</span><span class="p">?</span><span class="o">.</span><span class="n">distribution</span><span class="p">,</span> <span class="k">let</span> <span class="nv">capacity</span> <span class="o">=</span> <span class="n">fileDistribution</span><span class="p">?</span><span class="o">.</span><span class="n">capacity</span><span class="p">,</span> <span class="n">capacity</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">{</span>
+  <span class="k">var</span> <span class="nv">clipRect</span> <span class="o">=</span> <span class="n">barChartRect</span>
+  <span class="c1">// 2</span>
+  <span class="k">for</span> <span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">fileType</span><span class="p">)</span> <span class="k">in</span> <span class="n">fileTypes</span><span class="o">.</span><span class="nf">enumerated</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// 3</span>
+    <span class="k">let</span> <span class="nv">fileTypeInfo</span> <span class="o">=</span> <span class="n">fileType</span><span class="o">.</span><span class="n">fileTypeInfo</span>
+    <span class="k">let</span> <span class="nv">clipWidth</span> <span class="o">=</span> <span class="nf">floor</span><span class="p">(</span><span class="n">barChartRect</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="kt">CGFloat</span><span class="p">(</span><span class="n">fileTypeInfo</span><span class="o">.</span><span class="n">percent</span><span class="p">))</span>
+    <span class="n">clipRect</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="n">clipWidth</span>
+        
+    <span class="c1">// 4</span>
+    <span class="n">context</span><span class="p">?</span><span class="o">.</span><span class="nf">saveGState</span><span class="p">()</span>
+    <span class="n">context</span><span class="p">?</span><span class="o">.</span><span class="nf">clip</span><span class="p">(</span><span class="nv">to</span><span class="p">:</span> <span class="n">clipRect</span><span class="p">)</span>
+
+    <span class="k">let</span> <span class="nv">fileTypeColors</span> <span class="o">=</span> <span class="nf">colorsForFileType</span><span class="p">(</span><span class="nv">fileType</span><span class="p">:</span> <span class="n">fileType</span><span class="p">)</span>
+    <span class="nf">drawRoundedRect</span><span class="p">(</span><span class="nv">rect</span><span class="p">:</span> <span class="n">barChartRect</span><span class="p">,</span> <span class="nv">inContext</span><span class="p">:</span> <span class="n">context</span><span class="p">,</span>
+                    <span class="nv">radius</span><span class="p">:</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">barChartCornerRadius</span><span class="p">,</span>
+                    <span class="nv">borderColor</span><span class="p">:</span> <span class="n">fileTypeColors</span><span class="o">.</span><span class="n">strokeColor</span><span class="o">.</span><span class="n">cgColor</span><span class="p">,</span>
+                    <span class="nv">fillColor</span><span class="p">:</span> <span class="n">fileTypeColors</span><span class="o">.</span><span class="n">fillColor</span><span class="o">.</span><span class="n">cgColor</span><span class="p">)</span>
+    <span class="n">context</span><span class="p">?</span><span class="o">.</span><span class="nf">restoreGState</span><span class="p">()</span>
+        
+    <span class="c1">// 5</span>
+    <span class="n">clipRect</span><span class="o">.</span><span class="n">origin</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">clipRect</span><span class="o">.</span><span class="n">maxX</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>这些代码做了这些事儿：</p><ol><li>先确保了 Graph View 拥有一个有效的 <code class="language-plaintext highlighter-rouge">fileDistribution</code>；<li>遍历 <code class="language-plaintext highlighter-rouge">fileDistribution</code> 里的每一种文件类型；<li>根据文件的占比计算蒙版的大小；<li>存储图形上下文的状态，设置蒙版的大小，用文件类型对应的颜色绘制圆角矩形，并恢复图形上下文的状态；<li>把剪切蒙版的 <strong>x</strong> 移动到正确的位置。</ol><p>你可能会奇怪：为什么要先存储，再恢复图形上下文？还记得「painter’s model」吗？你添加到图形上下文里的所有东西都会被保存在上下文中，就像你画在纸上的画，会一直在那里。</p><p>如果你添加了多个剪切蒙版，事实上你是只创建了一个剪切蒙版，并应用到所有矩形上。要避免这种情况，你需要在添加新的剪切蒙版之前存储上下文的状态，等你使用完了这个蒙版，再把它恢复出来，再处理新的蒙版。</p><p>此时，<strong>Xcode</strong> 会弹出一个警告，因为 <code class="language-plaintext highlighter-rouge">index</code> 从没被使用过。别担心，它的待会儿就会派上用场。</p><p>编译并运行，或者直接打开 <strong>Main.storyboard</strong>：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-53339621371d124f.png" alt="" /></p><p>哈哈，DiskInfo 功能似乎已经渐渐完善了呢～除了图例，这个条形图已经基本完工了👍。</p><h2 id="绘制文本">绘制文本</h2><p>在自定义视图里绘制文本特别简单，你需要为这个文本的各种属性创建一个字典，包含了字体、尺寸、颜色和对齐，把它传入 <code class="language-plaintext highlighter-rouge">String</code> 的 <code class="language-plaintext highlighter-rouge">draw(in:withAttributes:)</code> 方法。这些属性将会在我们计算矩形大小和位置的时候派上用场。</p><p>打开 <strong>GraphView.swift</strong>，把这个属性添加到类的定义里：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre><td class="rouge-code"><pre><span class="kd">fileprivate</span> <span class="k">var</span> <span class="nv">bytesFormatter</span> <span class="o">=</span> <span class="kt">ByteCountFormatter</span><span class="p">()</span>
+</pre></table></code></div></div><p>这将会创建一个 <strong>ByteCountFormatter</strong>。它会帮我们完成「把字节转化成人话」这个高深而繁重的工作。</p><p>现在，在 <code class="language-plaintext highlighter-rouge">drawBarGraphInContext(context:)</code> 方法的 <code class="language-plaintext highlighter-rouge">for (index,fileType) in fileTypes.enumerated()</code> 循环里加入这些代码：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+</pre><td class="rouge-code"><pre><span class="c1">// 1</span>
+<span class="k">let</span> <span class="nv">legendRectWidth</span> <span class="o">=</span> <span class="p">(</span><span class="n">barChartRect</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="kt">CGFloat</span><span class="p">(</span><span class="n">fileTypes</span><span class="o">.</span><span class="n">count</span><span class="p">))</span>
+<span class="k">let</span> <span class="nv">legendOriginX</span> <span class="o">=</span> <span class="n">barChartRect</span><span class="o">.</span><span class="n">origin</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="nf">floor</span><span class="p">(</span><span class="kt">CGFloat</span><span class="p">(</span><span class="n">index</span><span class="p">)</span> <span class="o">*</span> <span class="n">legendRectWidth</span><span class="p">)</span>
+<span class="k">let</span> <span class="nv">legendOriginY</span> <span class="o">=</span> <span class="n">barChartRect</span><span class="o">.</span><span class="n">minY</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">marginSize</span>
+<span class="k">let</span> <span class="nv">legendSquareRect</span> <span class="o">=</span> <span class="kt">CGRect</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">legendOriginX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">legendOriginY</span><span class="p">,</span>
+                              <span class="nv">width</span><span class="p">:</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">barChartLegendSquareSize</span><span class="p">,</span>
+                              <span class="nv">height</span><span class="p">:</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">barChartLegendSquareSize</span><span class="p">)</span>
+
+<span class="k">let</span> <span class="nv">legendSquarePath</span> <span class="o">=</span> <span class="kt">CGMutablePath</span><span class="p">()</span>
+<span class="n">legendSquarePath</span><span class="o">.</span><span class="nf">addRect</span><span class="p">(</span> <span class="n">legendSquareRect</span> <span class="p">)</span>
+<span class="n">context</span><span class="p">?</span><span class="o">.</span><span class="nf">addPath</span><span class="p">(</span><span class="n">legendSquarePath</span><span class="p">)</span>
+<span class="n">context</span><span class="p">?</span><span class="o">.</span><span class="nf">setFillColor</span><span class="p">(</span><span class="n">fileTypeColors</span><span class="o">.</span><span class="n">fillColor</span><span class="o">.</span><span class="n">cgColor</span><span class="p">)</span>
+<span class="n">context</span><span class="p">?</span><span class="o">.</span><span class="nf">setStrokeColor</span><span class="p">(</span><span class="n">fileTypeColors</span><span class="o">.</span><span class="n">strokeColor</span><span class="o">.</span><span class="n">cgColor</span><span class="p">)</span>
+<span class="n">context</span><span class="p">?</span><span class="o">.</span><span class="nf">drawPath</span><span class="p">(</span><span class="nv">using</span><span class="p">:</span> <span class="o">.</span><span class="n">fillStroke</span><span class="p">)</span>
+
+<span class="c1">// 2</span>
+<span class="k">let</span> <span class="nv">paragraphStyle</span> <span class="o">=</span> <span class="kt">NSMutableParagraphStyle</span><span class="p">()</span>
+<span class="n">paragraphStyle</span><span class="o">.</span><span class="n">lineBreakMode</span> <span class="o">=</span> <span class="o">.</span><span class="n">byTruncatingTail</span>
+<span class="n">paragraphStyle</span><span class="o">.</span><span class="n">alignment</span> <span class="o">=</span> <span class="o">.</span><span class="k">left</span>
+<span class="k">let</span> <span class="nv">nameTextAttributes</span> <span class="o">=</span> <span class="p">[</span>
+  <span class="kt">NSFontAttributeName</span><span class="p">:</span> <span class="kt">NSFont</span><span class="o">.</span><span class="n">barChartLegendNameFont</span><span class="p">,</span>
+  <span class="kt">NSParagraphStyleAttributeName</span><span class="p">:</span> <span class="n">paragraphStyle</span><span class="p">]</span>
+
+<span class="c1">// 3</span>
+<span class="k">let</span> <span class="nv">nameTextSize</span> <span class="o">=</span> <span class="n">fileType</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="nf">size</span><span class="p">(</span><span class="nv">withAttributes</span><span class="p">:</span> <span class="n">nameTextAttributes</span><span class="p">)</span>
+<span class="k">let</span> <span class="nv">legendTextOriginX</span> <span class="o">=</span> <span class="n">legendSquareRect</span><span class="o">.</span><span class="n">maxX</span> <span class="o">+</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">legendTextMargin</span>
+<span class="k">let</span> <span class="nv">legendTextOriginY</span> <span class="o">=</span> <span class="n">legendOriginY</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">pieChartBorderWidth</span>
+<span class="k">let</span> <span class="nv">legendNameRect</span> <span class="o">=</span> <span class="kt">CGRect</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">legendTextOriginX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">legendTextOriginY</span><span class="p">,</span>
+                            <span class="nv">width</span><span class="p">:</span> <span class="n">legendRectWidth</span> <span class="o">-</span> <span class="n">legendSquareRect</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">width</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span>
+                              <span class="kt">Constants</span><span class="o">.</span><span class="n">legendTextMargin</span><span class="p">,</span>
+                            <span class="nv">height</span><span class="p">:</span> <span class="n">nameTextSize</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+
+<span class="c1">// 4</span>
+<span class="n">fileType</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="nf">draw</span><span class="p">(</span><span class="nv">in</span><span class="p">:</span> <span class="n">legendNameRect</span><span class="p">,</span> <span class="nv">withAttributes</span><span class="p">:</span> <span class="n">nameTextAttributes</span><span class="p">)</span>
+
+<span class="c1">// 5</span>
+<span class="k">let</span> <span class="nv">bytesText</span> <span class="o">=</span> <span class="n">bytesFormatter</span><span class="o">.</span><span class="nf">string</span><span class="p">(</span><span class="nv">fromByteCount</span><span class="p">:</span> <span class="n">fileTypeInfo</span><span class="o">.</span><span class="n">bytes</span><span class="p">)</span>
+<span class="k">let</span> <span class="nv">bytesTextAttributes</span> <span class="o">=</span> <span class="p">[</span>
+  <span class="kt">NSFontAttributeName</span><span class="p">:</span> <span class="kt">NSFont</span><span class="o">.</span><span class="n">barChartLegendSizeTextFont</span><span class="p">,</span>
+  <span class="kt">NSParagraphStyleAttributeName</span><span class="p">:</span> <span class="n">paragraphStyle</span><span class="p">,</span>
+  <span class="kt">NSForegroundColorAttributeName</span><span class="p">:</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">secondaryLabelColor</span><span class="p">]</span>
+<span class="k">let</span> <span class="nv">bytesTextSize</span> <span class="o">=</span> <span class="n">bytesText</span><span class="o">.</span><span class="nf">size</span><span class="p">(</span><span class="nv">withAttributes</span><span class="p">:</span> <span class="n">bytesTextAttributes</span><span class="p">)</span>
+<span class="k">let</span> <span class="nv">bytesTextRect</span> <span class="o">=</span> <span class="n">legendNameRect</span><span class="o">.</span><span class="nf">offsetBy</span><span class="p">(</span><span class="nv">dx</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="nv">dy</span><span class="p">:</span> <span class="o">-</span><span class="n">bytesTextSize</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+<span class="n">bytesText</span><span class="o">.</span><span class="nf">draw</span><span class="p">(</span><span class="nv">in</span><span class="p">:</span> <span class="n">bytesTextRect</span><span class="p">,</span> <span class="nv">withAttributes</span><span class="p">:</span> <span class="n">bytesTextAttributes</span><span class="p">)</span>
+</pre></table></code></div></div><p>看起来这一大堆代码还挺唬人的，其实很简单：</p><ol><li>你已经很熟悉这一段代码了：计算图例的彩色方块的位置，为它创建一条路径，并用对应的颜色填充；<li>创建一个字典，包含了两个属性：字体和 <code class="language-plaintext highlighter-rouge">NSMutableParagraphStyle</code>。后者会定义这些文本会怎样在给定的矩形里被绘制出来。在这个例子中，文本会显示为左对齐，且若文本超出了矩形范围，系统会在他的末尾加上省略号；<li>计算用于绘制文本的矩形的位置和大小；<li>调用 <code class="language-plaintext highlighter-rouge">draw(in:withAttributes:)</code>，绘制文本；<li>使用 <code class="language-plaintext highlighter-rouge">bytesFormatter</code> 获取文本，并设置「文件大小」的文本的属性。这和之前唯一的区别是：这个文本用 <code class="language-plaintext highlighter-rouge">NSFontAttributeName</code> 设置了一个不同的颜色。</ol><p>编译并运行，或者前往 <strong>Main.storyboard</strong>。</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-bf60da1d58848b16.png" alt="" /></p><p>热烈祝贺条形图杀青成功！你现在可以调整一下窗口的大小，看看图例里的文本时如何给自己加上省略号来适应狭小的空间的。</p><p>给自己鼓个掌吧👏～</p><h1 id="cocoa-drawing">Cocoa Drawing</h1><p><strong>macOS</strong> 还提供了使用 <strong>AppKit</strong> 的框架来进行绘制的选项。它将会提供更高层的抽象绘图法。它使用各种类来代替 <strong>C 语言</strong>的函数，它还包含了许多 Helper 方法来更轻松地应对常见绘图任务。在两个框架中，图形上下文是一样的。如果你对 Core Graphics 很熟悉的话，你应该能很轻松地掌握 Cocoa Drawing。</p><p>和 Core Graphics 一样，你需要创建并绘制路径，但在 Cocoa Drawing，我们使用 <code class="language-plaintext highlighter-rouge">NSBezierPath</code>，它和 <code class="language-plaintext highlighter-rouge">CGPathRef</code> 是一样的。</p><p>我们要绘制的饼图是这样的：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-e246d4795e5dec1b.png" alt="" /></p><p>你需要分三步来绘制它：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-bda1ff3ab8d8e064.png" alt="" /></p><ol><li>创建一条圆形的路径，用于显示总硬盘空间，然后用定义好的颜色绘制它；<li>为已用空间创建一条路径，并绘制它；<li>为已用空间的路径绘制一个渐变填充。</ol><p>打开 <strong>GraphView.swift</strong>，把这个方法添加到用于绘制的 extension 里：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+</pre><td class="rouge-code"><pre><span class="kd">func</span> <span class="nf">drawPieChart</span><span class="p">()</span> <span class="p">{</span>
+  <span class="k">guard</span> <span class="k">let</span> <span class="nv">fileDistribution</span> <span class="o">=</span> <span class="n">fileDistribution</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="k">return</span>
+  <span class="p">}</span>
+  
+  <span class="c1">// 1</span>
+  <span class="k">let</span> <span class="nv">rect</span> <span class="o">=</span> <span class="nf">pieChartRectangle</span><span class="p">()</span>
+  <span class="k">let</span> <span class="nv">circle</span> <span class="o">=</span> <span class="kt">NSBezierPath</span><span class="p">(</span><span class="nv">ovalIn</span><span class="p">:</span> <span class="n">rect</span><span class="p">)</span>
+  <span class="n">pieChartAvailableFillColor</span><span class="o">.</span><span class="nf">setFill</span><span class="p">()</span>
+  <span class="n">pieChartAvailableLineColor</span><span class="o">.</span><span class="nf">setStroke</span><span class="p">()</span>
+  <span class="n">circle</span><span class="o">.</span><span class="nf">stroke</span><span class="p">()</span>
+  <span class="n">circle</span><span class="o">.</span><span class="nf">fill</span><span class="p">()</span>
+  
+  <span class="c1">// 2</span>
+  <span class="k">let</span> <span class="nv">path</span> <span class="o">=</span> <span class="kt">NSBezierPath</span><span class="p">()</span>
+  <span class="k">let</span> <span class="nv">center</span> <span class="o">=</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">midX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">midY</span><span class="p">)</span>
+  <span class="k">let</span> <span class="nv">usedPercent</span> <span class="o">=</span> <span class="kt">Double</span><span class="p">(</span><span class="n">fileDistribution</span><span class="o">.</span><span class="n">capacity</span> <span class="o">-</span> <span class="n">fileDistribution</span><span class="o">.</span><span class="n">available</span><span class="p">)</span> <span class="o">/</span>
+    <span class="kt">Double</span><span class="p">(</span><span class="n">fileDistribution</span><span class="o">.</span><span class="n">capacity</span><span class="p">)</span>
+  <span class="k">let</span> <span class="nv">endAngle</span> <span class="o">=</span> <span class="kt">CGFloat</span><span class="p">(</span><span class="mi">360</span> <span class="o">*</span> <span class="n">usedPercent</span><span class="p">)</span>
+  <span class="k">let</span> <span class="nv">radius</span> <span class="o">=</span> <span class="n">rect</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mf">2.0</span>
+  <span class="n">path</span><span class="o">.</span><span class="nf">move</span><span class="p">(</span><span class="nv">to</span><span class="p">:</span> <span class="n">center</span><span class="p">)</span>
+  <span class="n">path</span><span class="o">.</span><span class="nf">line</span><span class="p">(</span><span class="nv">to</span><span class="p">:</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">rect</span><span class="o">.</span><span class="n">maxX</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">center</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
+  <span class="n">path</span><span class="o">.</span><span class="nf">appendArc</span><span class="p">(</span><span class="nv">withCenter</span><span class="p">:</span> <span class="n">center</span><span class="p">,</span> <span class="nv">radius</span><span class="p">:</span> <span class="n">radius</span><span class="p">,</span>
+                                         <span class="nv">startAngle</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">endAngle</span><span class="p">:</span> <span class="n">endAngle</span><span class="p">)</span>
+  <span class="n">path</span><span class="o">.</span><span class="nf">close</span><span class="p">()</span>
+  
+  <span class="c1">// 3</span>
+  <span class="n">pieChartUsedLineColor</span><span class="o">.</span><span class="nf">setStroke</span><span class="p">()</span>
+  <span class="n">path</span><span class="o">.</span><span class="nf">stroke</span><span class="p">()</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>我们来分析一下这段代码：</p><ol><li>用 <code class="language-plaintext highlighter-rouge">init(ovalIn:)</code> 构造方法创建一条圆形的路径，设置它的填充颜色和笔触颜色，然后绘制这条路径；<li>为已用空间创建一条路径：<ul><li>根据已用空间计算扇形的角度；<li>移动到大圆的圆心；<li>添加一条从圆心到圆的右顶点的线段；<li>根据之前计算的角度添加一条圆弧；<li>闭合图形，也就是从圆弧的终点连接到圆心；</ul><li>调用 <code class="language-plaintext highlighter-rouge">stroke()</code> 方法，设置笔触颜色；</ol><p>你应该能发现这段代码和之前的区别：</p><ul><li>代码中没有提到过图形上下文，因为我们调用的方法会自动获取当前的上下文，在这个例子中，就是视图自己的图形上下文；<li>角是以角度制计算，而不是弧度制。<strong>CGFloat+Radians.swift</strong> 扩展了 CGFloat 类来进行了自动转换。</ul><p>现在把这行代码添加到 <code class="language-plaintext highlighter-rouge">draw(_:)</code> 方法中来绘制饼图：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre><td class="rouge-code"><pre><span class="nf">drawPieChart</span><span class="p">()</span>
+</pre></table></code></div></div><p>编译并运行：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-5169614dde1ef08a.png" alt="" /></p><p>进展不错！</p><h2 id="绘制渐变">绘制渐变</h2><p><strong>Cocoa Drawing</strong> 使用 <code class="language-plaintext highlighter-rouge">NSGradient</code> 来绘制渐变。</p><p>你需要在已使用的扇形里绘制渐变，该怎么实现呢……🤔？</p><p>没错，用剪切蒙版啊！</p><p>你已经创建了一条路径来绘制已用空间的扇形，在我们绘制渐变之前，先来把它用作剪切蒙版。</p><p>把这些代码添加到 <code class="language-plaintext highlighter-rouge">drawPieChart()</code> 方法中：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre><td class="rouge-code"><pre><span class="k">if</span> <span class="k">let</span> <span class="nv">gradient</span> <span class="o">=</span> <span class="kt">NSGradient</span><span class="p">(</span><span class="nv">starting</span><span class="p">:</span> <span class="n">pieChartGradientStartColor</span><span class="p">,</span>
+                             <span class="nv">ending</span><span class="p">:</span> <span class="n">pieChartGradientEndColor</span><span class="p">)</span> <span class="p">{</span>
+  <span class="n">gradient</span><span class="o">.</span><span class="nf">draw</span><span class="p">(</span><span class="nv">in</span><span class="p">:</span> <span class="n">path</span><span class="p">,</span> <span class="nv">angle</span><span class="p">:</span> <span class="kt">Constants</span><span class="o">.</span><span class="n">pieChartGradientAngle</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>第一行代码会试着去创建一个两种颜色构成的渐变。如果创建成功了，就会调用 <code class="language-plaintext highlighter-rouge">draw(in:angle:)</code> 方法来绘制它。在大括号里，这个方法会设置蒙版，并在蒙版区域内绘制渐变。是不是特别棒～</p><p>编译并运行：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-27ddddbb77a21564.png" alt="" /></p><h1 id="练习挑战绘制饼图的图例">练习/挑战：绘制饼图的图例</h1><p>现在我们的自定义视图已经越来越完美了，但还有一个待办事项：绘制饼图的图例，也就是其内部的文字说明。</p><p>你已经知道该怎么去做了，准备好接受挑战了嘛💪？</p><p>一些小提示：</p><ol><li>使用 <code class="language-plaintext highlighter-rouge">bytesFormatter</code> 来获取硬盘的可用空间（<code class="language-plaintext highlighter-rouge">fileDistribution.available</code> 属性）和总空间（<code class="language-plaintext highlighter-rouge">fileDistribution.capacity</code> 属性）；<li>计算文本的位置，确保你的文本显示在各个扇形的中央；<li>在计算好的位置用以下属性绘制文本：<ul><li>Font：<code class="language-plaintext highlighter-rouge">NSFont.pieChartLegendFont</code>；<li>Used space text color：<code class="language-plaintext highlighter-rouge">NSColor.pieChartUsedSpaceTextColor</code>；<li>Available space text color：<code class="language-plaintext highlighter-rouge">NSColor.pieChartAvailableSpaceTextColor</code>。</ul></ol><h1 id="答案绘制图例">答案：绘制图例</h1><p>把这些代码添加到 <code class="language-plaintext highlighter-rouge">drawPieChart()</code> 方法中：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+</pre><td class="rouge-code"><pre><span class="c1">// 1</span>
+<span class="k">let</span> <span class="nv">usedMidAngle</span> <span class="o">=</span> <span class="n">endAngle</span> <span class="o">/</span> <span class="mf">2.0</span>
+<span class="k">let</span> <span class="nv">availableMidAngle</span> <span class="o">=</span> <span class="p">(</span><span class="mf">360.0</span> <span class="o">-</span> <span class="n">endAngle</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+<span class="k">let</span> <span class="nv">halfRadius</span> <span class="o">=</span> <span class="n">radius</span> <span class="o">/</span> <span class="mf">2.0</span>
+
+<span class="c1">// 2</span>
+<span class="k">let</span> <span class="nv">usedSpaceText</span> <span class="o">=</span> <span class="n">bytesFormatter</span><span class="o">.</span><span class="nf">string</span><span class="p">(</span><span class="nv">fromByteCount</span><span class="p">:</span> <span class="n">fileDistribution</span><span class="o">.</span><span class="n">capacity</span><span class="p">)</span>
+<span class="k">let</span> <span class="nv">usedSpaceTextAttributes</span> <span class="o">=</span> <span class="p">[</span>
+  <span class="kt">NSFontAttributeName</span><span class="p">:</span> <span class="kt">NSFont</span><span class="o">.</span><span class="n">pieChartLegendFont</span><span class="p">,</span>
+  <span class="kt">NSForegroundColorAttributeName</span><span class="p">:</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">pieChartUsedSpaceTextColor</span><span class="p">]</span>
+<span class="k">let</span> <span class="nv">usedSpaceTextSize</span> <span class="o">=</span> <span class="n">usedSpaceText</span><span class="o">.</span><span class="nf">size</span><span class="p">(</span><span class="nv">withAttributes</span><span class="p">:</span> <span class="n">usedSpaceTextAttributes</span><span class="p">)</span>
+<span class="k">let</span> <span class="nv">xPos</span> <span class="o">=</span> <span class="n">rect</span><span class="o">.</span><span class="n">midX</span> <span class="o">+</span> <span class="kt">CGFloat</span><span class="p">(</span><span class="nf">cos</span><span class="p">(</span><span class="n">usedMidAngle</span><span class="o">.</span><span class="n">radians</span><span class="p">))</span> <span class="o">*</span>
+  <span class="n">halfRadius</span> <span class="o">-</span> <span class="p">(</span><span class="n">usedSpaceTextSize</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="k">let</span> <span class="nv">yPos</span> <span class="o">=</span> <span class="n">rect</span><span class="o">.</span><span class="n">midY</span> <span class="o">+</span> <span class="kt">CGFloat</span><span class="p">(</span><span class="nf">sin</span><span class="p">(</span><span class="n">usedMidAngle</span><span class="o">.</span><span class="n">radians</span><span class="p">))</span> <span class="o">*</span>
+  <span class="n">halfRadius</span> <span class="o">-</span> <span class="p">(</span><span class="n">usedSpaceTextSize</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="n">usedSpaceText</span><span class="o">.</span><span class="nf">draw</span><span class="p">(</span><span class="nv">at</span><span class="p">:</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">xPos</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">yPos</span><span class="p">),</span>
+                   <span class="nv">withAttributes</span><span class="p">:</span> <span class="n">usedSpaceTextAttributes</span><span class="p">)</span>
+
+<span class="c1">// 3</span>
+<span class="k">let</span> <span class="nv">availableSpaceText</span> <span class="o">=</span> <span class="n">bytesFormatter</span><span class="o">.</span><span class="nf">string</span><span class="p">(</span><span class="nv">fromByteCount</span><span class="p">:</span> <span class="n">fileDistribution</span><span class="o">.</span><span class="n">available</span><span class="p">)</span>
+<span class="k">let</span> <span class="nv">availableSpaceTextAttributes</span> <span class="o">=</span> <span class="p">[</span>
+  <span class="kt">NSFontAttributeName</span><span class="p">:</span> <span class="kt">NSFont</span><span class="o">.</span><span class="n">pieChartLegendFont</span><span class="p">,</span>
+  <span class="kt">NSForegroundColorAttributeName</span><span class="p">:</span> <span class="kt">NSColor</span><span class="o">.</span><span class="n">pieChartAvailableSpaceTextColor</span><span class="p">]</span>
+<span class="k">let</span> <span class="nv">availableSpaceTextSize</span> <span class="o">=</span> <span class="n">availableSpaceText</span><span class="o">.</span><span class="nf">size</span><span class="p">(</span><span class="nv">withAttributes</span><span class="p">:</span> <span class="n">availableSpaceTextAttributes</span><span class="p">)</span>
+<span class="k">let</span> <span class="nv">availableXPos</span> <span class="o">=</span> <span class="n">rect</span><span class="o">.</span><span class="n">midX</span> <span class="o">+</span> <span class="nf">cos</span><span class="p">(</span><span class="o">-</span><span class="n">availableMidAngle</span><span class="o">.</span><span class="n">radians</span><span class="p">)</span> <span class="o">*</span>
+  <span class="n">halfRadius</span> <span class="o">-</span> <span class="p">(</span><span class="n">availableSpaceTextSize</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="k">let</span> <span class="nv">availableYPos</span> <span class="o">=</span> <span class="n">rect</span><span class="o">.</span><span class="n">midY</span> <span class="o">+</span> <span class="nf">sin</span><span class="p">(</span><span class="o">-</span><span class="n">availableMidAngle</span><span class="o">.</span><span class="n">radians</span><span class="p">)</span> <span class="o">*</span>
+  <span class="n">halfRadius</span> <span class="o">-</span> <span class="p">(</span><span class="n">availableSpaceTextSize</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="n">availableSpaceText</span><span class="o">.</span><span class="nf">draw</span><span class="p">(</span><span class="nv">at</span><span class="p">:</span> <span class="kt">CGPoint</span><span class="p">(</span><span class="nv">x</span><span class="p">:</span> <span class="n">availableXPos</span><span class="p">,</span> <span class="nv">y</span><span class="p">:</span> <span class="n">availableYPos</span><span class="p">),</span>
+                        <span class="nv">withAttributes</span><span class="p">:</span> <span class="n">availableSpaceTextAttributes</span><span class="p">)</span>
+</pre></table></code></div></div><p>代码含义：</p><ol><li>计算两个区域的角度；<li>创建已用空间的文本的属性，并计算其 <em>x</em> 和 <em>y</em>，然后绘制它；<li>创建总空间的文本的属性，并计算其 <em>x</em> 和 <em>y</em>，然后绘制它；</ol><p>现在，编译并运行你的 app，好好欣赏一下你的杰出作品：</p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/5477931-2b67c2e23ffc4526.png" alt="" /></p><p>恭喜你！你使用 Core Graphics 和 Cocoa Drawing 创建了一个美丽的 app！</p><h1 id="接下来该做啥">接下来该做啥？</h1><p>你可以<a href="https://koenig-media.raywenderlich.com/uploads/2016/06/DiskInfo-Final.zip">点击这里</a>下载完整的工程文件。</p><p>这个 macOS Core Graphics 教程覆盖了 macOS 中用于绘制自定义视图的不同框架的基本知识：</p><ul><li>如何使用 Core Graphics 和 Cocoa Drawing 创建和绘制路径；<li>如何剪切一个区域；<li>如何绘制文本串；<li>如何绘制渐变。</ul><p>之后的日子里，当你需要创建一些整洁、优美的用户界面的时候，你应该能自信地拿出 Core Graphics 和 Cocoa Drawing 挥洒创意了。</p><p>如果你还想继续深入，可以参考这些资源：</p><ul><li>Apple 的 <a href="https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/CocoaDrawingGuide/Introduction/Introduction.html">Introduction to Cocoa Drawing Guide</a><li>Apple 的 <a href="https://developer.apple.com/library/mac/documentation/GraphicsImaging/Conceptual/drawingwithquartz2d/Introduction/Introduction.html">Quartz 2D Programming Guide</a></ul></div><div class="post-tail-wrapper text-muted"><div class="post-meta mb-3"> <i class="far fa-folder-open fa-fw mr-1"></i> <a href='/Liu-s-Den/categories/%E8%83%BD%E5%B7%A5%E5%B7%A7%E5%8C%A0%E9%9B%86/'>能工巧匠集</a>, <a href='/Liu-s-Den/categories/macos/'>macOS</a></div><div class="post-tags"> <i class="fa fa-tags fa-fw mr-1"></i> <a href="/Liu-s-Den/tags/swift/" class="post-tag no-text-decoration" >swift</a> <a href="/Liu-s-Den/tags/macos%E5%BC%80%E5%8F%91/" class="post-tag no-text-decoration" >macOS开发</a></div><div class="post-tail-bottom d-flex justify-content-between align-items-center mt-3 pt-5 pb-2"><div class="license-wrapper"> 该博客文章由作者通过 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 进行授权。</div><div class="share-wrapper"> <span class="share-label text-muted mr-1">分享</span> <span class="share-icons"> <a href="https://twitter.com/intent/tweet?text=macOS 开发之 Core Graphics入门教程 - Liu's Den&url=https://devliusir.github.io/Liu-s-Den/2018/01/Core-Graphics-on-macOS-Tutorial/" data-toggle="tooltip" data-placement="top" title="Twitter" target="_blank"> <i class="fa-fw fab fa-twitter"></i> </a> <a href="https://www.facebook.com/sharer/sharer.php?title=macOS 开发之 Core Graphics入门教程 - Liu's Den&u=https://devliusir.github.io/Liu-s-Den/2018/01/Core-Graphics-on-macOS-Tutorial/" data-toggle="tooltip" data-placement="top" title="Facebook" target="_blank"> <i class="fa-fw fab fa-facebook-square"></i> </a> <a href="https://telegram.me/share?text=macOS 开发之 Core Graphics入门教程 - Liu's Den&url=https://devliusir.github.io/Liu-s-Den/2018/01/Core-Graphics-on-macOS-Tutorial/" data-toggle="tooltip" data-placement="top" title="Telegram" target="_blank"> <i class="fa-fw fab fa-telegram"></i> </a> <i class="fa-fw fas fa-link small" onclick="copyLink()" data-toggle="tooltip" data-placement="top" title="Copy link"></i> </span></div></div></div></div></div><div id="panel-wrapper" class="col-xl-3 pl-2 text-muted topbar-down"><div class="access"><div id="access-lastmod" class="post"><h3 data-toc-skip>最近更新</h3><ul class="post-content pl-0 pb-1 ml-1 mt-2"></ul></div><div id="access-tags"><h3 data-toc-skip>热门标签</h3><div class="d-flex flex-wrap mt-3 mb-1 mr-3"> <a class="post-tag" href="/Liu-s-Den/tags/python/">python</a> <a class="post-tag" href="/Liu-s-Den/tags/macos%E5%BC%80%E5%8F%91/">macOS开发</a> <a class="post-tag" href="/Liu-s-Den/tags/xcode/">Xcode</a> <a class="post-tag" href="/Liu-s-Den/tags/objective-c/">Objective C</a> <a class="post-tag" href="/Liu-s-Den/tags/ios/">iOS</a> <a class="post-tag" href="/Liu-s-Den/tags/wwdc/">wwdc</a> <a class="post-tag" href="/Liu-s-Den/tags/ruby/">Ruby</a> <a class="post-tag" href="/Liu-s-Den/tags/cocoapods/">CocoaPods</a> <a class="post-tag" href="/Liu-s-Den/tags/%E6%9C%AC%E5%9C%B0%E5%8C%96/">本地化</a> <a class="post-tag" href="/Liu-s-Den/tags/sys/">sys</a></div></div></div><div id="toc-wrapper" class="pl-0 pr-4 mb-5"><h3 data-toc-skip class="pl-3 pt-2 mb-2">文章目录</h3><nav id="toc" data-toggle="toc"></nav></div></div></div><div class="row"><div class="col-12 col-lg-11 col-xl-8"><div id="post-extend-wrapper" class="pl-1 pr-1 pl-sm-2 pr-sm-2 pl-md-4 pr-md-4"><div id="related-posts" class="mt-5 mb-2 mb-sm-4"><h3 class="pt-2 mt-1 mb-4 ml-1" data-toc-skip>接下来阅读</h3><div class="card-deck mb-4"><div class="card"> <a href="/Liu-s-Den/2017/12/Custom-NSTabbar-for-macOS/"><div class="card-body"> <span class="timeago small" > 2017-12-31 <i class="unloaded">2017-12-31T21:21:49+08:00</i> </span><h3 class="pt-0 mt-1 mb-3" data-toc-skip>macOS 开发之 自定义NSTabbar</h3><div class="text-muted small"><p> 前言 参考QQ的例子，窗口的按钮的位置可以调整。这篇文章中以QQ为例，实现主界面的切换。 第一部分：优化顶部背景 仔细的观察QQ的顶部，有毛玻璃的透明效果，实现方法很简单，就是使用 NSVisualEffectView。 然后修改它的风格： // 修改毛玻璃的风格 self.effectView.material = NSVisualEffectMaterialLight; ...</p></div></div></a></div><div class="card"> <a href="/Liu-s-Den/2019/12/Windows-and-WindowController-Tutorial-for-macOS/"><div class="card-body"> <span class="timeago small" > 2019-12-18 <i class="unloaded">2019-12-18T13:00:00+08:00</i> </span><h3 class="pt-0 mt-1 mb-3" data-toc-skip>macOS 开发之 Windows 和 WindowController</h3><div class="text-muted small"><p> 本文带大家一起简单学习如何开发一个基于文档的 Cocoa 应用(document based Cocoa App)，并学习如何使用模态窗口(Modal Windows) 以及 macOS Sierra 支持的标签窗口(tabbed interface)。 开发平台 macOS 10.14.6 Swift 5.1 xcode 11.3 概述 ...</p></div></div></a></div><div class="card"> <a href="/Liu-s-Den/2020/01/NSCollectionView-for-macOS/"><div class="card-body"> <span class="timeago small" > 2020-01-16 <i class="unloaded">2020-01-16T09:20:00+08:00</i> </span><h3 class="pt-0 mt-1 mb-3" data-toc-skip>macOS 开发之 NSCollectionView入门教程</h3><div class="text-muted small"><p> 本文翻译自 raywenderlich.com 的 NSCollectionView Tutorial，已咨询对方网站，可至多翻译 10 篇文章。 希望各位有英语阅读能力的话，还是先打赏然后去阅读英文原吧，毕竟无论是 Xcode，抑或是官方的文档，还是各种最前沿的资讯都只有英文版本。 综上，此翻译版本仅供参考，谢绝转载。 更新信息： 此 NSCollectionView 教程已由 ...</p></div></div></a></div></div></div><div class="post-navigation d-flex justify-content-between"> <a href="/Liu-s-Den/2017/12/Custom-NSTabbar-for-macOS/" class="btn btn-outline-primary"><p>macOS 开发之 自定义NSTabbar</p></a> <a href="/Liu-s-Den/2018/01/Publish-a-open-source-project-to-cocoapods/" class="btn btn-outline-primary"><p>发布开源项目到CocoaPods</p></a></div><div class="utterances-container"> <script src="https://utteranc.es/client.js" repo="DevLiuSir/Liu-s-Den-Comments" issue-term="pathname" theme="photon-dark" crossorigin="anonymous" async> </script></div><script type="text/javascript"> $(function() { window.onmessage = evt => { if (evt.origin === 'https://utteranc.es') { toggle.updateCommentStyle(); window.onmessage = null; } } }); </script></div></div></div><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script> <script type="text/javascript"> const imgs = document.querySelectorAll('#post-wrapper img'); const observer = lozad(imgs); observer.observe(); </script><footer class="d-flex w-100 justify-content-center"><div class="d-flex justify-content-between align-items-center"><div class="footer-left"><p class="mb-0"> © 2026 <a href="https://twitter.com/LiuChuan_">DevLiuSir</a>. <span data-toggle="tooltip" data-placement="top" title="除非另有说明，否则本网站上的博客文章均由作者根据知识共享署名国际 4.0（CC BY 4.0）进行授权许可。">保留部分权利。</span></p></div><div class="footer-right"><p class="mb-0"> 本博客由 <a href="https://jekyllrb.com" target="_blank">Jekyll</a> 生成.</p></div></div></footer></div><div id="search-result-wrapper" class="d-flex justify-content-center unloaded"><div class="col-12 col-xl-11 post-content"><div id="search-hints"><h4 class="text-muted mb-4">热门标签</h4><a class="post-tag" href="/Liu-s-Den/tags/python/">python</a> <a class="post-tag" href="/Liu-s-Den/tags/macos%E5%BC%80%E5%8F%91/">macOS开发</a> <a class="post-tag" href="/Liu-s-Den/tags/xcode/">Xcode</a> <a class="post-tag" href="/Liu-s-Den/tags/objective-c/">Objective C</a> <a class="post-tag" href="/Liu-s-Den/tags/ios/">iOS</a> <a class="post-tag" href="/Liu-s-Den/tags/wwdc/">wwdc</a> <a class="post-tag" href="/Liu-s-Den/tags/ruby/">Ruby</a> <a class="post-tag" href="/Liu-s-Den/tags/cocoapods/">CocoaPods</a> <a class="post-tag" href="/Liu-s-Den/tags/%E6%9C%AC%E5%9C%B0%E5%8C%96/">本地化</a> <a class="post-tag" href="/Liu-s-Den/tags/sys/">sys</a></div><div id="search-results" class="d-flex flex-wrap justify-content-center text-muted mt-3"></div></div></div></div><div id="mask"></div><a id="back-to-top" href="#" class="btn btn-lg btn-box-shadow" role="button"> <i class="fas fa-angle-up"></i> </a> <script src="https://cdn.jsdelivr.net/npm/simple-jekyll-search@1.7.3/dest/simple-jekyll-search.min.js"></script> <script> SimpleJekyllSearch({ searchInput: document.getElementById('search-input'), resultsContainer: document.getElementById('search-results'), json: '/Liu-s-Den/assets/js/data/search.json', searchResultTemplate: '<div class="pl-1 pr-1 pl-sm-2 pr-sm-2 pl-lg-4 pr-lg-4 pl-xl-0 pr-xl-0"> <a href="https://devliusir.github.io{url}">{title}</a><div class="post-meta d-flex flex-column flex-sm-row text-muted mt-1 mb-1"><div class="mr-sm-4"><i class="far fa-folder fa-fw"></i>{categories}</div><div><i class="fa fa-tag fa-fw"></i>{tags}</div></div><p>{snippet}</p></div>', noResultsText: '<p class="mt-5">Oops! No result founds.</p>' }); </script>

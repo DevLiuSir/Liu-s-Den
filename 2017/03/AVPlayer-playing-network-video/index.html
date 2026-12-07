@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="en" ><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><title>AVPlayer播放网络视频之基础篇-Swift | Liu's Den</title><meta name="generator" content="Jekyll v4.4.1" /><meta property="og:title" content="AVPlayer播放网络视频之基础篇-Swift" /><meta name="author" content="DevLiuSir" /><meta property="og:locale" content="en_US" /><meta name="description" content="hi 嗨，我是柳川 (@LiuChuan_)，一名来自中国的 iOS / macOS / Python 开发者. 正在修行，探求创意之源. There is no perfect system , only undiscovered vulnerabilities." /><meta name="twitter:description" property="og:description" content="hi 嗨，我是柳川 (@LiuChuan_)，一名来自中国的 iOS / macOS / Python 开发者. 正在修行，探求创意之源. There is no perfect system , only undiscovered vulnerabilities." /><link rel="canonical" href="https://devliusir.github.io/Liu-s-Den/2017/03/AVPlayer-playing-network-video/" /><meta property="og:url" content="https://devliusir.github.io/Liu-s-Den/2017/03/AVPlayer-playing-network-video/" /><meta property="og:site_name" content="Liu’s Den" /><meta property="og:type" content="article" /><meta property="article:published_time" content="2017-03-08T21:21:49+08:00" /><meta property="article:modified_time" content="2017-03-08T21:21:49+08:00" /><meta name="twitter:card" content="summary" /><meta name="twitter:title" content="AVPlayer播放网络视频之基础篇-Swift" /><meta name="twitter:site" content="@LiuChuan_" /><meta name="twitter:creator" content="@DevLiuSir" /><meta name="google-site-verification" content="google_meta_tag_verification" /> <script type="application/ld+json"> {"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"DevLiuSir"},"dateModified":"2017-03-08T21:21:49+08:00","datePublished":"2017-03-08T21:21:49+08:00","description":"hi 嗨，我是柳川 (@LiuChuan_)，一名来自中国的 iOS / macOS / Python 开发者. 正在修行，探求创意之源. There is no perfect system , only undiscovered vulnerabilities.","headline":"AVPlayer播放网络视频之基础篇-Swift","mainEntityOfPage":{"@type":"WebPage","@id":"https://devliusir.github.io/Liu-s-Den/2017/03/AVPlayer-playing-network-video/"},"url":"https://devliusir.github.io/Liu-s-Den/2017/03/AVPlayer-playing-network-video/"}</script><link rel="shortcut icon" href="/Liu-s-Den/assets/img/favicons/favicon.ico" type="image/x-icon"><link rel="icon" href="/Liu-s-Den/assets/img/favicons/favicon.ico" type="image/x-icon"><link rel="apple-touch-icon" href="/Liu-s-Den/assets/img/favicons/apple-icon.png"><link rel="apple-touch-icon" href="/Liu-s-Den/assets/img/favicons/apple-icon-precomposed.png"><link rel="apple-touch-icon" sizes="57x57" href="/Liu-s-Den/assets/img/favicons/apple-icon-57x57.png"><link rel="apple-touch-icon" sizes="60x60" href="/Liu-s-Den/assets/img/favicons/apple-icon-60x60.png"><link rel="apple-touch-icon" sizes="72x72" href="/Liu-s-Den/assets/img/favicons/apple-icon-72x72.png"><link rel="apple-touch-icon" sizes="76x76" href="/Liu-s-Den/assets/img/favicons/apple-icon-76x76.png"><link rel="apple-touch-icon" sizes="114x114" href="/Liu-s-Den/assets/img/favicons/apple-icon-114x114.png"><link rel="apple-touch-icon" sizes="120x120" href="/Liu-s-Den/assets/img/favicons/apple-icon-120x120.png"><link rel="apple-touch-icon" sizes="144x144" href="/Liu-s-Den/assets/img/favicons/apple-icon-144x144.png"><link rel="apple-touch-icon" sizes="152x152" href="/Liu-s-Den/assets/img/favicons/apple-icon-152x152.png"><link rel="apple-touch-icon" sizes="180x180" href="/Liu-s-Den/assets/img/favicons/apple-icon-180x180.png"><link rel="icon" type="image/png" sizes="192x192" href="/Liu-s-Den/assets/img/favicons/android-icon-192x192.png"><link rel="icon" type="image/png" sizes="32x32" href="/Liu-s-Den/assets/img/favicons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="96x96" href="/Liu-s-Den/assets/img/favicons/favicon-96x96.png"><link rel="icon" type="image/png" sizes="16x16" href="/Liu-s-Den/assets/img/favicons/favicon-16x16.png"><link rel="manifest" href="/Liu-s-Den/assets/img/favicons/manifest.json"><meta name='msapplication-config' content='/Liu-s-Den/assets/img/favicons/browserconfig.xml'><meta name="msapplication-TileColor" content="#ffffff"><meta name="msapplication-TileImage" content="/Liu-s-Den/assets/img/favicons/ms-icon-144x144.png"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://fonts.gstatic.com"><link rel="preconnect" href="https://www.google-analytics.com" crossorigin="use-credentials"><link rel="dns-prefetch" href="https://www.google-analytics.com"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="cdn.jsdelivr.net"><link rel="dns-prefetch" href="cdn.jsdelivr.net"><link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha256-LA89z+k9fjgMKQ/kq4OO2Mrf8VltYml/VES+Rg0fh20=" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha256-LA89z+k9fjgMKQ/kq4OO2Mrf8VltYml/VES+Rg0fh20=" crossorigin="anonymous"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.11.2/css/all.min.css" integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin="anonymous"><link rel="preload" as="style" href="/Liu-s-Den/assets/css/post.css"><link rel="stylesheet" href="/Liu-s-Den/assets/css/post.css"><link rel="preload" as="style" href="/Liu-s-Den/assets/css/lib/bootstrap-toc.min.css"><link rel="stylesheet" href="/Liu-s-Den/assets/css/lib/bootstrap-toc.min.css" /><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/jquery@3.4.1" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"> <script src="https://cdn.jsdelivr.net/npm/jquery@3.4.1" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script> <script src="https://cdn.jsdelivr.net/combine/npm/popper.js@1.15.0,npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" async></script> <script src="/Liu-s-Den/assets/js/post.min.js" async></script> <script async src="https://www.googletagmanager.com/gtag/js?id="></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', ''); </script> <script src="/Liu-s-Den/app.js" defer></script><body data-spy="scroll" data-target="#toc"><div id="sidebar" class="d-flex flex-column"><div id="nav-wrapper"><div id="profile-wrapper" class="d-flex flex-column"><div id="avatar" class="d-flex justify-content-center"> <a href="/Liu-s-Den/" alt="avatar"> <img src="/Liu-s-Den/assets/img/sample/avatar.jpg" alt="avatar" onerror="this.style.display='none'"> </a></div><div class="profile-text mt-3"><div class="site-title"> <a href="/Liu-s-Den/">Liu's Den</a></div><div class="site-subtitle font-italic">人格的完善是本, 财富的确立是末.</div></div></div><ul class="nav flex-column"><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-home ml-xl-3 mr-xl-3 unloaded"></i> <span>主页</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/categories/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-stream ml-xl-3 mr-xl-3 unloaded"></i> <span>分类</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/tags/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-tags ml-xl-3 mr-xl-3 unloaded"></i> <span>标签</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/archives/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-archive ml-xl-3 mr-xl-3 unloaded"></i> <span>归档</span> </a><li class="nav-item d-flex justify-content-center "> <a href="/Liu-s-Den/tabs/about/" class="nav-link d-flex justify-content-center align-items-center w-100"> <i class="fa-fw fas fa-info ml-xl-3 mr-xl-3 unloaded"></i> <span>关于</span> </a></ul></div><div class="sidebar-bottom d-flex flex-wrap justify-content-around mt-4"> <span id="mode-toggle-wrapper"> <i class="mode-toggle fas fa-sun" dark-mode-invisible></i> <i class="mode-toggle fas fa-moon" light-mode-invisible></i> <script type="text/javascript"> class ModeToggle { static get MODE_KEY() { return "mode"; } static get DARK_MODE() { return "dark"; } static get LIGHT_MODE() { return "light"; } constructor() { if (this.mode != null) { if (this.mode == ModeToggle.DARK_MODE) { if (!this.isSysDarkPrefer) { this.setDark(); } } else { if (this.isSysDarkPrefer) { this.setLight(); } } } var self = this; /* always follow the system prefers */ this.sysDarkPrefers.addListener(function() { if (self.mode != null) { if (self.mode == ModeToggle.DARK_MODE) { if (!self.isSysDarkPrefer) { self.setDark(); } } else { if (self.isSysDarkPrefer) { self.setLight(); } } self.clearMode(); } }); } /* constructor() */ setDark() { $('html').attr(ModeToggle.MODE_KEY, ModeToggle.DARK_MODE); sessionStorage.setItem(ModeToggle.MODE_KEY, ModeToggle.DARK_MODE); } setLight() { $('html').attr(ModeToggle.MODE_KEY, ModeToggle.LIGHT_MODE); sessionStorage.setItem(ModeToggle.MODE_KEY, ModeToggle.LIGHT_MODE); } clearMode() { $('html').removeAttr(ModeToggle.MODE_KEY); sessionStorage.removeItem(ModeToggle.MODE_KEY); } get sysDarkPrefers() { return window.matchMedia("(prefers-color-scheme: dark)"); } get isSysDarkPrefer() { return this.sysDarkPrefers.matches; } get isDarkMode() { return this.mode == ModeToggle.DARK_MODE; } get isLightMode() { return this.mode == ModeToggle.LIGHT_MODE; } get hasMode() { return this.mode != null; } get mode() { return sessionStorage.getItem(ModeToggle.MODE_KEY); } get isResolvedDarkMode() { if (this.isLightMode) { return false; } return this.isSysDarkPrefer; } updateCommentStyle() { var theme = "github-light"; if (this.isResolvedDarkMode) { theme = "photon-dark"; } let comment = document.querySelector("iframe.utterances-frame"); if (comment == null) { return; } comment.contentWindow.postMessage( { type: "set-theme", theme: theme }, "https://utteranc.es/" ); } flipMode() { if (this.hasMode) { if (this.isSysDarkPrefer) { if (this.isLightMode) { this.clearMode(); } else { this.setLight(); } } else { if (this.isDarkMode) { this.clearMode(); } else { this.setDark(); } } } else { if (this.isSysDarkPrefer) { this.setLight(); } else { this.setDark(); } } this.updateCommentStyle(); } /* flipMode() */ } /* ModeToggle */ let toggle = new ModeToggle(); $(".mode-toggle").click(function() { toggle.flipMode(); }); </script> </span> <span class="icon-border"></span> <a href="https://github.com/DevLiuSir" target="_blank"> <i class="fab fa-github"></i> </a> <a href="https://twitter.com/LiuChuan_" target="_blank"> <i class="fab fa-twitter"></i> </a> <a href="https://www.weibo.com/LiuChuan77" target="_blank"> <i class="fab fa-weibo"></i> </a> <a href=" javascript:location.href = 'mailto:' + ['liuchuan910927','hotmail.com'].join('@')" > <i class="fas fa-envelope"></i> </a> <a href="/Liu-s-Den/feed.xml" > <i class="fas fa-rss"></i> </a></div></div><div id="topbar-wrapper" class="row justify-content-center topbar-down"><div id="topbar" class="col-11 d-flex h-100 align-items-center justify-content-between"> <span id="breadcrumb"> <span> <a href="/Liu-s-Den/"> 主页 </a> </span> <span>AVPlayer播放网络视频之基础篇-Swift</span> </span> <i id="sidebar-trigger" class="fas fa-bars fa-fw"></i><div id="topbar-title"> Post</div><i id="search-trigger" class="fas fa-search fa-fw"></i> <span id="search-wrapper" class="align-items-center"> <i class="fas fa-search fa-fw"></i> <input class="form-control" id="search-input" type="search" placeholder="搜索..."> <i class="fa fa-times-circle fa-fw" id="search-cleaner"></i> </span> <span id="search-cancel" >Cancel</span></div></div><div id="main-wrapper"><div id="main"><div class="row"><div id="post-wrapper" class="col-12 col-lg-11 col-xl-8"><div class="post pl-1 pr-1 pl-sm-2 pr-sm-2 pl-md-4 pr-md-4"><h1 data-toc-skip>AVPlayer播放网络视频之基础篇-Swift</h1><div class="post-meta text-muted d-flex flex-column"><div> 　由 <span class="author"> DevLiuSir </span> 发布于 <span class="timeago " data-toggle="tooltip" data-placement="bottom" title="Wed, Mar 8, 2017, 9:21 PM +0800" > 2017-03-08 <i class="unloaded">2017-03-08T21:21:49+08:00</i> </span></div><div> 最后更新: <span class="timeago lastmod" data-toggle="tooltip" data-placement="bottom" title="Sat, Jul 19, 2025, 2:54 PM +0800" > 2025-07-19 <i class="unloaded">2025-07-19T14:54:16+08:00</i> </span></div></div><div class="post-content"><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/954071-f0f25ee81a868945.png" alt="" /></p><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 " data-src="http://upload-images.jianshu.io/upload_images/954071-bfeede1f922ca47b.gif" alt="" /></p><p>iOS 播放视频可以用 <code class="language-plaintext highlighter-rouge">MPMoviePlayerController</code>，<code class="language-plaintext highlighter-rouge">MPMoviePlayerController</code>是系统高度封装的VC，使用起来相对简单，但是灵活性缺失，</p><p>一般播放视频会选择使用<code class="language-plaintext highlighter-rouge">AVPlayer</code> ， 它可以高度自定义。虽说 <code class="language-plaintext highlighter-rouge">AVPlayer</code> 也有一些库，如果项目比较紧可以用第三方，但是如果有时间还是要自己学习的。本篇以<code class="language-plaintext highlighter-rouge">AVPlayer</code>播放网络视频为例，介绍 AVPlayer的基本用法。后面慢慢重构，尽量写出一个功能强大的播放器。</p><h3 id="准备工作">准备工作</h3><p>找到 <code class="language-plaintext highlighter-rouge">Info.plist</code> 右键 <code class="language-plaintext highlighter-rouge">Open As -&gt; Source Code</code> , 在 &lt;/dict&gt; 上面加上：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre><td class="rouge-code"><pre><span class="mi">1</span> <span class="o">&lt;</span><span class="n">key</span><span class="o">&gt;</span><span class="kt">NSAppTransportSecurity</span><span class="o">&lt;/</span><span class="n">key</span><span class="o">&gt;</span>
+<span class="mi">2</span>    <span class="o">&lt;</span><span class="n">dict</span><span class="o">&gt;</span>
+<span class="mi">3</span>        <span class="o">&lt;</span><span class="n">key</span><span class="o">&gt;</span><span class="kt">NSAllowsArbitraryLoads</span><span class="o">&lt;/</span><span class="n">key</span><span class="o">&gt;</span>
+<span class="mi">4</span>        <span class="o">&lt;</span><span class="kc">true</span><span class="o">/&gt;</span>
+<span class="mi">5</span>    <span class="o">&lt;/</span><span class="n">dict</span><span class="o">&gt;</span>
+</pre></table></code></div></div><p>不加的不能处理http请求。都懂的。</p><h3 id="加载出视频">加载出视频</h3><ul><li><p>首先来介绍用到的几个对象：</p><ul><li><code class="language-plaintext highlighter-rouge">AVPlayerItem</code> 一个媒体资源管理对象，管理者视频的一些基本信息和状态，如 播放进度、缓存进度等 。 一个<code class="language-plaintext highlighter-rouge">AVPlayerItem</code>对应着一个视频资源。<li><code class="language-plaintext highlighter-rouge">AVPlayer</code> 视频操作对象，但是无法显示视频，需要把自己添加到一个<code class="language-plaintext highlighter-rouge">AVPlayerLayer</code> 上<li><code class="language-plaintext highlighter-rouge">AVPlayerLayer</code> 用来显示视频的</ul></ul><p>我们先来自定义一个 <code class="language-plaintext highlighter-rouge">ZZPlayerView</code> 继承自 <code class="language-plaintext highlighter-rouge">UIView</code> ， 这个 View 是用来显示视频和处理一些基本操作的。</p><p>1、添加一个变量 <code class="language-plaintext highlighter-rouge">var playerLayer:AVPlayerLayer?</code> 2、在<code class="language-plaintext highlighter-rouge">layoutSubviews</code> 方法中指定layer的大小</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre><td class="rouge-code"><pre><span class="k">override</span> <span class="kd">func</span> <span class="nf">layoutSubviews</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">super</span><span class="o">.</span><span class="nf">layoutSubviews</span><span class="p">()</span>
+    <span class="n">playerLayer</span><span class="p">?</span><span class="o">.</span><span class="n">frame</span> <span class="o">=</span> <span class="k">self</span><span class="o">.</span><span class="n">bounds</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>然后在 <code class="language-plaintext highlighter-rouge">Main.stroyboard</code> 中拖一个<code class="language-plaintext highlighter-rouge">UIView</code> 到VC上 ， 把 <code class="language-plaintext highlighter-rouge">Class</code> 设置成ZZPlayerView .</p><p>然后在VC中声明几个对象 :</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre><td class="rouge-code"><pre><span class="kd">@IBOutlet</span> <span class="k">weak</span> <span class="k">var</span> <span class="nv">playerView</span><span class="p">:</span><span class="kt">ZZPlayerView</span><span class="o">!</span>
+    
+<span class="k">var</span> <span class="nv">playerItem</span><span class="p">:</span><span class="kt">AVPlayerItem</span><span class="o">!</span>
+<span class="k">var</span> <span class="nv">avplayer</span><span class="p">:</span><span class="kt">AVPlayer</span><span class="o">!</span>  
+<span class="k">var</span> <span class="nv">playerLayer</span><span class="p">:</span><span class="kt">AVPlayerLayer</span><span class="o">!</span>
+</pre></table></code></div></div><p>上面提到的三个对象和自定义的View 。</p><p>然后ViewDidLoad中 添加如下代码 ：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+</pre><td class="rouge-code"><pre><span class="c1">// 检测连接是否存在 不存在报错</span>
+<span class="k">guard</span> <span class="k">let</span> <span class="nv">url</span> <span class="o">=</span> <span class="kt">NSURL</span><span class="p">(</span><span class="nv">string</span><span class="p">:</span> <span class="s">"http://bos.nj.bpc.baidu.com/tieba-smallvideo/11772_3c435014fb2dd9a5fd56a57cc369f6a0.mp4"</span><span class="p">)</span> <span class="k">else</span> <span class="p">{</span> <span class="nf">fatalError</span><span class="p">(</span><span class="s">"连接错误"</span><span class="p">)</span> <span class="p">}</span>
+       
+<span class="n">playerItem</span> <span class="o">=</span> <span class="kt">AVPlayerItem</span><span class="p">(</span><span class="kt">URL</span><span class="p">:</span> <span class="n">url</span><span class="p">)</span> <span class="c1">// 创建视频资源 </span>
+<span class="c1">// 监听缓冲进度改变</span>
+<span class="n">playerItem</span><span class="o">.</span><span class="nf">addObserver</span><span class="p">(</span><span class="k">self</span><span class="p">,</span> <span class="nv">forKeyPath</span><span class="p">:</span> <span class="s">"loadedTimeRanges"</span><span class="p">,</span> <span class="nv">options</span><span class="p">:</span> <span class="kt">NSKeyValueObservingOptions</span><span class="o">.</span><span class="kt">New</span><span class="p">,</span> <span class="nv">context</span><span class="p">:</span> <span class="kc">nil</span><span class="p">)</span>
+<span class="c1">// 监听状态改变</span>
+<span class="n">playerItem</span><span class="o">.</span><span class="nf">addObserver</span><span class="p">(</span><span class="k">self</span><span class="p">,</span> <span class="nv">forKeyPath</span><span class="p">:</span> <span class="s">"status"</span><span class="p">,</span> <span class="nv">options</span><span class="p">:</span> <span class="kt">NSKeyValueObservingOptions</span><span class="o">.</span><span class="kt">New</span><span class="p">,</span> <span class="nv">context</span><span class="p">:</span> <span class="kc">nil</span><span class="p">)</span>
+<span class="c1">// 将视频资源赋值给视频播放对象</span>
+<span class="k">self</span><span class="o">.</span><span class="n">avplayer</span> <span class="o">=</span> <span class="kt">AVPlayer</span><span class="p">(</span><span class="nv">playerItem</span><span class="p">:</span> <span class="n">playerItem</span><span class="p">)</span>
+<span class="c1">// 初始化视频显示layer</span>
+<span class="n">playerLayer</span> <span class="o">=</span> <span class="kt">AVPlayerLayer</span><span class="p">(</span><span class="nv">player</span><span class="p">:</span> <span class="n">avplayer</span><span class="p">)</span>
+<span class="c1">// 设置显示模式</span>
+<span class="n">playerLayer</span><span class="o">.</span><span class="n">videoGravity</span> <span class="o">=</span> <span class="kt">AVLayerVideoGravityResizeAspect</span>
+<span class="n">playerLayer</span><span class="o">.</span><span class="n">contentsScale</span> <span class="o">=</span> <span class="kt">UIScreen</span><span class="o">.</span><span class="nf">mainScreen</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span>
+<span class="c1">// 赋值给自定义的View</span>
+<span class="k">self</span><span class="o">.</span><span class="n">playerView</span><span class="o">.</span><span class="n">playerLayer</span> <span class="o">=</span> <span class="k">self</span><span class="o">.</span><span class="n">playerLayer</span>
+<span class="c1">// 位置放在最底下</span>
+<span class="k">self</span><span class="o">.</span><span class="n">playerView</span><span class="o">.</span><span class="n">layer</span><span class="o">.</span><span class="nf">insertSublayer</span><span class="p">(</span><span class="n">playerLayer</span><span class="p">,</span> <span class="nv">atIndex</span><span class="p">:</span> <span class="mi">0</span><span class="p">)</span>
+</pre></table></code></div></div><p>上面加了监听记得在页面销毁的时候remove掉 :</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre><td class="rouge-code"><pre><span class="kd">deinit</span><span class="p">{</span>
+    <span class="n">playerItem</span><span class="o">.</span><span class="nf">removeObserver</span><span class="p">(</span><span class="k">self</span><span class="p">,</span> <span class="nv">forKeyPath</span><span class="p">:</span> <span class="s">"loadedTimeRanges"</span><span class="p">)</span>
+    <span class="n">playerItem</span><span class="o">.</span><span class="nf">removeObserver</span><span class="p">(</span><span class="k">self</span><span class="p">,</span> <span class="nv">forKeyPath</span><span class="p">:</span> <span class="s">"status"</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>然后处理监听事件：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+</pre><td class="rouge-code"><pre><span class="k">override</span> <span class="kd">func</span> <span class="nf">observeValueForKeyPath</span><span class="p">(</span><span class="nv">keyPath</span><span class="p">:</span> <span class="kt">String</span><span class="p">?,</span> <span class="n">ofObject</span> <span class="nv">object</span><span class="p">:</span> <span class="kt">AnyObject</span><span class="p">?,</span> <span class="nv">change</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span> <span class="p">:</span> <span class="kt">AnyObject</span><span class="p">]?,</span> <span class="nv">context</span><span class="p">:</span> <span class="kt">UnsafeMutablePointer</span><span class="o">&lt;</span><span class="kt">Void</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">guard</span> <span class="k">let</span> <span class="nv">playerItem</span> <span class="o">=</span> <span class="n">object</span> <span class="k">as?</span> <span class="kt">AVPlayerItem</span> <span class="k">else</span> <span class="p">{</span> <span class="k">return</span> <span class="p">}</span>
+    <span class="k">if</span> <span class="n">keyPath</span> <span class="o">==</span> <span class="s">"loadedTimeRanges"</span><span class="p">{</span>
+        <span class="c1">// 缓冲进度 暂时不处理</span>
+    <span class="p">}</span><span class="k">else</span> <span class="k">if</span> <span class="n">keyPath</span> <span class="o">==</span> <span class="s">"status"</span><span class="p">{</span>
+        <span class="c1">// 监听状态改变 </span>
+        <span class="k">if</span> <span class="n">playerItem</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="kt">AVPlayerItemStatus</span><span class="o">.</span><span class="kt">ReadyToPlay</span><span class="p">{</span>
+            <span class="c1">// 只有在这个状态下才能播放</span>
+            <span class="k">self</span><span class="o">.</span><span class="n">avplayer</span><span class="o">.</span><span class="nf">play</span><span class="p">()</span>
+        <span class="p">}</span><span class="k">else</span><span class="p">{</span>
+            <span class="nf">print</span><span class="p">(</span><span class="s">"加载异常"</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></table></code></div></div><div class="language-plaintext highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre><td class="rouge-code"><pre>一共有三种状态 `Unknown` 、`ReadyToPlay` 、 `Failed` 只有在 `ReadyToPlay` 状态下视频才能播放。
+</pre></table></code></div></div><p>好了 运行视频，如果一切正常的话（一般没问题）。视频可以正常播放出来的。网络加载的，网速慢的 等等。</p><h3 id="时间显示">时间显示</h3><p>没见过哪个视频播放器是光秃秃的，啥都没有， 没有进度条 、没有时间显示 。我们先给播放器加上时间显示 。 我们的布局最好使用<code class="language-plaintext highlighter-rouge">AutoLayout</code> , 因为视频一般是支持横竖屏的，<code class="language-plaintext highlighter-rouge">AutoLayout</code> 会省去你很多麻烦， 代码写<code class="language-plaintext highlighter-rouge">Autolayout</code> 比较麻烦，所以这里选用了<code class="language-plaintext highlighter-rouge">SnapKit</code> , 一个<code class="language-plaintext highlighter-rouge">AutoLayout</code> 的库， 使<code class="language-plaintext highlighter-rouge">AutoLayout</code>在代码中的使用语法异常简洁.为了简单，我直接将源码拖到工程目录下使用了。下载地址 ： <a href="https://github.com/SnapKit/SnapKit">SnapKit</a></p><p>因为我们这里使用了<code class="language-plaintext highlighter-rouge">storyboard</code> 创建的<code class="language-plaintext highlighter-rouge">ZZPlayerView</code> , 所以要手动添加View的话，需要在 <code class="language-plaintext highlighter-rouge">awakeFromNib</code>方法中处理</p><p>在<code class="language-plaintext highlighter-rouge">ZZPlayerView</code> 中声明变量 <code class="language-plaintext highlighter-rouge">var timeLabel:UILabel! .</code> 然后在 <code class="language-plaintext highlighter-rouge">awakeFromNib</code> 中布局它的位置。</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre><td class="rouge-code"><pre><span class="n">timeLabel</span> <span class="o">=</span> <span class="kt">UILabel</span><span class="p">()</span>
+<span class="n">timeLabel</span><span class="o">.</span><span class="n">textColor</span> <span class="o">=</span> <span class="kt">UIColor</span><span class="o">.</span><span class="nf">whiteColor</span><span class="p">()</span>
+<span class="n">timeLabel</span><span class="o">.</span><span class="n">font</span> <span class="o">=</span> <span class="kt">UIFont</span><span class="o">.</span><span class="nf">systemFontOfSize</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="k">self</span><span class="o">.</span><span class="nf">addSubview</span><span class="p">(</span><span class="n">timeLabel</span><span class="p">)</span>
+<span class="n">timeLabel</span><span class="o">.</span><span class="n">snp_makeConstraints</span> <span class="p">{</span> <span class="p">(</span><span class="n">make</span><span class="p">)</span> <span class="k">in</span>
+    <span class="n">make</span><span class="o">.</span><span class="k">right</span><span class="o">.</span><span class="nf">equalTo</span><span class="p">(</span><span class="k">self</span><span class="p">)</span>
+    <span class="n">make</span><span class="o">.</span><span class="n">bottom</span><span class="o">.</span><span class="nf">equalTo</span><span class="p">(</span><span class="k">self</span><span class="p">)</span><span class="o">.</span><span class="nf">inset</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>然后回到 <code class="language-plaintext highlighter-rouge">ViewController</code>中，写一个将秒转成时间字符串的方法，因为我们将得到秒。</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre><td class="rouge-code"><pre><span class="kd">func</span> <span class="nf">formatPlayTime</span><span class="p">(</span><span class="nv">secounds</span><span class="p">:</span><span class="kt">NSTimeInterval</span><span class="p">)</span><span class="o">-&gt;</span><span class="kt">String</span><span class="p">{</span>
+    <span class="k">if</span> <span class="n">secounds</span><span class="o">.</span><span class="n">isNaN</span><span class="p">{</span>
+        <span class="k">return</span> <span class="s">"00:00"</span>
+    <span class="p">}</span>
+    <span class="k">let</span> <span class="nv">Min</span> <span class="o">=</span> <span class="kt">Int</span><span class="p">(</span><span class="n">secounds</span> <span class="o">/</span> <span class="mi">60</span><span class="p">)</span>
+    <span class="k">let</span> <span class="nv">Sec</span> <span class="o">=</span> <span class="kt">Int</span><span class="p">(</span><span class="n">secounds</span> <span class="o">%</span> <span class="mi">60</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kt">String</span><span class="p">(</span><span class="nv">format</span><span class="p">:</span> <span class="s">"%02d:%02d"</span><span class="p">,</span> <span class="kt">Min</span><span class="p">,</span> <span class="kt">Sec</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>因为在刚开始的时候我们可能得到的不是一个数字，所以加上了判断 。</p><p>因为我们要实时计算时间，这里加上一个计时器。一般会选择<code class="language-plaintext highlighter-rouge">NSTimer</code> , 但是这里我们选择<code class="language-plaintext highlighter-rouge">CADisplayLink</code> . 声明一个变量 <code class="language-plaintext highlighter-rouge">var link:CADisplayLink!</code></p><p>在viewDidLoad最底下加两句话 。</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre><td class="rouge-code"><pre><span class="k">self</span><span class="o">.</span><span class="n">link</span> <span class="o">=</span> <span class="kt">CADisplayLink</span><span class="p">(</span><span class="nv">target</span><span class="p">:</span> <span class="k">self</span><span class="p">,</span> <span class="nv">selector</span><span class="p">:</span> <span class="k">#selector</span><span class="p">(</span><span class="n">update</span><span class="p">))</span>
+<span class="k">self</span><span class="o">.</span><span class="n">link</span><span class="o">.</span><span class="nf">addToRunLoop</span><span class="p">(</span> <span class="kt">NSRunLoop</span><span class="o">.</span><span class="nf">mainRunLoop</span><span class="p">(),</span> <span class="nv">forMode</span><span class="p">:</span> <span class="kt">NSDefaultRunLoopMode</span><span class="p">)</span>
+</pre></table></code></div></div><p><code class="language-plaintext highlighter-rouge">CADisplayLink</code> 的执行次数相当于屏幕的帧数，iPhone 不卡顿的时候是每秒60次。把它加入主loop中，默认Mode 。 关于<code class="language-plaintext highlighter-rouge">NSRunLoop</code> 又是一个大话题，感兴趣的，以后一起讨论。这里先这么写着。差不多每秒执行60次。</p><p>然后我们来处理这个<code class="language-plaintext highlighter-rouge">update</code> 方法</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre><td class="rouge-code"><pre><span class="kd">func</span> <span class="nf">update</span><span class="p">(){</span>
+    <span class="c1">// 当前播放到的时间</span>
+    <span class="k">let</span> <span class="nv">currentTime</span> <span class="o">=</span> <span class="kt">CMTimeGetSeconds</span><span class="p">(</span><span class="k">self</span><span class="o">.</span><span class="n">avplayer</span><span class="o">.</span><span class="nf">currentTime</span><span class="p">())</span>
+    <span class="c1">// 总时间</span>
+    <span class="k">let</span> <span class="nv">totalTime</span>   <span class="o">=</span> <span class="kt">NSTimeInterval</span><span class="p">(</span><span class="n">playerItem</span><span class="o">.</span><span class="n">duration</span><span class="o">.</span><span class="n">value</span><span class="p">)</span> <span class="o">/</span> <span class="kt">NSTimeInterval</span><span class="p">(</span><span class="n">playerItem</span><span class="o">.</span><span class="n">duration</span><span class="o">.</span><span class="n">timescale</span><span class="p">)</span>
+    <span class="c1">// timescale 这里表示压缩比例</span>
+    <span class="k">let</span> <span class="nv">timeStr</span> <span class="o">=</span> <span class="s">"</span><span class="se">\(</span><span class="nf">formatPlayTime</span><span class="p">(</span><span class="n">currentTime</span><span class="p">)</span><span class="se">)</span><span class="s">/</span><span class="se">\(</span><span class="nf">formatPlayTime</span><span class="p">(</span><span class="n">totalTime</span><span class="p">)</span><span class="se">)</span><span class="s">"</span> <span class="c1">// 拼接字符串</span>
+    <span class="n">playerView</span><span class="o">.</span><span class="n">timeLabel</span><span class="o">.</span><span class="n">text</span> <span class="o">=</span> <span class="n">timeStr</span> <span class="c1">// 赋值</span>
+    <span class="c1">// TODO: 播放进度 </span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>现在执行。是不是可以实时显示时间了。</p><h3 id="处理进度条">处理进度条</h3><p>进度条我们使用 <code class="language-plaintext highlighter-rouge">UISlider + UIProgressView</code>的方式。</p><p>首先在 <code class="language-plaintext highlighter-rouge">ZZPlayerView</code> 添加一个<code class="language-plaintext highlighter-rouge">UISlider</code>。声明变量<code class="language-plaintext highlighter-rouge">var slider:UISlider!</code>。 <code class="language-plaintext highlighter-rouge">awakeFromNib</code> 中加入以下代码：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+</pre><td class="rouge-code"><pre><span class="n">slider</span> <span class="o">=</span> <span class="kt">UISlider</span><span class="p">()</span>
+<span class="k">self</span><span class="o">.</span><span class="nf">addSubview</span><span class="p">(</span><span class="n">slider</span><span class="p">)</span>
+<span class="n">slider</span><span class="o">.</span><span class="n">snp_makeConstraints</span> <span class="p">{</span> <span class="p">(</span><span class="n">make</span><span class="p">)</span> <span class="k">in</span>
+    <span class="n">make</span><span class="o">.</span><span class="n">bottom</span><span class="o">.</span><span class="nf">equalTo</span><span class="p">(</span><span class="k">self</span><span class="p">)</span><span class="o">.</span><span class="nf">inset</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+    <span class="n">make</span><span class="o">.</span><span class="k">left</span><span class="o">.</span><span class="nf">equalTo</span><span class="p">(</span><span class="k">self</span><span class="p">)</span><span class="o">.</span><span class="nf">offset</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+    <span class="n">make</span><span class="o">.</span><span class="k">right</span><span class="o">.</span><span class="nf">equalTo</span><span class="p">(</span><span class="k">self</span><span class="p">)</span><span class="o">.</span><span class="nf">inset</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+    <span class="n">make</span><span class="o">.</span><span class="n">height</span><span class="o">.</span><span class="nf">equalTo</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="n">slider</span><span class="o">.</span><span class="n">minimumValue</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">slider</span><span class="o">.</span><span class="n">maximumValue</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">slider</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="c1">// 从最大值滑向最小值时杆的颜色</span>
+<span class="n">slider</span><span class="o">.</span><span class="n">maximumTrackTintColor</span> <span class="o">=</span> <span class="kt">UIColor</span><span class="o">.</span><span class="nf">clearColor</span><span class="p">()</span>
+<span class="c1">// 从最小值滑向最大值时杆的颜色</span>
+<span class="n">slider</span><span class="o">.</span><span class="n">minimumTrackTintColor</span> <span class="o">=</span> <span class="kt">UIColor</span><span class="o">.</span><span class="nf">whiteColor</span><span class="p">()</span>
+<span class="c1">// 在滑块圆按钮添加图片</span>
+<span class="n">slider</span><span class="o">.</span><span class="nf">setThumbImage</span><span class="p">(</span><span class="kt">UIImage</span><span class="p">(</span><span class="nv">named</span><span class="p">:</span><span class="s">"slider_thumb"</span><span class="p">),</span> <span class="nv">forState</span><span class="p">:</span> <span class="kt">UIControlState</span><span class="o">.</span><span class="kt">Normal</span><span class="p">)</span>
+</pre></table></code></div></div><p>我们指定了<code class="language-plaintext highlighter-rouge">slider</code>的位置，并指定了最大值和最小值。当前值，还有更换了滑块的图片，系统的太丑了。</p><p>然后在<code class="language-plaintext highlighter-rouge">update</code>方法后面加上下面一句话，就可以看到播放进度了 。</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre><td class="rouge-code"><pre><span class="k">self</span><span class="o">.</span><span class="n">playerView</span><span class="o">.</span><span class="n">slider</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="kt">Float</span><span class="p">(</span><span class="n">currentTime</span><span class="o">/</span><span class="n">totalTime</span><span class="p">)</span>
+</pre></table></code></div></div><p>运行下， 不错确实有效果。 而且滑块还不错 。（ 如果你替换了个不错的图片的话 ，你也可以下载我的项目，使用我的图片。我这边图片是用<code class="language-plaintext highlighter-rouge">Sketch</code> 随便画的 ）</p><p>这时候手动滑动滑块并没有用，会立刻回去。我们还需要处理滑块事件，改变视频播放进度。只需要处理两个事件</p><p>在ZZPlayerView的awakeFromNib最底下加上以下代码：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre><td class="rouge-code"><pre><span class="c1">// 按下的时候</span>
+<span class="n">slider</span><span class="o">.</span><span class="nf">addTarget</span><span class="p">(</span><span class="k">self</span><span class="p">,</span> <span class="nv">action</span><span class="p">:</span> <span class="k">#selector</span><span class="p">(</span><span class="nf">sliderTouchDown</span><span class="p">(</span> <span class="nv">_</span><span class="p">:)),</span> <span class="nv">forControlEvents</span><span class="p">:</span> <span class="kt">UIControlEvents</span><span class="o">.</span><span class="kt">TouchDown</span><span class="p">)</span>
+<span class="c1">// 弹起的时候</span>
+<span class="n">slider</span><span class="o">.</span><span class="nf">addTarget</span><span class="p">(</span><span class="k">self</span><span class="p">,</span> <span class="nv">action</span><span class="p">:</span> <span class="k">#selector</span><span class="p">(</span><span class="nf">sliderTouchUpOut</span><span class="p">(</span> <span class="nv">_</span><span class="p">:)),</span> <span class="nv">forControlEvents</span><span class="p">:</span> <span class="kt">UIControlEvents</span><span class="o">.</span><span class="kt">TouchUpOutside</span><span class="p">)</span>
+<span class="n">slider</span><span class="o">.</span><span class="nf">addTarget</span><span class="p">(</span><span class="k">self</span><span class="p">,</span> <span class="nv">action</span><span class="p">:</span> <span class="k">#selector</span><span class="p">(</span><span class="nf">sliderTouchUpOut</span><span class="p">(</span> <span class="nv">_</span><span class="p">:)),</span> <span class="nv">forControlEvents</span><span class="p">:</span> <span class="kt">UIControlEvents</span><span class="o">.</span><span class="kt">TouchUpInside</span><span class="p">)</span>
+<span class="n">slider</span><span class="o">.</span><span class="nf">addTarget</span><span class="p">(</span><span class="k">self</span><span class="p">,</span> <span class="nv">action</span><span class="p">:</span> <span class="k">#selector</span><span class="p">(</span><span class="nf">sliderTouchUpOut</span><span class="p">(</span> <span class="nv">_</span><span class="p">:)),</span> <span class="nv">forControlEvents</span><span class="p">:</span> <span class="kt">UIControlEvents</span><span class="o">.</span><span class="kt">TouchCancel</span><span class="p">)</span>
+</pre></table></code></div></div><p>为了保险，我们在弹起的时候监听了三个方法。</p><p>因为我们不希望我们在滑动的时候还一直改变播放进度，所以在<code class="language-plaintext highlighter-rouge">ZZPlayerView</code> 加上变量<code class="language-plaintext highlighter-rouge">var sliding = false </code>表示是否正在滑动</p><p>然后处理按下和弹起事件：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre><td class="rouge-code"><pre><span class="kd">func</span> <span class="nf">sliderTouchDown</span><span class="p">(</span><span class="nv">slider</span><span class="p">:</span><span class="kt">UISlider</span><span class="p">){</span>
+    <span class="k">self</span><span class="o">.</span><span class="n">sliding</span> <span class="o">=</span> <span class="kc">true</span>
+<span class="p">}</span>
+<span class="kd">func</span> <span class="nf">sliderTouchUpOut</span><span class="p">(</span><span class="nv">slider</span><span class="p">:</span><span class="kt">UISlider</span><span class="p">){</span>
+    <span class="c1">// TODO: -代理处理</span>
+    
+<span class="p">}</span>
+</pre></table></code></div></div><p>在<code class="language-plaintext highlighter-rouge">update</code> 方法中修改处理播放进度的逻辑</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre><td class="rouge-code"><pre><span class="c1">// 滑动不在滑动的时候</span>
+<span class="k">if</span> <span class="o">!</span><span class="k">self</span><span class="o">.</span><span class="n">playerView</span><span class="o">.</span><span class="n">sliding</span><span class="p">{</span>
+    <span class="c1">// 播放进度</span>
+    <span class="k">self</span><span class="o">.</span><span class="n">playerView</span><span class="o">.</span><span class="n">slider</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="kt">Float</span><span class="p">(</span><span class="n">currentTime</span><span class="o">/</span><span class="n">totalTime</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>滑动结束的时候需要改变视频进度，所以这里写一个代理。</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre><td class="rouge-code"><pre><span class="kd">protocol</span> <span class="kt">ZZPlayerViewDelegate</span><span class="p">:</span><span class="kt">NSObjectProtocol</span> <span class="p">{</span>
+    <span class="kd">func</span> <span class="nf">zzplayer</span><span class="p">(</span><span class="nv">playerView</span><span class="p">:</span><span class="kt">ZZPlayerView</span><span class="p">,</span><span class="n">sliderTouchUpOut</span> <span class="nv">slider</span><span class="p">:</span><span class="kt">UISlider</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p><code class="language-plaintext highlighter-rouge">ZZPlayerView</code> 中声明 <code class="language-plaintext highlighter-rouge">weak var delegate:ZZPlayerViewDelegate?</code></p><p>然后弹起事件中加入：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre><td class="rouge-code"><pre><span class="n">delegate</span><span class="p">?</span><span class="o">.</span><span class="nf">zzplayer</span><span class="p">(</span><span class="k">self</span><span class="p">,</span> <span class="nv">sliderTouchUpOut</span><span class="p">:</span> <span class="n">slider</span><span class="p">)</span>
+</pre></table></code></div></div><p>然后在VC中实现代理：（别忘记在<code class="language-plaintext highlighter-rouge">viewDidLoad</code>中加上<code class="language-plaintext highlighter-rouge">self.playerView.delegate = self）</code></p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+</pre><td class="rouge-code"><pre><span class="kd">extension</span> <span class="kt">ViewController</span><span class="p">:</span><span class="kt">ZZPlayerViewDelegate</span><span class="p">{</span>
+    <span class="c1">// 滑动滑块 指定播放位置</span>
+    <span class="kd">func</span> <span class="nf">zzplayer</span><span class="p">(</span><span class="nv">playerView</span><span class="p">:</span> <span class="kt">ZZPlayerView</span><span class="p">,</span> <span class="n">sliderTouchUpOut</span> <span class="nv">slider</span><span class="p">:</span> <span class="kt">UISlider</span><span class="p">)</span> <span class="p">{</span>
+        
+        <span class="c1">//当视频状态为AVPlayerStatusReadyToPlay时才处理</span>
+        <span class="k">if</span> <span class="k">self</span><span class="o">.</span><span class="n">avplayer</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="kt">AVPlayerStatus</span><span class="o">.</span><span class="kt">ReadyToPlay</span><span class="p">{</span>
+            <span class="k">let</span> <span class="nv">duration</span> <span class="o">=</span> <span class="n">slider</span><span class="o">.</span><span class="n">value</span> <span class="o">*</span> <span class="kt">Float</span><span class="p">(</span><span class="kt">CMTimeGetSeconds</span><span class="p">(</span><span class="k">self</span><span class="o">.</span><span class="n">avplayer</span><span class="o">.</span><span class="n">currentItem</span><span class="o">!.</span><span class="n">duration</span><span class="p">))</span>
+            <span class="k">let</span> <span class="nv">seekTime</span> <span class="o">=</span> <span class="kt">CMTimeMake</span><span class="p">(</span><span class="kt">Int64</span><span class="p">(</span><span class="n">duration</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="c1">// 指定视频位置</span>
+            <span class="k">self</span><span class="o">.</span><span class="n">avplayer</span><span class="o">.</span><span class="nf">seekToTime</span><span class="p">(</span><span class="n">seekTime</span><span class="p">,</span> <span class="nv">completionHandler</span><span class="p">:</span> <span class="p">{</span> <span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">in</span>
+                <span class="c1">// 别忘记改状态</span>
+                <span class="n">playerView</span><span class="o">.</span><span class="n">sliding</span> <span class="o">=</span> <span class="kc">false</span>
+            <span class="p">})</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>这时候运行已经可以根据滑块改变进度了，但是我们一直忘记处理缓存进度了。</p><p>在<code class="language-plaintext highlighter-rouge">ZZPlayerView</code> 中加一个变量 <code class="language-plaintext highlighter-rouge">var progressView:UIProgressView!。</code></p><p>还是在<code class="language-plaintext highlighter-rouge">awakeFromNib</code> 中进行布局。</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre><td class="rouge-code"><pre><span class="n">progressView</span> <span class="o">=</span> <span class="kt">UIProgressView</span><span class="p">()</span>
+<span class="n">progressView</span><span class="o">.</span><span class="n">backgroundColor</span> <span class="o">=</span> <span class="kt">UIColor</span><span class="o">.</span><span class="nf">lightGrayColor</span><span class="p">()</span>
+<span class="k">self</span><span class="o">.</span><span class="nf">insertSubview</span><span class="p">(</span><span class="n">progressView</span><span class="p">,</span> <span class="nv">belowSubview</span><span class="p">:</span> <span class="n">slider</span><span class="p">)</span>
+<span class="n">progressView</span><span class="o">.</span><span class="n">snp_makeConstraints</span> <span class="p">{</span> <span class="p">(</span><span class="n">make</span><span class="p">)</span> <span class="k">in</span>
+    <span class="n">make</span><span class="o">.</span><span class="k">left</span><span class="o">.</span><span class="k">right</span><span class="o">.</span><span class="nf">equalTo</span><span class="p">(</span><span class="n">slider</span><span class="p">)</span>
+    <span class="n">make</span><span class="o">.</span><span class="n">centerY</span><span class="o">.</span><span class="nf">equalTo</span><span class="p">(</span><span class="n">slider</span><span class="p">)</span>
+    <span class="n">make</span><span class="o">.</span><span class="n">height</span><span class="o">.</span><span class="nf">equalTo</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="n">progressView</span><span class="o">.</span><span class="n">tintColor</span> <span class="o">=</span> <span class="kt">UIColor</span><span class="o">.</span><span class="nf">redColor</span><span class="p">()</span>
+<span class="n">progressView</span><span class="o">.</span><span class="n">progress</span> <span class="o">=</span> <span class="mi">0</span>
+</pre></table></code></div></div><p>为了比较清晰的看到进度，我们这里设置了红色。进度需要显示在slider下面和slider位置一样。</p><p>我VC中写一个方法来计算当前的缓冲进度</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre><td class="rouge-code"><pre><span class="kd">func</span> <span class="nf">avalableDurationWithplayerItem</span><span class="p">()</span><span class="o">-&gt;</span><span class="kt">NSTimeInterval</span><span class="p">{</span>
+    <span class="k">guard</span> <span class="k">let</span> <span class="nv">loadedTimeRanges</span> <span class="o">=</span> <span class="n">avplayer</span><span class="p">?</span><span class="o">.</span><span class="n">currentItem</span><span class="p">?</span><span class="o">.</span><span class="n">loadedTimeRanges</span><span class="p">,</span><span class="n">first</span> <span class="o">=</span> <span class="n">loadedTimeRanges</span><span class="o">.</span><span class="n">first</span> <span class="k">else</span> <span class="p">{</span><span class="nf">fatalError</span><span class="p">()}</span>
+    <span class="k">let</span> <span class="nv">timeRange</span> <span class="o">=</span> <span class="n">first</span><span class="o">.</span><span class="kt">CMTimeRangeValue</span>
+    <span class="k">let</span> <span class="nv">startSeconds</span> <span class="o">=</span> <span class="kt">CMTimeGetSeconds</span><span class="p">(</span><span class="n">timeRange</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+    <span class="k">let</span> <span class="nv">durationSecound</span> <span class="o">=</span> <span class="kt">CMTimeGetSeconds</span><span class="p">(</span><span class="n">timeRange</span><span class="o">.</span><span class="n">duration</span><span class="p">)</span>
+    <span class="k">let</span> <span class="nv">result</span> <span class="o">=</span> <span class="n">startSeconds</span> <span class="o">+</span> <span class="n">durationSecound</span>
+    <span class="k">return</span> <span class="n">result</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>然后在我们前面写的TODO也就是KVO监听缓冲进度的地方换成下面代码 :</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre><td class="rouge-code"><pre><span class="k">if</span> <span class="n">keyPath</span> <span class="o">==</span> <span class="s">"loadedTimeRanges"</span><span class="p">{</span>
+    <span class="c1">// 通过监听AVPlayerItem的"loadedTimeRanges"，可以实时知道当前视频的进度缓冲</span>
+    <span class="k">let</span> <span class="nv">loadedTime</span> <span class="o">=</span> <span class="nf">avalableDurationWithplayerItem</span><span class="p">()</span>
+    <span class="k">let</span> <span class="nv">totalTime</span> <span class="o">=</span> <span class="kt">CMTimeGetSeconds</span><span class="p">(</span><span class="n">playerItem</span><span class="o">.</span><span class="n">duration</span><span class="p">)</span>
+    <span class="k">let</span> <span class="nv">percent</span> <span class="o">=</span> <span class="n">loadedTime</span><span class="sr">/totalTime //</span> <span class="n">计算出比例</span>
+    <span class="c1">// 改变进度条</span>
+    <span class="k">self</span><span class="o">.</span><span class="n">playerView</span><span class="o">.</span><span class="n">progressView</span><span class="o">.</span><span class="n">progress</span> <span class="o">=</span> <span class="kt">Float</span><span class="p">(</span><span class="n">percent</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>至此，我们已经很好的处理了进度相关的工作 。 但是我们视频缺少播放和暂停键 。</p><h3 id="播放-暂停">播放-暂停</h3><p>废话不多，继续干活。</p><p><code class="language-plaintext highlighter-rouge">ZZPlayerView</code> 中添加<code class="language-plaintext highlighter-rouge">var playBtn:UIButton!</code>变量。 <code class="language-plaintext highlighter-rouge">awakeFromNib</code>中进行布局。</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+</pre><td class="rouge-code"><pre><span class="n">playBtn</span> <span class="o">=</span> <span class="kt">UIButton</span><span class="p">()</span>
+<span class="k">self</span><span class="o">.</span><span class="nf">addSubview</span><span class="p">(</span><span class="n">playBtn</span><span class="p">)</span>
+<span class="n">playBtn</span><span class="o">.</span><span class="n">snp_makeConstraints</span> <span class="p">{</span> <span class="p">(</span><span class="n">make</span><span class="p">)</span> <span class="k">in</span>
+    <span class="n">make</span><span class="o">.</span><span class="n">centerY</span><span class="o">.</span><span class="nf">equalTo</span><span class="p">(</span><span class="n">slider</span><span class="p">)</span>
+    <span class="n">make</span><span class="o">.</span><span class="k">left</span><span class="o">.</span><span class="nf">equalTo</span><span class="p">(</span><span class="k">self</span><span class="p">)</span><span class="o">.</span><span class="nf">offset</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">make</span><span class="o">.</span><span class="n">width</span><span class="o">.</span><span class="n">height</span><span class="o">.</span><span class="nf">equalTo</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="c1">// 设置按钮图片</span>
+<span class="n">playBtn</span><span class="o">.</span><span class="nf">setImage</span><span class="p">(</span><span class="kt">UIImage</span><span class="p">(</span><span class="nv">named</span><span class="p">:</span> <span class="s">"player_pause"</span><span class="p">),</span> <span class="nv">forState</span><span class="p">:</span> <span class="kt">UIControlState</span><span class="o">.</span><span class="kt">Normal</span><span class="p">)</span>
+<span class="c1">// 点击事件</span>
+<span class="n">playBtn</span><span class="o">.</span><span class="nf">addTarget</span><span class="p">(</span><span class="k">self</span><span class="p">,</span> <span class="nv">action</span><span class="p">:</span> <span class="k">#selector</span><span class="p">(</span><span class="nf">playAndPause</span><span class="p">(</span> <span class="nv">_</span><span class="p">:))</span> <span class="p">,</span> <span class="nv">forControlEvents</span><span class="p">:</span> <span class="kt">UIControlEvents</span><span class="o">.</span><span class="kt">TouchUpInside</span><span class="p">)</span>
+</pre></table></code></div></div><p>这里又会设置一个状态表示，是否在播放，用来切换按钮的图片。播放和暂停是不同图片（同样可以下载我的项目使用，最后下载项目一期看）</p><p>添加变量<code class="language-plaintext highlighter-rouge">var playing = true</code> 表示是否正在播放 ， 因为播放和暂停是在VC中处理，这里依旧是代理。</p><p>协议中添加方法：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre><td class="rouge-code"><pre><span class="kd">func</span> <span class="nf">zzplayer</span><span class="p">(</span><span class="nv">playerView</span><span class="p">:</span><span class="kt">ZZPlayerView</span><span class="p">,</span><span class="n">playAndPause</span> <span class="nv">playBtn</span><span class="p">:</span><span class="kt">UIButton</span><span class="p">)</span>
+</pre></table></code></div></div><p>处理点击事件</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+</pre><td class="rouge-code"><pre><span class="kd">func</span> <span class="nf">playAndPause</span><span class="p">(</span><span class="nv">btn</span><span class="p">:</span><span class="kt">UIButton</span><span class="p">){</span>
+    <span class="k">let</span> <span class="nv">tmp</span> <span class="o">=</span> <span class="o">!</span><span class="n">playing</span>
+    <span class="n">playing</span> <span class="o">=</span> <span class="n">tmp</span> <span class="c1">// 改变状态</span>
+    <span class="c1">// 根据状态设定图片</span>
+    <span class="k">if</span> <span class="n">playing</span> <span class="p">{</span>
+        <span class="n">playBtn</span><span class="o">.</span><span class="nf">setImage</span><span class="p">(</span><span class="kt">UIImage</span><span class="p">(</span><span class="nv">named</span><span class="p">:</span> <span class="s">"player_pause"</span><span class="p">),</span> <span class="nv">forState</span><span class="p">:</span> <span class="kt">UIControlState</span><span class="o">.</span><span class="kt">Normal</span><span class="p">)</span>
+    <span class="p">}</span><span class="k">else</span><span class="p">{</span>
+        <span class="n">playBtn</span><span class="o">.</span><span class="nf">setImage</span><span class="p">(</span><span class="kt">UIImage</span><span class="p">(</span><span class="nv">named</span><span class="p">:</span> <span class="s">"player_play"</span><span class="p">),</span> <span class="nv">forState</span><span class="p">:</span> <span class="kt">UIControlState</span><span class="o">.</span><span class="kt">Normal</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="c1">// 代理方法    </span>
+    <span class="n">delegate</span><span class="p">?</span><span class="o">.</span><span class="nf">zzplayer</span><span class="p">(</span><span class="k">self</span><span class="p">,</span> <span class="nv">playAndPause</span><span class="p">:</span> <span class="n">btn</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>在VC中加上：</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre><td class="rouge-code"><pre><span class="kd">func</span> <span class="nf">zzplayer</span><span class="p">(</span><span class="nv">playerView</span><span class="p">:</span> <span class="kt">ZZPlayerView</span><span class="p">,</span> <span class="n">playAndPause</span> <span class="nv">playBtn</span><span class="p">:</span> <span class="kt">UIButton</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="o">!</span><span class="n">playerView</span><span class="o">.</span><span class="n">playing</span><span class="p">{</span>
+        <span class="k">self</span><span class="o">.</span><span class="n">avplayer</span><span class="o">.</span><span class="nf">pause</span><span class="p">()</span>
+    <span class="p">}</span><span class="k">else</span><span class="p">{</span>
+        <span class="k">if</span> <span class="k">self</span><span class="o">.</span><span class="n">avplayer</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="kt">AVPlayerStatus</span><span class="o">.</span><span class="kt">ReadyToPlay</span><span class="p">{</span>
+            <span class="k">self</span><span class="o">.</span><span class="n">avplayer</span><span class="o">.</span><span class="nf">play</span><span class="p">()</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+ <span class="p">}</span>
+</pre></table></code></div></div><p>然后在<code class="language-plaintext highlighter-rouge">update</code>的最前面加上</p><div class="language-swift highlighter-rouge"><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre><td class="rouge-code"><pre><span class="c1">//暂停的时候</span>
+<span class="k">if</span> <span class="o">!</span><span class="k">self</span><span class="o">.</span><span class="n">playerView</span><span class="o">.</span><span class="n">playing</span><span class="p">{</span>
+    <span class="k">return</span>
+<span class="p">}</span>
+</pre></table></code></div></div><p>因为在暂停的时候不需要计算。</p><h4 id="至此我们基础版本的播放器实现完了效果如图">至此，我们基础版本的播放器实现完了，效果如图</h4><p>参考链接: <a href="https://github.com/BrikerMan/BMPlayer">BMPlayer</a></p></div><div class="post-tail-wrapper text-muted"><div class="post-meta mb-3"> <i class="far fa-folder-open fa-fw mr-1"></i> <a href='/Liu-s-Den/categories/%E8%83%BD%E5%B7%A5%E5%B7%A7%E5%8C%A0%E9%9B%86/'>能工巧匠集</a>, <a href='/Liu-s-Den/categories/ios/'>iOS</a></div><div class="post-tags"> <i class="fa fa-tags fa-fw mr-1"></i> <a href="/Liu-s-Den/tags/ios/" class="post-tag no-text-decoration" >iOS</a> <a href="/Liu-s-Den/tags/swift/" class="post-tag no-text-decoration" >Swift</a> <a href="/Liu-s-Den/tags/avplayer/" class="post-tag no-text-decoration" >AVPlayer</a></div><div class="post-tail-bottom d-flex justify-content-between align-items-center mt-3 pt-5 pb-2"><div class="license-wrapper"> 该博客文章由作者通过 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 进行授权。</div><div class="share-wrapper"> <span class="share-label text-muted mr-1">分享</span> <span class="share-icons"> <a href="https://twitter.com/intent/tweet?text=AVPlayer播放网络视频之基础篇-Swift - Liu's Den&url=https://devliusir.github.io/Liu-s-Den/2017/03/AVPlayer-playing-network-video/" data-toggle="tooltip" data-placement="top" title="Twitter" target="_blank"> <i class="fa-fw fab fa-twitter"></i> </a> <a href="https://www.facebook.com/sharer/sharer.php?title=AVPlayer播放网络视频之基础篇-Swift - Liu's Den&u=https://devliusir.github.io/Liu-s-Den/2017/03/AVPlayer-playing-network-video/" data-toggle="tooltip" data-placement="top" title="Facebook" target="_blank"> <i class="fa-fw fab fa-facebook-square"></i> </a> <a href="https://telegram.me/share?text=AVPlayer播放网络视频之基础篇-Swift - Liu's Den&url=https://devliusir.github.io/Liu-s-Den/2017/03/AVPlayer-playing-network-video/" data-toggle="tooltip" data-placement="top" title="Telegram" target="_blank"> <i class="fa-fw fab fa-telegram"></i> </a> <i class="fa-fw fas fa-link small" onclick="copyLink()" data-toggle="tooltip" data-placement="top" title="Copy link"></i> </span></div></div></div></div></div><div id="panel-wrapper" class="col-xl-3 pl-2 text-muted topbar-down"><div class="access"><div id="access-lastmod" class="post"><h3 data-toc-skip>最近更新</h3><ul class="post-content pl-0 pb-1 ml-1 mt-2"></ul></div><div id="access-tags"><h3 data-toc-skip>热门标签</h3><div class="d-flex flex-wrap mt-3 mb-1 mr-3"> <a class="post-tag" href="/Liu-s-Den/tags/python/">python</a> <a class="post-tag" href="/Liu-s-Den/tags/macos%E5%BC%80%E5%8F%91/">macOS开发</a> <a class="post-tag" href="/Liu-s-Den/tags/xcode/">Xcode</a> <a class="post-tag" href="/Liu-s-Den/tags/objective-c/">Objective C</a> <a class="post-tag" href="/Liu-s-Den/tags/ios/">iOS</a> <a class="post-tag" href="/Liu-s-Den/tags/wwdc/">wwdc</a> <a class="post-tag" href="/Liu-s-Den/tags/ruby/">Ruby</a> <a class="post-tag" href="/Liu-s-Den/tags/cocoapods/">CocoaPods</a> <a class="post-tag" href="/Liu-s-Den/tags/%E6%9C%AC%E5%9C%B0%E5%8C%96/">本地化</a> <a class="post-tag" href="/Liu-s-Den/tags/sys/">sys</a></div></div></div><div id="toc-wrapper" class="pl-0 pr-4 mb-5"><h3 data-toc-skip class="pl-3 pt-2 mb-2">文章目录</h3><nav id="toc" data-toggle="toc"></nav></div></div></div><div class="row"><div class="col-12 col-lg-11 col-xl-8"><div id="post-extend-wrapper" class="pl-1 pr-1 pl-sm-2 pr-sm-2 pl-md-4 pr-md-4"><div id="related-posts" class="mt-5 mb-2 mb-sm-4"><h3 class="pt-2 mt-1 mb-4 ml-1" data-toc-skip>接下来阅读</h3><div class="card-deck mb-4"><div class="card"> <a href="/Liu-s-Den/2017/09/iOS-get-basic-device-info/"><div class="card-body"> <span class="timeago small" > 2017-09-21 <i class="unloaded">2017-09-21T21:21:49+08:00</i> </span><h3 class="pt-0 mt-1 mb-3" data-toc-skip>iOS基本设备信息查询</h3><div class="text-muted small"><p> 开发中总会遇到很多需要查询设备及App信息的情况,有时候也是为了更好的用户体验或者为了bug跟踪，可能会需要获取用户的应用信息、系统信息、设备信息。这些信息的获取可以根据不同的设备或者App、系统版本来提供不同的功能或更好的用户体验，或者让开发者能更好的分析用户的问题原因。 因此我查询了很多资料,整理并更新记录起来,为了方便自己日后查询,同时分享给大家,不多说,撸代码吧. (一)设备及A...</p></div></div></a></div><div class="card"> <a href="/Liu-s-Den/2017/12/CALayer-Parsing-CAReplicatorLayer/"><div class="card-body"> <span class="timeago small" > 2017-12-26 <i class="unloaded">2017-12-26T21:21:49+08:00</i> </span><h3 class="pt-0 mt-1 mb-3" data-toc-skip>CALayer解析之(CAReplicatorLayer)</h3><div class="text-muted small"><p> 1.简介 CAReplicatorLayer能够创建出指定个数的子layer的复制layer，并且根据给出的位移、颜色等进行改变。可以用该图层做出很炫酷的动画效果。 2.属性 属性 内容 instanceCount 创建多少复制，默认: 1 preserve...</p></div></div></a></div><div class="card"> <a href="/Liu-s-Den/2017/12/iOS-imitating-Twitter-startup-animation/"><div class="card-body"> <span class="timeago small" > 2017-12-27 <i class="unloaded">2017-12-27T11:21:49+08:00</i> </span><h3 class="pt-0 mt-1 mb-3" data-toc-skip>Twitter启动动画解析</h3><div class="text-muted small"><p> 第一次打开 twitter 的时候，就被它的启动动画惊艳到了。 然而分析一下这个动画其实也不难实现，于是赶紧做一个出来看看。 整个动画效果能够拆分为以下几步: 布置一个与 LaunchScreen 相同的界面 让视图中间的 Logo 先缩小后放大直至盖满整个屏幕 Logo 在放大过程中逐渐变透明 Initial View Controller 的内容稍微...</p></div></div></a></div></div></div><div class="post-navigation d-flex justify-content-between"> <a href="/Liu-s-Den/2017/02/iOS-pull-down-refresh-animation/" class="btn btn-outline-primary"><p>iOS下拉刷新动画之箭头旋转方向处理</p></a> <a href="/Liu-s-Den/2017/04/storyboard-argue/" class="btn btn-outline-primary"><p>再看关于 Storyboard 的一些争论</p></a></div><div class="utterances-container"> <script src="https://utteranc.es/client.js" repo="DevLiuSir/Liu-s-Den-Comments" issue-term="pathname" theme="photon-dark" crossorigin="anonymous" async> </script></div><script type="text/javascript"> $(function() { window.onmessage = evt => { if (evt.origin === 'https://utteranc.es') { toggle.updateCommentStyle(); window.onmessage = null; } } }); </script></div></div></div><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script> <script type="text/javascript"> const imgs = document.querySelectorAll('#post-wrapper img'); const observer = lozad(imgs); observer.observe(); </script><footer class="d-flex w-100 justify-content-center"><div class="d-flex justify-content-between align-items-center"><div class="footer-left"><p class="mb-0"> © 2026 <a href="https://twitter.com/LiuChuan_">DevLiuSir</a>. <span data-toggle="tooltip" data-placement="top" title="除非另有说明，否则本网站上的博客文章均由作者根据知识共享署名国际 4.0（CC BY 4.0）进行授权许可。">保留部分权利。</span></p></div><div class="footer-right"><p class="mb-0"> 本博客由 <a href="https://jekyllrb.com" target="_blank">Jekyll</a> 生成.</p></div></div></footer></div><div id="search-result-wrapper" class="d-flex justify-content-center unloaded"><div class="col-12 col-xl-11 post-content"><div id="search-hints"><h4 class="text-muted mb-4">热门标签</h4><a class="post-tag" href="/Liu-s-Den/tags/python/">python</a> <a class="post-tag" href="/Liu-s-Den/tags/macos%E5%BC%80%E5%8F%91/">macOS开发</a> <a class="post-tag" href="/Liu-s-Den/tags/xcode/">Xcode</a> <a class="post-tag" href="/Liu-s-Den/tags/objective-c/">Objective C</a> <a class="post-tag" href="/Liu-s-Den/tags/ios/">iOS</a> <a class="post-tag" href="/Liu-s-Den/tags/wwdc/">wwdc</a> <a class="post-tag" href="/Liu-s-Den/tags/ruby/">Ruby</a> <a class="post-tag" href="/Liu-s-Den/tags/cocoapods/">CocoaPods</a> <a class="post-tag" href="/Liu-s-Den/tags/%E6%9C%AC%E5%9C%B0%E5%8C%96/">本地化</a> <a class="post-tag" href="/Liu-s-Den/tags/sys/">sys</a></div><div id="search-results" class="d-flex flex-wrap justify-content-center text-muted mt-3"></div></div></div></div><div id="mask"></div><a id="back-to-top" href="#" class="btn btn-lg btn-box-shadow" role="button"> <i class="fas fa-angle-up"></i> </a> <script src="https://cdn.jsdelivr.net/npm/simple-jekyll-search@1.7.3/dest/simple-jekyll-search.min.js"></script> <script> SimpleJekyllSearch({ searchInput: document.getElementById('search-input'), resultsContainer: document.getElementById('search-results'), json: '/Liu-s-Den/assets/js/data/search.json', searchResultTemplate: '<div class="pl-1 pr-1 pl-sm-2 pr-sm-2 pl-lg-4 pr-lg-4 pl-xl-0 pr-xl-0"> <a href="https://devliusir.github.io{url}">{title}</a><div class="post-meta d-flex flex-column flex-sm-row text-muted mt-1 mb-1"><div class="mr-sm-4"><i class="far fa-folder fa-fw"></i>{categories}</div><div><i class="fa fa-tag fa-fw"></i>{tags}</div></div><p>{snippet}</p></div>', noResultsText: '<p class="mt-5">Oops! No result founds.</p>' }); </script>
