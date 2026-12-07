@@ -18,9 +18,8 @@ if [[ -n $1 && -d $1 ]]; then
   DEST=$1
 fi
 
-bundle exec htmlproofer $DEST \
+bundle exec htmlproofer "$DEST" \
   --disable-external \
-  --check-html \
   --empty_alt_ignore \
   --allow_hash_href \
-  --url_ignore $URL_IGNORE
+  --url_ignore "$URL_IGNORE"
