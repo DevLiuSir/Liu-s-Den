@@ -48,7 +48,7 @@ jobs:
 
       - name: Bundle Caching
         id: bundle-cache
-        uses: actions/cache@v1
+        uses: actions/cache@v6
         with:
           path: vendor/bundle
           key: ${{ runner.os }}-gems-${{ hashFiles('**/Gemfile') }}
