@@ -181,7 +181,7 @@ light.start()
 
 ## 青色信号
 
-世界很大，有些地方 (比如日本) 会使用倾向于青色，或者实际上应该是[绿松色 (turquoise)](https://www.color-hex.com/color/40e0d0)，来表示“可以通行”。有时候这也是技术的[限制或者进步](http://www.reuk.co.uk/wordpress/news/uk-traffic-lights-57000-tonnes-of-co2/)所带来的结果。
+世界很大，有些地方 (比如日本) 会使用倾向于青色，或者实际上应该是[绿松色 (turquoise)](https://www.color-hex.com/color/40e0d0)，来表示“可以通行”。有时候这也是技术的[限制或者进步](https://www.reuk.co.uk/wordpress/news/uk-traffic-lights-57000-tonnes-of-co2/)所带来的结果。
 
 > The green light was traditionally green in colour (hence its name) though modern LED green lights are turquoise.
 > 

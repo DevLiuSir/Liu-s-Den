@@ -3,7 +3,7 @@ layout: post
 title: "SwiftUI 自定义导航栏"
 date: 2020-08-03 12:00:00 +0900
 categories: [能工巧匠集, SwiftUI]
-tags: [swift, swiftui, navigationView, iOS]
+tags: [swift, swiftui, nscollectionview, iOS]
 ---
 
 - 在iOS 14中，SwiftUI提供了一种使用新 `toolbar` 修饰符来自定义导航栏标题视图的方法。这与`navigationItem.titleView` UIKit中的设置相同。

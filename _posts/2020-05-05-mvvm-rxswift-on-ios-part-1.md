@@ -49,7 +49,7 @@ import UIKit
 
 ***
 
-MVVM 的一个特性是数据和 View 的绑定，而 RxSwift 就很完美地实现了这一点。当然，您也可以使用 delegate，KVO 或闭包执行此操作，但 Rx 的有一个特性就是，它是一种思想，在很多语言里通用，因此它与编程语言关系并不大。你可以在 [这里](http://reactivex.io/languages.html) 找到它支持的语言列表。现在在这一部分我们将解释 RxSwift 的基础知识，当然，它们也是 Rx 世界的基础知识。然后在 [第二部分](../practical-mvvm-rxswift) 中，我们将凭借 MVVM 使用 RxSwift 创建一个项目。
+MVVM 的一个特性是数据和 View 的绑定，而 RxSwift 就很完美地实现了这一点。当然，您也可以使用 delegate，KVO 或闭包执行此操作，但 Rx 的有一个特性就是，它是一种思想，在很多语言里通用，因此它与编程语言关系并不大。你可以在 [这里](https://reactivex.io/languages.html) 找到它支持的语言列表。现在在这一部分我们将解释 RxSwift 的基础知识，当然，它们也是 Rx 世界的基础知识。然后在 [第二部分](../practical-mvvm-rxswift) 中，我们将凭借 MVVM 使用 RxSwift 创建一个项目。
 
 ### 响应式编程：
 
@@ -123,7 +123,7 @@ helloObservableString.subscribe({ event in
 
 在上面的图中，我们有三个 Observable，第一行是 Int 类型，从 1 数到 6。在第二行是 String，从 ‘a’ 到 ‘f’，随即发生了一些错误。最后一行是 Observable 类型的手势，它还没有完成，还在继续。
 
-这些显示 Observable 变量事件的图像叫做大理石图。想要了解更多信息，您可以访问 [这个网站](http://rxmarbles.com/) 或从 App Store 下载 [这个 App](https://itunes.apple.com/us/app/rxmarbles/id1087272442?ls=1&mt=8)（它也是开源的 👍😎，[这里](https://github.com/RxSwiftCommunity/RxMarbles) 有 App 的源代码）。
+这些显示 Observable 变量事件的图像叫做大理石图。想要了解更多信息，您可以访问 [这个网站](https://rxmarbles.com/) 或从 App Store 下载 [这个 App](https://itunes.apple.com/us/app/rxmarbles/id1087272442?ls=1&mt=8)（它也是开源的 👍😎，[这里](https://github.com/RxSwiftCommunity/RxMarbles) 有 App 的源代码）。
 
 在 Rx 世界中，对于每个 Observable，都是由 3 种可能的枚举值组成：
 

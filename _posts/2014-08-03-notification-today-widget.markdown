@@ -7,8 +7,8 @@ tags: [wwdc, 扩展, framework, 用户体验]
 ---
 
 
-* [Creating Extensions for iOS and OS X, Part 1](http://devstreaming.apple.com/videos/wwdc/2014/205xxqzduadzo14/205/205_hd_creating_extensions_for_ios_and_os_x,_part_1.mov?dl=1)
-* [Creating Extensions for iOS and OS X, Part 2](http://devstreaming.apple.com/videos/wwdc/2014/217xxsvxdga3rh5/217/217_hd_creating_extensions_for_ios_and_os_x_part_2.mov?dl=1)
+* [Creating Extensions for iOS and OS X, Part 1](https://devstreaming.apple.com/videos/wwdc/2014/205xxqzduadzo14/205/205_hd_creating_extensions_for_ios_and_os_x,_part_1.mov?dl=1)
+* [Creating Extensions for iOS and OS X, Part 2](https://devstreaming.apple.com/videos/wwdc/2014/217xxsvxdga3rh5/217/217_hd_creating_extensions_for_ios_and_os_x_part_2.mov?dl=1)
 
 ## 总览
 
@@ -168,13 +168,13 @@ lblTImer.text = "\(leftTime)"
 
 ![添加 framework 文件](/assets/images/2014/extension-tutorial-6.jpg)
 
-确认在应用中 link 了新的 framwork，并且在 ViewController.swift 中加上 `import SimpleTimerKit` 后试着编译看看...好多错误，基本都是 ViewController 中说找不到 Timer 之类的。这是因为原来的实现是在同一个 module 中的，默认的 `internal` 的访问层级就可以让 ViewController 访问到关于 `Timer` 和相应方法的信息。但是现在它们处于不同的 module 中，所以我们需要对 `Timer.swift` 的访问权限进行一些修改，在需要外部访问的地方加上 `public` 关键字。关于 Swift 中的访问控制，可以参考 Apple 关于 Swift 的这篇[官方博客](https://developer.apple.com/swift/blog/?id=5)，简单说就是 `private` 只允许本文件访问，不写的话默认是 `internal`，允许统一 module 访问，而要提供给别的 module 使用的话，需要声明为 public。修改后的 `Timer.swift` 文件大概是[这个样子](https://github.com/onevcat/TimerExtensionDemo/blob/master/SimpleTimer/SimpleTimer/Timer.swift)的。
+确认在应用中 link 了新的 framwork，并且在 ViewController.swift 中加上 `import SimpleTimerKit` 后试着编译看看...好多错误，基本都是 ViewController 中说找不到 Timer 之类的。这是因为原来的实现是在同一个 module 中的，默认的 `internal` 的访问层级就可以让 ViewController 访问到关于 `Timer` 和相应方法的信息。但是现在它们处于不同的 module 中，所以我们需要对 `Timer.swift` 的访问权限进行一些修改，在需要外部访问的地方加上 `public` 关键字。关于 Swift 中的访问控制，可以参考 Apple 关于 Swift 的这篇[官方博客](httpss://developer.apple.com/swift/blog/?id=5)，简单说就是 `private` 只允许本文件访问，不写的话默认是 `internal`，允许统一 module 访问，而要提供给别的 module 使用的话，需要声明为 public。修改后的 `Timer.swift` 文件大概是[这个样子](httpss://github.com/onevcat/TimerExtensionDemo/blob/master/SimpleTimer/SimpleTimer/Timer.swift)的。
 
 修改合适的访问权限后，接下来我们就可以将这个 framework 链接到扩展的 target 了。链接以后编译什么的可以通过，但是会多一个警告：
 
 ![警告](/assets/images/2014/extension-tutorial-7.jpg)
 
-这是因为作为插件，需要遵守更严格的沙盒限制，所以有一些 API 是不能使用的。为了避免这个警告，我们需要在 framework 的 target 中声明在我们使用扩展可用的 API。具体在 `SimpleTimerKit` 的 target 的 General 选项卡中，将 Deployment Info 中的 Allow app extension API only 勾选上就可以了。关于在扩展里不能使用的 API，都已经被 Apple 标上了 `NS_EXTENSION_UNAVAILABLE`，在[这里](https://gist.github.com/joeymeyer/0cb033698bfa5a0420f6)有一份简单的列表可供参考，基本来说都是 runtime 的东西以及一些会让用户迷惑或很危险的操作（当然这个标记的方法很可能会不断变动，最终一切请以 Apple 的文档和实际代码为准）。
+这是因为作为插件，需要遵守更严格的沙盒限制，所以有一些 API 是不能使用的。为了避免这个警告，我们需要在 framework 的 target 中声明在我们使用扩展可用的 API。具体在 `SimpleTimerKit` 的 target 的 General 选项卡中，将 Deployment Info 中的 Allow app extension API only 勾选上就可以了。关于在扩展里不能使用的 API，都已经被 Apple 标上了 `NS_EXTENSION_UNAVAILABLE`，在[这里](httpss://gist.github.com/joeymeyer/0cb033698bfa5a0420f6)有一份简单的列表可供参考，基本来说都是 runtime 的东西以及一些会让用户迷惑或很危险的操作（当然这个标记的方法很可能会不断变动，最终一切请以 Apple 的文档和实际代码为准）。
 
 ![开启 Extension Only](/assets/images/2014/extension-tutorial-9.jpg)
 
@@ -276,7 +276,7 @@ func application(application: UIApplication!, openURL url: NSURL!, sourceApplica
 
 ![完成](/assets/images/2014/extension-demo-5.JPG)
 
-至此，我们就完成了一个很基本的通知中心扩展，完整的项目可以在 [GitHub repo 的 master](https://github.com/onevcat/TimerExtensionDemo) 上找到。这个计时器现在在应用中只在前台或者通知中心显示时工作，如果你退出应用后再打开应用，其实这段时间内是没有计时的。因此这个项目之后可能的改进就是在返回应用的时候添加一下计时的判定，来更新计时器的剩余时间，或者是已经完成了的话就直接结束计时。
+至此，我们就完成了一个很基本的通知中心扩展，完整的项目可以在 [GitHub repo 的 master](httpss://github.com/onevcat/TimerExtensionDemo) 上找到。这个计时器现在在应用中只在前台或者通知中心显示时工作，如果你退出应用后再打开应用，其实这段时间内是没有计时的。因此这个项目之后可能的改进就是在返回应用的时候添加一下计时的判定，来更新计时器的剩余时间，或者是已经完成了的话就直接结束计时。
 
 ### 其他
 
@@ -294,7 +294,7 @@ func widgetPerformUpdateWithCompletionHandler(completionHandler: ((NCUpdateResul
 }
 ```
 
-对于通知中心扩展，即使你的扩展现在不可见 (也就是用户没有拉开通知中心)，系统也会时不时地调用实现了 `NCWidgetProviding` 的扩展的这个方法，来要求扩展刷新界面。这个机制和 [iOS 7 引入的后台机制](http://onevcat.com/2013/08/ios7-background-multitask/)是很相似的。在这个方法中我们一般可以做一些像 API 请求之类的事情，在获取到了数据并更新了界面，或者是失败后都使用提供的 `completionHandler` 来向系统进行报告。
+对于通知中心扩展，即使你的扩展现在不可见 (也就是用户没有拉开通知中心)，系统也会时不时地调用实现了 `NCWidgetProviding` 的扩展的这个方法，来要求扩展刷新界面。这个机制和 [iOS 7 引入的后台机制](https://onevcat.com/2013/08/ios7-background-multitask/)是很相似的。在这个方法中我们一般可以做一些像 API 请求之类的事情，在获取到了数据并更新了界面，或者是失败后都使用提供的 `completionHandler` 来向系统进行报告。
 
 值得注意的一点是 Xcode (至少现在的 beta 4) 所提供的模板文件的 ViewController 里虽然有这个方法，但是它默认并没有 conform 这个接口，所以要用的话，我们还需要在类声明时加上 `NCWidgetProviding`。
 

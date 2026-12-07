@@ -60,6 +60,8 @@ struct BackgroundView: View {
 
 效果。如您所见，Text 和 Image 颜色已自动调整。
 
-| **light** | **dark** | 
+| **light** | **dark** |
 | :------------: | :------------: |
-| <img align="center" src="/assets/images/2020/SwiftUI-ColorScheme/ColorScheme_Light.png" width=180 height=350> | <img align="center" src="/assets/images/2020/SwiftUI-ColorScheme/ColorScheme_Dark.png" width=180 height=350> |
+<img src="/assets/images/2020/SwiftUI-ColorScheme/ColorScheme_Light.png" width="180" height="350" alt="Light mode" />
+<img src="/assets/images/2020/SwiftUI-ColorScheme/ColorScheme_Dark.png" width="180" height="350" alt="Dark mode" />
+

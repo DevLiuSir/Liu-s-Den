@@ -10,7 +10,7 @@ tags: [flask, python, rest]
 
 ![](/assets/images/2020/python/python-Flask/0.jpeg)
 
-Flask 正如其[官方网站](http://flask.pocoo.org/)所述，充满乐趣且易于安装。确实，这个 Python 的微框架提供了一种使用 REST 端点注释 Python 函数的有效方式。目前我使用 Flask 发布机器学习模型 API，以供第三方业务应用程序访问。
+Flask 正如其[官方网站](https://flask.pocoo.org/)所述，充满乐趣且易于安装。确实，这个 Python 的微框架提供了一种使用 REST 端点注释 Python 函数的有效方式。目前我使用 Flask 发布机器学习模型 API，以供第三方业务应用程序访问。
 
 此示例基于 XGBoost。
 

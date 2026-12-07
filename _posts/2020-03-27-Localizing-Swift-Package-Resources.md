@@ -56,7 +56,8 @@ let package = Package(
 
 以下屏幕快照显示了具有本地化资源的Swift软件包的结构。
 
-<img  src="/assets/images/2020/rendered2.png" width="346" height="auto">
+
+<img alt="rendered2 效果图" src="/assets/images/2020/rendered2.png" width="346" height="auto">
 
 
 Xcode的Project导航器中扩展的Swift软件包的屏幕快照，本地化资源目录位于名为Resources的父目录中。

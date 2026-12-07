@@ -6,8 +6,7 @@ categories: [能工巧匠集, SwiftUI]
 tags: [swift, swiftui, Animations, 动画, iOS]
 ---
 
-
-<img src="/assets/images/2020/slide-to-unlock/ScreenShot.png" width="300">
+<img alt="滑动解锁效果图" src="/assets/images/2020/slide-to-unlock/ScreenShot.png" width="300">
 
 
 之前在`UIKit`中实现了这样的动画。 [Github源码](https://github.com/DevLiuSir/LCSlideToUnlock)

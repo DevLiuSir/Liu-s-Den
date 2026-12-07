@@ -171,4 +171,5 @@ class ViewController: UIViewController {
 ```
 
 ### 效果图:
-<img  src="/assets/images/2017/CAReplicatorLayer_radarAnimation.gif" width="242" height="488">
+<img alt="" src="/assets/images/2017/CAReplicatorLayer_radarAnimation.gif" width="242" height="488">
+

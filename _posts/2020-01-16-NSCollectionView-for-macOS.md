@@ -22,8 +22,8 @@ macOS 10.12 Sierra 则给予了它「收起分区」（就像 Finder 里那样�
 
 在这个 NSCollectionView 的入门教程中，你将会创造一个叫 **SlideMagic** 的 app，它是一个只属于你的网格状的图片浏览 app。
 
-这个教程假定你已经基本了解过了 macOS app 的开发，如果你还不曾了解过，raywenderlich.com 上提供了很多很棒的 [macOS 开发教程](http://www.raywenderlich.com/category/macos)，你可以先去看看那些。
-> 当然还有[我自己翻的《零基础 macOS 应用开发教程》](http://www.jianshu.com/p/a3f16178a213)系列
+这个教程假定你已经基本了解过了 macOS app 的开发，如果你还不曾了解过，raywenderlich.com 上提供了很多很棒的 [macOS 开发教程](https://www.raywenderlich.com/category/macos)，你可以先去看看那些。
+> 当然还有[我自己翻的《零基础 macOS 应用开发教程》](https://www.jianshu.com/p/a3f16178a213)系列
 
 # 准备开始
 
@@ -31,17 +31,17 @@ macOS 10.12 Sierra 则给予了它「收起分区」（就像 Finder 里那样�
 
 这个 app 会从获取一个文件夹里的所有图片，然后用一个极其优雅的 Collection View 来把它们显示出来。完成了的 app 长这样：
 
-![](http://upload-images.jianshu.io/upload_images/5477931-6db9bff0a7b673ec.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-6db9bff0a7b673ec.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 [下载这个项目的起步代码](https://koenig-media.raywenderlich.com/uploads/2016/10/SlidesMagic8V2-Starter.zip)，编译并运行:
 
-![](http://upload-images.jianshu.io/upload_images/5477931-213e3900e938a253.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-213e3900e938a253.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 此时，这个 app 看起来只是一个空荡荡的窗口，但这些起步代码包含了一些「隐藏功能」，这是后面使它成为一个图片浏览器的基础。
 
 **SlidesMagic** 启动的时候，会自动加载系统中 **Desktop Pictures** 目录下的所有图片，在 Xcode 的控制台输出中，我们可以看到这些文件的名字。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-283174b11475b7cb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-283174b11475b7cb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 控制台中输出的列表表明，起步代码中 Model 的加载逻辑代码已经可以正常工作了，你可以在这个 app 的 **File** → **Open Another Folder…** 菜单中打开另一个目录。
 
@@ -49,7 +49,7 @@ macOS 10.12 Sierra 则给予了它「收起分区」（就像 Finder 里那样�
 
 起步代码提供了一些与 Collection Views 无直接关联的代码。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-ef6b2cfd384dd183.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-ef6b2cfd384dd183.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 ## Model
 
@@ -78,11 +78,11 @@ macOS 10.12 Sierra 则给予了它「收起分区」（就像 Finder 里那样�
 
 `NSCollectionViewGridLayout`：为了兼容 OS X 10.11 和以前的版本所保留的布局方式，对于新创建的 app 不推荐使用。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-cc118c34a1553151.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-cc118c34a1553151.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 **Section 和 `IndexPath`**：前者允许你把 item 分成若干个 section（分区），每个 section 包含了一组有序的 item。每个 item 都和一个索引相关联，这个索引是一个由一对整数（section，item）构成的 `IndexPath` 实例。默认情况下，当你不需要给 item 分区时，这个 Collection View 仍然会拥有一个 section。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-bd89941692bf5bba.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-bd89941692bf5bba.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 ### Collection View Item
 
@@ -110,13 +110,13 @@ macOS 10.12 Sierra 则给予了它「收起分区」（就像 Finder 里那样�
 
 打开 **Main.storyboard**。前往**控件库**，向 **View Controller Scene** 中拖动一个 **Collection View**。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-a96ea28b4e1256e7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-a96ea28b4e1256e7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 >**注意**：你或许注意到了，**Interface Builder** 为我们添加了三个 View，而不是一个。这是因为 **Collection View** 是嵌入在一个 **Scroll View** 中的，而后者又自带一个 **Clip View** 子视图。这仨视图各不相同，因此当本教程需要你选择 **Collection View** 的时候，切记不要错选了 **Scroll View** 或 **Clip View**。
 
 调整 **Bordered Scroll View** 的大小，使它填满它的父视图的所有空间。然后选择 Xcode 菜单栏上的 **Editor** → **Resolve Auto Layout Issues** → **Add Missing Constraints** 来添加 **Auto Layout** 约束条件。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-6fe7039d2d1a1b21.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-6fe7039d2d1a1b21.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 你需要在 **ViewController** 中添加一个 Outlet 来访问界面上的 Collection View。打开 **ViewController.swift**，在 `ViewController` 类的定义中添加以下代码：
 
@@ -128,7 +128,7 @@ macOS 10.12 Sierra 则给予了它「收起分区」（就像 Finder 里那样�
 
 打开**连接检查器**，在 **Outlets** 部分中找到 **collectionView**，**拖动**它旁边的小圆圈到画布中的 Collection View 上。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-705deb60d6892d5a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-705deb60d6892d5a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 ## 调整 Collection View 的布局
 
@@ -168,7 +168,7 @@ configureCollectionView()
 
 编译并运行：
 
-![](http://upload-images.jianshu.io/upload_images/5477931-b9359a0cde32671d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-b9359a0cde32671d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 此时，你的 Collection View 已经拥有了一个黑色的背景，并配置好了布局。
 
@@ -180,7 +180,7 @@ configureCollectionView()
 
 把 **Class** 填写 **CollectionViewItem**，**Subclass of** 填写 `NSCollectionViewItem`，并勾选 **Also create XIB for user interface**。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-7edf2b2db9985f31.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-7edf2b2db9985f31.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
  
 点击 **Next**，然后在对话框中的 **Group** 中选择 **Controllers**，并点击 **Create**。
 
@@ -227,24 +227,24 @@ Nib 文件中的 **View** 就是每个 item 所显示出来的根视图，你需
 打开 **CollectionViewItem.xib**，添加一个 `NSImageView`：
 
 1. 从**控件库**中拖动一个 **Image View** 到画布上的 **View** 中；
-![](http://upload-images.jianshu.io/upload_images/5477931-da794ce70a3f8239.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-da794ce70a3f8239.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 2. 在 **Auto Layout** 工具栏中点击 **Pin** 按钮来设置它的约束条件；
 3. 设置它的 **top**、**leading** 和 **trailing** 约束为 0，**bottom** 为 30。点击 **Update Frames: Items of New Constraints** 然后点击 **Add 4 Constraints**。
-![](http://upload-images.jianshu.io/upload_images/5477931-2cebd9643e49bae7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-2cebd9643e49bae7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
  
 再来添加一个 Label：
 
 1. 从**控件库**中拖动一个 **Label** 到画布上的 **Image View** 的下方；
-![](http://upload-images.jianshu.io/upload_images/5477931-8662823f27453bff.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-8662823f27453bff.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 2. 在 **Auto Layout** 工具栏中点击 **Pin** 按钮，设置它的 **top**、**bottom**、**leading** 和 **trailing** 约束都为 0。点击 **Update Frames: Items of New Constraints** 然后点击 **Add 4 Constraints**。
-![](http://upload-images.jianshu.io/upload_images/5477931-3589ffea0a0ecce4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-3589ffea0a0ecce4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 选中 **Label**，在**属性检查器**中设置如下属性：
 
 1. 设置 **Alignment** 为 **center**
 2. 设置 **Text Color** 为 **white**
 3. 设置 **Line Break** 为 **Truncate Tail**
-![](http://upload-images.jianshu.io/upload_images/5477931-dd778a91d505a2e1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-dd778a91d505a2e1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 # 向 Nib 中添加 CollectionViewItem 并连接 Outlets
 
@@ -252,14 +252,14 @@ Nib 文件中的 **View** 就是每个 item 所显示出来的根视图，你需
 
 从**控件库**中拖动一个 **Collection View Item** 到**文档大纲**中，选中它，在 **身份检查器**中把它的 **Class** 设置为 `CollectionViewItem`。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-865306100dff432a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-865306100dff432a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 在 xib 中，你需要把 View 的层次关系连接到 **CollectionViewItem** 的 Outlet 中，在 **CollectionViewItem.xib** 中：
 
 1. 选中 **Collection View Item** 并前往 **Connections Inspector**；
 2. 把 `view` 的 outlet 拖动到**文档大纲**中的 **View** 上；
 3. 用同样的方法，把 `imageView` 和 `textField` 的 outlet 连接到**文档大纲**中的 **Image View** 和 **Label** 中。
-![](http://upload-images.jianshu.io/upload_images/5477931-111e8db6987f691b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-111e8db6987f691b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 # 填充 Collection View
 
@@ -315,11 +315,11 @@ extension ViewController : NSCollectionViewDataSource {
 打开 **Main.storyboard**，选中 Collection View。
 
 打开**连接检查器**，在 **Outlets** 部分中找到 **dataSource**，**拖动**它旁边的小圆圈到**文档大纲**里的 **View Controller** 上。
-![](http://upload-images.jianshu.io/upload_images/5477931-7fb81eeed145f612.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-7fb81eeed145f612.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 编译并运行，你的 Collection View 现在应该能显示 **Desktop Pictures** 目录中的图片了：
 
-![](http://upload-images.jianshu.io/upload_images/5477931-1422559e2aea84ef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-1422559e2aea84ef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 哈哈哈，折腾了半天都是值得的✌️～
 
@@ -359,17 +359,17 @@ SlidesMagic app 现在已经可以做一些很神奇的事儿了，但我们要�
 
 这会把 Collection View 抬高一些些，腾出地方来放置复选框。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-b811bef73ed6329e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-b811bef73ed6329e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 现在，从**控件库**中拖动一个 **Check Box Button**到画布中 Collection View 下方的空间里，选中它，在**属性检查器**中把它的 **Title** 设置为 **Show Sections**，然后把 **State** 设置为 **Off**。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-14190a9187e4912b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-14190a9187e4912b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 接下来，点击 **Pin** 按钮更新它的 **Auto Layout** 约束条件：**Top** 设置为 8，**Leading** 设置为 20。然后点击 **Update Frames: Items of New Constraints** 和 **Add 2 Constraints**
 
 编译并运行，现在 app 的底部看起来应该是这样的：
 
-![](http://upload-images.jianshu.io/upload_images/5477931-a2538c0d623bc2e6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-a2538c0d623bc2e6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 当你点击这个复选框的时候，你的 app 需要改变 Collection View 的外观。
 
@@ -397,11 +397,11 @@ SlidesMagic app 现在已经可以做一些很神奇的事儿了，但我们要�
 
 现在，打开 **Main.storyboard**。在**文档大纲**中**按住 Control⌃ 键的同时**把 **Show Sections** 拖动到 **View Controller** 上。在弹出的黑色窗口中点击 **showHideSections:**。你可以在**连接检查器**里查看你是否连接成功了。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-6656f84c5d2c2726.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-6656f84c5d2c2726.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 编译并运行，勾选 **Show Sections** 来查看布局的变化。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-15e1753a88dfc587.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-15e1753a88dfc587.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 为了更好地区分各个分区，打开 **ViewController.swift**，编辑 `configureCollectionView()` 方法里的 `sectionInset` 属性。
 
@@ -419,7 +419,7 @@ flowLayout.sectionInset = EdgeInsets(top: 30.0, left: 20.0, bottom: 30.0, right:
 
 编译并运行，勾选 **Show Sections**，可以看到各个分区之间已经有了分隔。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-fb004f710558b192.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-fb004f710558b192.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 # 添加分区标题
 
@@ -433,7 +433,7 @@ flowLayout.sectionInset = EdgeInsets(top: 30.0, left: 20.0, bottom: 30.0, right:
 
 点击 **Create**。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-d7f8fd4c5b749b7e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-d7f8fd4c5b749b7e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 打开 **HeaderView.xib** 并选中 **Custom View**。在**尺寸检查器**中把 **Width** 设置为 500，**Height** 设置为 40。
 
@@ -447,7 +447,7 @@ flowLayout.sectionInset = EdgeInsets(top: 30.0, left: 20.0, bottom: 30.0, right:
 
 现在我们的标题应该看起来像这样：
 
-![](http://upload-images.jianshu.io/upload_images/5477931-219024e618e0e957.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-219024e618e0e957.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 现在我们的标题 UI 已经准备好了，我们还需要为它创建一个子类。
 
@@ -475,13 +475,13 @@ override func draw(_ dirtyRect: NSRect) {
 
 要把 outlet 连接至 Label，打开 **HeaderView.xib** 并选中 **Custom View**。在 **Identity Inspector** 中把 **Class** 设置为 **HeaderView**。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-7293eacf2ad306dc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-7293eacf2ad306dc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 在**文档大纲**视图中，按住 **Control⌃ 键**的同时点击 **Header View**。在弹出的黑色窗口中，拖动 **imageCount** 到 **Images Count** 上来连接 outlet。 
 
 对第二个 Label 进行同样的操作，拖动 **sectionTitle** 到画布中的 **Section Number** Label 上。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-68e5abf430d026b7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-68e5abf430d026b7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 ## 实现数据源和代理方法
 
@@ -526,11 +526,11 @@ extension ViewController : NSCollectionViewDelegateFlowLayout {
 
 打开 **Main.storyboard** 并选中 Collection View。打开**连接检查器**，在 **Outlets** 部分中找到 **delegate**。**拖动**他旁边的小圆点到**文档大纲**中的 View Controller 上。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-e295106e936e58cc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-e295106e936e58cc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 编译并运行，勾选 **Show Sections**，可以看到一个个标题把分区区分开来：
 
-![](http://upload-images.jianshu.io/upload_images/5477931-d7c86df41a0aac39.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-d7c86df41a0aac39.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 # 固定标题
 
@@ -548,7 +548,7 @@ flowLayout.sectionHeadersPinToVisibleBounds = true
 
 编译并运行，勾选 **Show Sections** 并向下滚动一些，你可以看到第一个区域已经有一些图片被移出屏幕了，但标题还是固定在顶部：
 
-![](http://upload-images.jianshu.io/upload_images/5477931-93f6bc53d834485e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-93f6bc53d834485e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 > **注意**：如果你的 app 需要支持 OS X 10.11 或更老的版本，你需要通过重写 `layoutAttributesForElements(in:)` 方法来「手动」实现固定标题。你可以查看[Advanced Collection Views in OS X Tutorial]这篇教程（我正在翻译～）。
 
@@ -558,7 +558,7 @@ flowLayout.sectionHeadersPinToVisibleBounds = true
 
 首先，你需要让我们的 Collection View 支持选中。打开 **Main.storyboard**，选中 **Collection View** 并在**属性检查器**里，勾选 **Selectable**。
 
-![](http://upload-images.jianshu.io/upload_images/5477931-c413394c21316342.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-c413394c21316342.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 勾选 **Selectable** 开启了选择功能，意味着你可以通过点击一个 item 来选中它。如果你点击另一个 item，将会取消选择之前的那个 item 并选中新的 item。
 
@@ -595,7 +595,7 @@ view.layer?.borderWidth = 0.0
 
 编译并运行。点击一个项目来选中它，你将会看见它周围出现了边框。哈哈哈，神奇✨！
 
-![](http://upload-images.jianshu.io/upload_images/5477931-f84ecab7bba30633.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://upload-images.jianshu.io/upload_images/5477931-f84ecab7bba30633.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 # 下一步该做些啥？
 

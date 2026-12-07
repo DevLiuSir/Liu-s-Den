@@ -40,4 +40,4 @@ Button(action: {}) {
 
 如图所示：
 
-<img  src="/assets/images/2020/clipShapeView.png" width="400" height="800"></p>
+<img alt="clipShape 裁剪视图效果" src="/assets/images/2020/clipShapeView.png" width="400" height="800"></p>

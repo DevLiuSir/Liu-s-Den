@@ -3,7 +3,7 @@ layout: post
 title: iOS开发之Notifications
 date: 2017-06-12 12:00:00 +0900
 categories: [能工巧匠集, iOS]
-tags: [Notifiations, iOS, UserNotifications]
+tags: [iOS]
 ---
 
 
